@@ -1,57 +1,49 @@
 {
-  "runAt": "2026-11-15T13:13:05.152Z",
+  "runAt": "2026-12-02T00:46:45.915Z",
   "dryRun": false,
-  "pagesRead": 3,
-  "candidates": 66,
+  "pagesRead": 8,
+  "candidates": 686,
   "tally": {
-    "include": 38,
-    "skip": 18,
-    "review": 6,
-    "duplicate": 4
+    "include": 281,
+    "skip": 332,
+    "review": 53,
+    "duplicate": 20
   },
   "skipReasons": {
-    "fuera-de-alcance": 16,
-    "no-camiseta": 2
+    "fuera-de-alcance": 135,
+    "no-camiseta": 188,
+    "temporada-futura": 9
   },
-  "added": 38,
+  "added": 281,
   "failed": [],
   "retryPending": 0,
   "addedItems": [
     {
-      "id": "261459745",
-      "title": "2026 Arsenal Highbury Special Jersey S-XXL",
+      "id": "264970804",
+      "title": "Retro 2002/03 Manchester United Away Kids Kits 16-28",
       "cats": [
+        "retro",
+        "premier",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "264970788",
+      "title": "Retro 1994/96 Manchester United Third Jersey S-XXL",
+      "cats": [
+        "retro",
         "premier"
       ],
-      "priceUsd": 8,
+      "priceUsd": 13,
       "sizes": "S,M,L,XL,2XL",
-      "images": 2
+      "images": 4
     },
     {
-      "id": "261459739",
-      "title": "2026/27 AC Milan Home Jersey Player Version Long Sleeve S-3XL",
-      "cats": [
-        "seriea",
-        "nuevatemporada"
-      ],
-      "priceUsd": 8,
-      "sizes": "S,M,L,XL,2XL,3XL",
-      "images": 2
-    },
-    {
-      "id": "261459735",
-      "title": "2026/27 Como 1907 Home Jersey Player Version S-4XL",
-      "cats": [
-        "seriea",
-        "nuevatemporada"
-      ],
-      "priceUsd": 8,
-      "sizes": "S,M,L,XL,2XL,3XL,4XL",
-      "images": 2
-    },
-    {
-      "id": "261459724",
-      "title": "2026/27 Cultural Leonesa Third Jersey S-4XL",
+      "id": "264970756",
+      "title": "2026/27 Ajax Amsterdam Orginals Long Sleeve Jersey S-4XL",
       "cats": [
         "europa",
         "nuevatemporada"
@@ -61,217 +53,10 @@
       "images": 2
     },
     {
-      "id": "261459716",
-      "title": "Retro 2000 Portugal Away Jersey S-XXL",
+      "id": "264970722",
+      "title": "2026/27 FC Porto Fourth Jersey S-4XL",
       "cats": [
-        "retro",
-        "selecciones"
-      ],
-      "priceUsd": 13,
-      "sizes": "S,M,L,XL,2XL",
-      "images": 2
-    },
-    {
-      "id": "261459714",
-      "title": "Retro 2012/13 Lyon Home Jersey S-XXL",
-      "cats": [
-        "retro",
-        "ligue1"
-      ],
-      "priceUsd": 13,
-      "sizes": "S,M,L,XL,2XL",
-      "images": 2
-    },
-    {
-      "id": "261459712",
-      "title": "Retro 2011/12 Lyon Away Jersey S-XXL",
-      "cats": [
-        "retro",
-        "ligue1"
-      ],
-      "priceUsd": 13,
-      "sizes": "S,M,L,XL,2XL",
-      "images": 2
-    },
-    {
-      "id": "261459707",
-      "title": "Retro 2000/01 Lyon Home Jersey S-XXL",
-      "cats": [
-        "retro",
-        "ligue1"
-      ],
-      "priceUsd": 13,
-      "sizes": "S,M,L,XL,2XL",
-      "images": 2
-    },
-    {
-      "id": "261459700",
-      "title": "Retro 1970 Italy Home Jersey S-XXL",
-      "cats": [
-        "retro",
-        "selecciones"
-      ],
-      "priceUsd": 13,
-      "sizes": "S,M,L,XL,2XL",
-      "images": 2
-    },
-    {
-      "id": "261459668",
-      "title": "2026 Spain x Spiderman Special Edition Jersey S-4XL",
-      "cats": [
-        "selecciones"
-      ],
-      "priceUsd": 8,
-      "sizes": "S,M,L,XL,2XL,3XL,4XL",
-      "images": 2
-    },
-    {
-      "id": "261459664",
-      "title": "2026 Slovakia Away Jersey S-4XL",
-      "cats": [
-        "selecciones"
-      ],
-      "priceUsd": 8,
-      "sizes": "S,M,L,XL,2XL,3XL,4XL",
-      "images": 2
-    },
-    {
-      "id": "261459660",
-      "title": "2026 Portugal Concept Black Jersey S-4XL",
-      "cats": [
-        "selecciones"
-      ],
-      "priceUsd": 8,
-      "sizes": "S,M,L,XL,2XL,3XL,4XL",
-      "images": 2
-    },
-    {
-      "id": "261459655",
-      "title": "2026 Mexico 100th Anniversary Jersey S-4XL",
-      "cats": [
-        "selecciones"
-      ],
-      "priceUsd": 8,
-      "sizes": "S,M,L,XL,2XL,3XL,4XL",
-      "images": 2
-    },
-    {
-      "id": "261459654",
-      "title": "2026 Mexico x Willy Chavarria Green Jersey S-XXL",
-      "cats": [
-        "selecciones"
-      ],
-      "priceUsd": 8,
-      "sizes": "S,M,L,XL,2XL",
-      "images": 2
-    },
-    {
-      "id": "261459650",
-      "title": "2026 Mali Third Jersey S-4XL",
-      "cats": [
-        "selecciones"
-      ],
-      "priceUsd": 8,
-      "sizes": "S,M,L,XL,2XL,3XL,4XL",
-      "images": 2
-    },
-    {
-      "id": "261459647",
-      "title": "2026 Malaysia Away Jersey S-4XL",
-      "cats": [
-        "selecciones"
-      ],
-      "priceUsd": 8,
-      "sizes": "S,M,L,XL,2XL,3XL,4XL",
-      "images": 2
-    },
-    {
-      "id": "261459645",
-      "title": "2026 Italy EQT White Jersey S-3XL",
-      "cats": [
-        "selecciones"
-      ],
-      "priceUsd": 8,
-      "sizes": "S,M,L,XL,2XL,3XL",
-      "images": 2
-    },
-    {
-      "id": "261459641",
-      "title": "2026 Norway X Cactus Jack Travis Scott Total 90 Retro Haaland Jersey S-4XL",
-      "cats": [
-        "selecciones"
-      ],
-      "priceUsd": 8,
-      "sizes": "S,M,L,XL,2XL,3XL,4XL",
-      "images": 2
-    },
-    {
-      "id": "261459635",
-      "title": "2026 Morocco X Cactus Jack Travis Scott Total 90 Retro Jersey S-4XL",
-      "cats": [
-        "selecciones"
-      ],
-      "priceUsd": 8,
-      "sizes": "S,M,L,XL,2XL,3XL,4XL",
-      "images": 2
-    },
-    {
-      "id": "261459631",
-      "title": "2026 Germany X Cactus Jack Travis Scott Total 90 Retro Jersey S-4XL",
-      "cats": [
-        "selecciones"
-      ],
-      "priceUsd": 8,
-      "sizes": "S,M,L,XL,2XL,3XL,4XL",
-      "images": 2
-    },
-    {
-      "id": "261459630",
-      "title": "2026 Colombia X Cactus Jack Travis Scott Total 90 Retro Jersey S-4XL",
-      "cats": [
-        "selecciones"
-      ],
-      "priceUsd": 8,
-      "sizes": "S,M,L,XL,2XL,3XL,4XL",
-      "images": 2
-    },
-    {
-      "id": "261459626",
-      "title": "2026 Brazil Amazon Special Jersey S-4XL",
-      "cats": [
-        "selecciones"
-      ],
-      "priceUsd": 8,
-      "sizes": "S,M,L,XL,2XL,3XL,4XL",
-      "images": 2
-    },
-    {
-      "id": "261459621",
-      "title": "Retro Brazil 1994 Style Yellow Jersey S-XXL",
-      "cats": [
-        "retro",
-        "selecciones"
-      ],
-      "priceUsd": 13,
-      "sizes": "S,M,L,XL,2XL",
-      "images": 2
-    },
-    {
-      "id": "261459615",
-      "title": "2026/27 Bosnia & Herzegovina Home Jersey Player Version S-3XL",
-      "cats": [
-        "selecciones",
-        "nuevatemporada"
-      ],
-      "priceUsd": 8,
-      "sizes": "S,M,L,XL,2XL,3XL",
-      "images": 2
-    },
-    {
-      "id": "261459613",
-      "title": "2026/27 Bosnia & Herzegovina Home Jersey S-4XL",
-      "cats": [
-        "selecciones",
+        "europa",
         "nuevatemporada"
       ],
       "priceUsd": 8,
@@ -279,8 +64,41 @@
       "images": 2
     },
     {
-      "id": "261459609",
-      "title": "2026/27 Barcelona x Golf Wang El Clasico Home Jersey Player Version S-4XL",
+      "id": "264970561",
+      "title": "2026/27 Wolves Third Jersey S-4XL",
+      "cats": [
+        "premier",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264970555",
+      "title": "2026/27 Werder Bremen Weserstadion Centenary Jersey S-4XL",
+      "cats": [
+        "bundesliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264970538",
+      "title": "2026/27 Celtic FC Home Jersey Long Sleeve S-4XL",
+      "cats": [
+        "europa",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264970437",
+      "title": "2026/27 Sevilla FC Street Style Jersey S-4XL",
       "cats": [
         "laliga",
         "nuevatemporada"
@@ -290,10 +108,10 @@
       "images": 2
     },
     {
-      "id": "261459606",
-      "title": "2026/27 Barcelona x Golf Wang El Clasico Green Jersey S-4XL",
+      "id": "264970435",
+      "title": "2026/27 U.S. Sassuolo Third Jersey S-4XL",
       "cats": [
-        "laliga",
+        "seriea",
         "nuevatemporada"
       ],
       "priceUsd": 8,
@@ -301,107 +119,19 @@
       "images": 2
     },
     {
-      "id": "261459599",
-      "title": "2026 Argentina Messi Farewell Green Kids Kits 16-28",
+      "id": "264970427",
+      "title": "2026/27 PSV Eindhoven Home Jersey S-4XL",
       "cats": [
-        "selecciones",
-        "kids"
+        "europa",
+        "nuevatemporada"
       ],
       "priceUsd": 8,
-      "sizes": "16,18,20,22,24,26,28",
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
       "images": 2
     },
     {
-      "id": "261459594",
-      "title": "Women's 2026 Argentina Messi Farewell Royal Blue Jersey S-XXL",
-      "cats": [
-        "selecciones",
-        "women"
-      ],
-      "priceUsd": 8,
-      "sizes": "S,M,L,XL,2XL",
-      "images": 2
-    },
-    {
-      "id": "261459593",
-      "title": "Women's 2026 Argentina Messi Farewell Pre-Match White Jersey S-XXL",
-      "cats": [
-        "selecciones",
-        "women"
-      ],
-      "priceUsd": 8,
-      "sizes": "S,M,L,XL,2XL",
-      "images": 2
-    },
-    {
-      "id": "261459591",
-      "title": "2026 Argentina Messi Farewell Royal Blue Women's Crop Jersey S-XXL",
-      "cats": [
-        "selecciones",
-        "women"
-      ],
-      "priceUsd": 8,
-      "sizes": "S,M,L,XL,2XL",
-      "images": 2
-    },
-    {
-      "id": "261459589",
-      "title": "2026 Argentina Messi Farewell Women's Crop Jersey S-XXL",
-      "cats": [
-        "selecciones",
-        "women"
-      ],
-      "priceUsd": 8,
-      "sizes": "S,M,L,XL,2XL",
-      "images": 2
-    },
-    {
-      "id": "261459586",
-      "title": "2026 Argentina Messi Farewell Pink Women's Crop Jersey S-XXL",
-      "cats": [
-        "selecciones",
-        "women"
-      ],
-      "priceUsd": 8,
-      "sizes": "S,M,L,XL,2XL",
-      "images": 2
-    },
-    {
-      "id": "261459581",
-      "title": "2026 Argentina Messi Farewell Pre-Match White Women's Crop Jersey S-XXL",
-      "cats": [
-        "selecciones",
-        "women"
-      ],
-      "priceUsd": 8,
-      "sizes": "S,M,L,XL,2XL",
-      "images": 2
-    },
-    {
-      "id": "261459575",
-      "title": "Retro 2011/12 Manchester City Away Jersey S-XXL",
-      "cats": [
-        "retro",
-        "premier"
-      ],
-      "priceUsd": 13,
-      "sizes": "S,M,L,XL,2XL",
-      "images": 2
-    },
-    {
-      "id": "261459570",
-      "title": "Retro 2012/13 Marseille Home Jersey S-XXL",
-      "cats": [
-        "retro",
-        "ligue1"
-      ],
-      "priceUsd": 13,
-      "sizes": "S,M,L,XL,2XL",
-      "images": 2
-    },
-    {
-      "id": "261459558",
-      "title": "2026/27 Stade de Reims Third Jersey S-4XL",
+      "id": "264970421",
+      "title": "2026/27 FC Nantes October Rose Jersey S-4XL",
       "cats": [
         "ligue1",
         "nuevatemporada"
@@ -411,8 +141,1403 @@
       "images": 2
     },
     {
-      "id": "261459553",
-      "title": "Retro 1998 Colombia Home Jersey S-XXL",
+      "id": "264970415",
+      "title": "2026/27 FC Metz Third Jersey S-4XL",
+      "cats": [
+        "ligue1",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264970414",
+      "title": "2026/27 FC Metz Home Jersey S-4XL",
+      "cats": [
+        "ligue1",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264970410",
+      "title": "2026/27 FC Metz Away Jersey S-4XL",
+      "cats": [
+        "ligue1",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264970403",
+      "title": "2026/27 Leicester City Third Jersey S-4XL",
+      "cats": [
+        "premier",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264970400",
+      "title": "2026/27 JUV EQT White Jersey S-4XL",
+      "cats": [
+        "seriea",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264970399",
+      "title": "2026/27 Ipswich Town Third Jersey S-4XL",
+      "cats": [
+        "premier",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264970380",
+      "title": "2026/27 Fenerbahce Fourth Jersey S-4XL",
+      "cats": [
+        "europa",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264970378",
+      "title": "2026/27 Everton Third Jersey S-4XL",
+      "cats": [
+        "premier",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264970365",
+      "title": "2026/27 Deportivo La Coruna Street Style Jersey S-4XL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264970346",
+      "title": "2026/27 Burnley Third Jersey S-4XL",
+      "cats": [
+        "premier",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264970332",
+      "title": "2026/27 Atletico Madrid Street Style Jersey S-4XL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264970330",
+      "title": "2026/27 Athletic Bilbao Street Style Jersey S-4XL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264970326",
+      "title": "2026/27 AS Saint-Etienne Third Jersey S-4XL",
+      "cats": [
+        "ligue1",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264970324",
+      "title": "2026/27 AS Saint-Etienne Away Jersey S-4XL",
+      "cats": [
+        "ligue1",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264970270",
+      "title": "2026/27 FC Köln Ostermann Burgundy Jersey S-4XL",
+      "cats": [
+        "bundesliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264970247",
+      "title": "2026 Spain EQT Jersey S-XXL",
+      "cats": [
+        "selecciones"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 3
+    },
+    {
+      "id": "264970232",
+      "title": "2026/27 Real Madrid Purple Edition Jersey Player Version S-3XL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL",
+      "images": 2
+    },
+    {
+      "id": "264970228",
+      "title": "2026/27 PSG Street Style Navy Jersey S-4XL",
+      "cats": [
+        "ligue1",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264970224",
+      "title": "2026/27 PSG Special Edition White Jersey Player Version S-XXL",
+      "cats": [
+        "ligue1",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "264970214",
+      "title": "2026/27 Parma Away Jersey S-4XL",
+      "cats": [
+        "seriea",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264970206",
+      "title": "2026 Netherlands Goalkeeper Green Jersey S-4XL",
+      "cats": [
+        "selecciones"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264970203",
+      "title": "2026 Netherlands Goalkeeper Black Jersey S-4XL",
+      "cats": [
+        "selecciones"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264970184",
+      "title": "2026/27 Manchester United Stadium Jersey S-XXL",
+      "cats": [
+        "premier",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 4
+    },
+    {
+      "id": "264970180",
+      "title": "2026/27 FSV Mainz 05 Carnival Jersey S-4XL",
+      "cats": [
+        "bundesliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264970168",
+      "title": "2026/27 JUV Stadium White Jersey S-4XL",
+      "cats": [
+        "seriea",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264970165",
+      "title": "2026/27 Germany EQT Black Jersey S-XXL",
+      "cats": [
+        "selecciones",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 1
+    },
+    {
+      "id": "264970152",
+      "title": "2026/27 Colombia EQT Black Jersey S-XXL",
+      "cats": [
+        "selecciones",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "264970119",
+      "title": "2026/27 Bayern Munich Stadium Red Jersey S-XXL",
+      "cats": [
+        "bundesliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "264970106",
+      "title": "2026/27 Barcelona x Sagrada Familia Heritage Jersey Player Version S-3XL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL",
+      "images": 2
+    },
+    {
+      "id": "264970105",
+      "title": "2026/27 Barcelona x Golf Wang El Clasico Green Jersey Player Version Long Sleeve S-4XL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 1
+    },
+    {
+      "id": "264970099",
+      "title": "2026/27 Arsenal Stadium Red Jersey S-XXL",
+      "cats": [
+        "premier",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "264970093",
+      "title": "Retro 2010 Spain Goalkeeper Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "selecciones",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "264970087",
+      "title": "Retro 2008 Spain Home Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "selecciones",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "264970082",
+      "title": "Retro 1994 Spain Away Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "selecciones",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "264970075",
+      "title": "Retro 1994 Spain Home Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "selecciones",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "264970070",
+      "title": "Retro 1996 Spain Third Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "selecciones",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "264970066",
+      "title": "Retro 1998 Spain Home Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "selecciones",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "264970062",
+      "title": "Retro 1996 Spain Home Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "selecciones",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "264970056",
+      "title": "Retro 1996 Spain Away Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "selecciones",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "264970049",
+      "title": "2026 Brazil Hexa Concept Jersey S-XXL",
+      "cats": [
+        "selecciones"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "264970042",
+      "title": "Retro 2008 Spain Away Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "selecciones",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 2
+    },
+    {
+      "id": "264970038",
+      "title": "Retro 1997/99 Newcastle United Home Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "premier",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "264970032",
+      "title": "Retro 2000/01 Newcastle United Away Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "premier",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "264970027",
+      "title": "Retro 1999/2000 Newcastle United Home Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "premier",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "264970023",
+      "title": "Retro 1997/98 Newcastle United Away Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "premier",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "264970021",
+      "title": "Retro 1995/96 Newcastle United Away Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "premier",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "264970017",
+      "title": "Retro 1996 England Away Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "selecciones",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "264970011",
+      "title": "Retro 1990 England Black Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "selecciones",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "264970005",
+      "title": "Retro 2002 England Home Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "selecciones",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "264969750",
+      "title": "2026/27 Newcastle United EQT White Jersey Player Version S-3XL",
+      "cats": [
+        "premier",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL",
+      "images": 2
+    },
+    {
+      "id": "264969718",
+      "title": "2026/27 Newcastle United Away Jersey Player Version Long Sleeve S-XXL",
+      "cats": [
+        "premier",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "264969630",
+      "title": "2026/27 Celtic FC Stadium White Jersey S-4XL",
+      "cats": [
+        "europa",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264969623",
+      "title": "Retro 1960/61 JUV Home Jersey S-XXL",
+      "cats": [
+        "retro",
+        "seriea"
+      ],
+      "priceUsd": 13,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "264969620",
+      "title": "Retro 2016/17 JUV Home Jersey S-XXL",
+      "cats": [
+        "retro",
+        "seriea"
+      ],
+      "priceUsd": 13,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "264969615",
+      "title": "Retro 2015/16 JUV Home Jersey S-XXL",
+      "cats": [
+        "retro",
+        "seriea"
+      ],
+      "priceUsd": 13,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "264969604",
+      "title": "Retro 2018/19 JUV Third Jersey S-XXL",
+      "cats": [
+        "retro",
+        "seriea"
+      ],
+      "priceUsd": 13,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "264969599",
+      "title": "Retro 2017/18 JUV Third Jersey S-XXL",
+      "cats": [
+        "retro",
+        "seriea"
+      ],
+      "priceUsd": 13,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "264969593",
+      "title": "Retro 2014/15 JUV Away Jersey S-XXL",
+      "cats": [
+        "retro",
+        "seriea"
+      ],
+      "priceUsd": 13,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "264969591",
+      "title": "Retro 2016/17 JUV Away Jersey S-XXL",
+      "cats": [
+        "retro",
+        "seriea"
+      ],
+      "priceUsd": 13,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "264969588",
+      "title": "Retro 2019/20 JUV Third Jersey S-XXL",
+      "cats": [
+        "retro",
+        "seriea"
+      ],
+      "priceUsd": 13,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "264969585",
+      "title": "Retro 1995/97 JUV Away Jersey S-XXL",
+      "cats": [
+        "retro",
+        "seriea"
+      ],
+      "priceUsd": 13,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "264969583",
+      "title": "Retro 2010/11 JUV Home Jersey S-XXL",
+      "cats": [
+        "retro",
+        "seriea"
+      ],
+      "priceUsd": 13,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "264969578",
+      "title": "Retro 2004/05 JUV Away Jersey S-XXL",
+      "cats": [
+        "retro",
+        "seriea"
+      ],
+      "priceUsd": 13,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "264969572",
+      "title": "Retro 2013/14 JUV Away Jersey S-XXL",
+      "cats": [
+        "retro",
+        "seriea"
+      ],
+      "priceUsd": 13,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "264969562",
+      "title": "2026/27 SSC Napoli Halloween Limited Edition Red Jersey S-4XL",
+      "cats": [
+        "seriea",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264969557",
+      "title": "2026/27 SSC Napoli Halloween Limited Edition Jersey S-4XL",
+      "cats": [
+        "seriea",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264969530",
+      "title": "2026/27 Manchester United Icon Red Jersey S-4XL",
+      "cats": [
+        "premier",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264969525",
+      "title": "2026/27 Manchester United Icon Black Jersey S-4XL",
+      "cats": [
+        "premier",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264969508",
+      "title": "2026/27 Como 1907 Originals Jersey Long Sleeve S-4XL",
+      "cats": [
+        "seriea",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264969475",
+      "title": "2026/27 Como 1907 Home Jersey Long Sleeve S-4XL",
+      "cats": [
+        "seriea",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264969460",
+      "title": "2026 Japan X One Piece Jersey S-XXL",
+      "cats": [
+        "selecciones"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 4
+    },
+    {
+      "id": "264969451",
+      "title": "2026 Japan Naruto Hokage Jersey S-XXL",
+      "cats": [
+        "selecciones"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 4
+    },
+    {
+      "id": "264969447",
+      "title": "2026 Japan Wave Edition Jersey S-XXL",
+      "cats": [
+        "selecciones"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "264969443",
+      "title": "2026 Japan Blood Sakura Jersey S-XXL",
+      "cats": [
+        "selecciones"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 4
+    },
+    {
+      "id": "264969438",
+      "title": "2026 Japan Pre-Match Black Jersey S-XXL",
+      "cats": [
+        "selecciones"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "264969434",
+      "title": "2026 Japan Anime Samurai Jersey S-XXL",
+      "cats": [
+        "selecciones"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 4
+    },
+    {
+      "id": "264969412",
+      "title": "2026/27 Colombia EQT White Jersey S-4XL",
+      "cats": [
+        "selecciones",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264969404",
+      "title": "2026 Manchester United EQT Red Jersey S-4XL",
+      "cats": [
+        "premier"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264969402",
+      "title": "2026/27 Real Madrid Icon Black Jersey S-4XL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264969400",
+      "title": "Retro 1998 Ukraine Home Jersey S-XXL",
+      "cats": [
+        "retro",
+        "selecciones"
+      ],
+      "priceUsd": 13,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "264969395",
+      "title": "2026/27 Newcastle United Home Jersey Player Version Long Sleeve S-XXL",
+      "cats": [
+        "premier",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "264969387",
+      "title": "2026/27 Venezia FC Goalkeeper Jersey S-4XL",
+      "cats": [
+        "seriea",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 3
+    },
+    {
+      "id": "264969381",
+      "title": "2026/27 AFC Sunderland Remembrance Day Jersey Long Sleeve S-4XL",
+      "cats": [
+        "premier",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264969360",
+      "title": "2026/27 Rayo Vallecano Blue Jersey S-4XL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264969353",
+      "title": "2026/27 Scotland Away Jersey S-4XL",
+      "cats": [
+        "selecciones",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264969347",
+      "title": "2026/27 Real Madrid Half-Zip UCL White & Yellow Jersey S-XXL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 4
+    },
+    {
+      "id": "264969341",
+      "title": "2026/27 Real Madrid Half-Zip 98S White Jersey S-XXL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 4
+    },
+    {
+      "id": "264969339",
+      "title": "2026/27 Real Madrid Half-Zip UCL White & Black Jersey S-XXL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 4
+    },
+    {
+      "id": "264969336",
+      "title": "2026/27 Real Madrid Half-Zip UCL White & Red Jersey S-XXL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 3
+    },
+    {
+      "id": "264969330",
+      "title": "2026/27 Real Madrid Half-Zip UCL White Jersey S-XXL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 4
+    },
+    {
+      "id": "264968983",
+      "title": "2026/27 Real Madrid Half-Zip UCL Red Jersey S-XXL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 4
+    },
+    {
+      "id": "264968979",
+      "title": "2026/27 Real Madrid Half-Zip Red Jersey S-XXL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 4
+    },
+    {
+      "id": "264968975",
+      "title": "2026/27 Real Madrid Half-Zip Blue Jersey S-XXL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 3
+    },
+    {
+      "id": "264968973",
+      "title": "2026/27 Real Madrid Half-Zip White & Black Jersey S-XXL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 4
+    },
+    {
+      "id": "264968968",
+      "title": "Retro 1977/78 PSG Home Jersey S-XXL",
+      "cats": [
+        "retro",
+        "ligue1"
+      ],
+      "priceUsd": 13,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "264968965",
+      "title": "2026 Portugal Goat Edition White Jersey S-4XL",
+      "cats": [
+        "selecciones"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264968961",
+      "title": "2026/27 Manchester United Half-Zip Red Jersey S-XXL",
+      "cats": [
+        "premier",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 4
+    },
+    {
+      "id": "264968954",
+      "title": "2026/27 Manchester United Half-Zip Blue Jersey S-XXL",
+      "cats": [
+        "premier",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 4
+    },
+    {
+      "id": "264968946",
+      "title": "2026/27 Manchester United Half-Zip 98S Red Jersey S-XXL",
+      "cats": [
+        "premier",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 4
+    },
+    {
+      "id": "264968940",
+      "title": "2026/27 Manchester United Half-Zip 98S Black Jersey S-XXL",
+      "cats": [
+        "premier",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 3
+    },
+    {
+      "id": "264968938",
+      "title": "2026/27 Manchester United Half-Zip Black Jersey S-XXL",
+      "cats": [
+        "premier",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 4
+    },
+    {
+      "id": "264968930",
+      "title": "2026/27 Mexico Pink Jersey S-4XL",
+      "cats": [
+        "selecciones",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264968924",
+      "title": "2026/27 Manchester City Year of the Goat Jersey S-4XL",
+      "cats": [
+        "premier",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264968918",
+      "title": "2026/27 Indonesia Third Jersey S-4XL",
+      "cats": [
+        "selecciones",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264968908",
+      "title": "2026/27 El Salvador Third Jersey S-4XL",
+      "cats": [
+        "selecciones",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264968901",
+      "title": "2026/27 El Salvador Away Jersey S-4XL",
+      "cats": [
+        "selecciones",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264968893",
+      "title": "2026/27 Chelsea Half-Zip Chelsea Jersey S-XXL",
+      "cats": [
+        "premier",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 4
+    },
+    {
+      "id": "264968888",
+      "title": "2026/27 Chelsea Half-Zip Black Jersey S-XXL",
+      "cats": [
+        "premier",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 4
+    },
+    {
+      "id": "264968882",
+      "title": "Retro 1980/81 Benfica Home Jersey Long Sleeve S-4XL",
+      "cats": [
+        "retro",
+        "europa"
+      ],
+      "priceUsd": 13,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264968880",
+      "title": "Retro 1980/81 Benfica Home Jersey S-4XL",
+      "cats": [
+        "retro",
+        "europa"
+      ],
+      "priceUsd": 13,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "264968877",
+      "title": "2026/27 Barcelona Yellow Jersey S-XXL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "264968874",
+      "title": "2026/27 Barcelona Half-Zip Yellow Jersey S-XXL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 4
+    },
+    {
+      "id": "264968872",
+      "title": "2026/27 Barcelona Half-Zip White Jersey S-XXL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 4
+    },
+    {
+      "id": "264968867",
+      "title": "2026/27 Barcelona Half-Zip Red & Blue Jersey S-XXL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 4
+    },
+    {
+      "id": "264968857",
+      "title": "2026/27 Barcelona Half-Zip Red Jersey S-XXL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 4
+    },
+    {
+      "id": "264968852",
+      "title": "2026/27 Barcelona Half-Zip Blue Jersey S-XXL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 4
+    },
+    {
+      "id": "264968849",
+      "title": "2026/27 Barcelona Half-Zip Black Jersey S-XXL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 4
+    },
+    {
+      "id": "264968842",
+      "title": "Retro 2001/02 Atletico Madrid Home Jersey S-XXL",
+      "cats": [
+        "retro",
+        "laliga"
+      ],
+      "priceUsd": 13,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "264968837",
+      "title": "2026/27 Arsenal Half-Zip Red Jersey S-XXL",
+      "cats": [
+        "premier",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 4
+    },
+    {
+      "id": "264968833",
+      "title": "2026/27 Arsenal Half-Zip Lime Green Jersey S-XXL",
+      "cats": [
+        "premier",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 4
+    },
+    {
+      "id": "264968829",
+      "title": "2026/27 Arsenal Half-Zip Cyan Jersey S-XXL",
+      "cats": [
+        "premier",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 4
+    },
+    {
+      "id": "264968826",
+      "title": "2026/27 Arsenal Half-Zip Black Jersey S-XXL",
+      "cats": [
+        "premier",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 4
+    },
+    {
+      "id": "263896772",
+      "title": "Retro 2004 England Home Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "selecciones",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896767",
+      "title": "Retro 1990 England Home Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "selecciones",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896763",
+      "title": "Retro 1998 England Away Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "selecciones",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896761",
+      "title": "Retro 1998 Brazil Away Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "selecciones",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896758",
+      "title": "Retro 1996/97 Brazil Goalkeeper Jersey Long Sleeve S-XXL",
       "cats": [
         "retro",
         "selecciones"
@@ -420,26 +1545,1786 @@
       "priceUsd": 13,
       "sizes": "S,M,L,XL,2XL",
       "images": 4
+    },
+    {
+      "id": "263896749",
+      "title": "Retro 1993/94 Brazil Home Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "selecciones",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896745",
+      "title": "Retro 2006 Brazil Home Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "selecciones",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896740",
+      "title": "Retro 1970 Brazil Home Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "selecciones",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896739",
+      "title": "Retro 2010 Brazil Away Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "selecciones",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896734",
+      "title": "Retro 1997 Brazil Away Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "selecciones",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896729",
+      "title": "Retro 1994/95 Brazil Away Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "selecciones",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896725",
+      "title": "Retro 2014 Brazil Home Kid Kits 16-28",
+      "cats": [
+        "retro",
+        "selecciones",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896720",
+      "title": "Retro 1997/98 Inter Milan Third Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "seriea",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896713",
+      "title": "Retro 1999/2000 Inter Milan Home Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "seriea",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896709",
+      "title": "Retro 1992/93 Inter Milan Away Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "seriea",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896704",
+      "title": "Retro 1998/99 Inter Milan Away Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "seriea",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896703",
+      "title": "Retro 1990/91 Inter Milan Away Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "seriea",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896700",
+      "title": "Retro 1998/99 Inter Milan Home Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "seriea",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896696",
+      "title": "Retro 2002/03 Inter Milan Third Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "seriea",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896690",
+      "title": "Retro 1994/95 Inter Milan Away Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "seriea",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896686",
+      "title": "Retro 2007/08 Inter Milan Away Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "seriea",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896677",
+      "title": "Retro 2009/10 Inter Milan Away Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "seriea",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896653",
+      "title": "Retro 2008/09 Barcelona Away Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "laliga",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896649",
+      "title": "Retro 2007/08 Barcelona Away Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "laliga",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896640",
+      "title": "Retro 2012/13 Barcelona Away Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "laliga",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896636",
+      "title": "Retro 2006/07 Barcelona Home Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "laliga",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896633",
+      "title": "Retro 2013/14 Barcelona Away Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "laliga",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896628",
+      "title": "Retro 2004/05 Barcelona Away Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "laliga",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896583",
+      "title": "Retro 1997/98 Barcelona Home Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "laliga",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896558",
+      "title": "Retro 1998/99 Barcelona Home Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "laliga",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896552",
+      "title": "Retro 2004/05 Barcelona Home Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "laliga",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896545",
+      "title": "Retro 2003/04 Barcelona Away Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "laliga",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896540",
+      "title": "Retro 2016/17 Barcelona Away Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "laliga",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896534",
+      "title": "Retro 2011/12 Barcelona Home Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "laliga",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896529",
+      "title": "Retro 1998/99 Barcelona Away Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "laliga",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896508",
+      "title": "Retro 2003/04 Barcelona Home Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "laliga",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896487",
+      "title": "Retro 1989/92 Barcelona Home Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "laliga",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896477",
+      "title": "Retro 1997/98 Barcelona Away Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "laliga",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896463",
+      "title": "Retro 2002/03 Barcelona Third Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "laliga",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896453",
+      "title": "Retro 2006/07 Barcelona Away Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "laliga",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896440",
+      "title": "Retro 1996/97 Atletico Madrid Home Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "laliga",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896421",
+      "title": "Retro 1990/91 AC Milan Home Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "seriea",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896416",
+      "title": "Retro 1993/94 AC Milan Home Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "seriea",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896413",
+      "title": "Retro 2008/09 AC Milan Home Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "seriea",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896411",
+      "title": "Retro 1996/97 AC Milan Home Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "seriea",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896405",
+      "title": "Retro 1996/97 AC Milan Away Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "seriea",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896401",
+      "title": "Retro 1998/99 AC Milan Third Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "seriea",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896394",
+      "title": "Retro 2011/12 AC Milan Home Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "seriea",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896390",
+      "title": "Retro 2001/02 AC Milan Third Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "seriea",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896386",
+      "title": "Retro 1997/98 AC Milan Home Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "seriea",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896346",
+      "title": "Retro 2011/12 AC Milan Away Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "seriea",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896341",
+      "title": "Retro 2009/10 AC Milan Away Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "seriea",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896338",
+      "title": "Retro 2006/07 AC Milan Third Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "seriea",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896330",
+      "title": "Retro 2013/14 Bayern Munich UCL Home Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "bundesliga",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896325",
+      "title": "Retro 2001/02 Bayern Munich Home Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "bundesliga",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896321",
+      "title": "Retro 2003/04 Bayern Munich Home Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "bundesliga",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896316",
+      "title": "Retro 2012/13 Bayern Munich Home Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "bundesliga",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896279",
+      "title": "Retro 1982 England Home Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "selecciones",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896175",
+      "title": "Retro 1999/00 Deportivo La Coruna Away Kids Kits 16-28",
+      "cats": [
+        "retro",
+        "laliga",
+        "kids"
+      ],
+      "priceUsd": 13,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 4
+    },
+    {
+      "id": "263896120",
+      "title": "Retro 1994 Bulgaria Home Jersey S-XXL",
+      "cats": [
+        "retro",
+        "selecciones"
+      ],
+      "priceUsd": 13,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "263896114",
+      "title": "Retro 1994 Bulgaria Away Jersey S-XXL",
+      "cats": [
+        "retro",
+        "selecciones"
+      ],
+      "priceUsd": 13,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "263895960",
+      "title": "2026/27 PSG Energy Red Jersey Player Version S-3XL",
+      "cats": [
+        "ligue1",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL",
+      "images": 2
+    },
+    {
+      "id": "263895957",
+      "title": "2026/27 PSG Energy Pink Jersey Player Version S-3XL",
+      "cats": [
+        "ligue1",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL",
+      "images": 2
+    },
+    {
+      "id": "263895952",
+      "title": "Retro 1996/97 Stade Rennais Home Jersey S-XXL",
+      "cats": [
+        "retro",
+        "ligue1"
+      ],
+      "priceUsd": 13,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "263135679",
+      "title": "Retro 1945/46 Sevilla Home Jersey Long Sleeve S-XXL",
+      "cats": [
+        "retro",
+        "laliga"
+      ],
+      "priceUsd": 13,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "263135678",
+      "title": "Retro 2006/07 Sevilla Home Jersey S-XXL",
+      "cats": [
+        "retro",
+        "laliga"
+      ],
+      "priceUsd": 13,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "263135674",
+      "title": "2026/27 PSG Pre-Match Jersey S-XXL",
+      "cats": [
+        "ligue1",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "263135666",
+      "title": "2026/27 PSG Third Jersey Long Sleeve S-4XL",
+      "cats": [
+        "ligue1",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "263135645",
+      "title": "2026/27 Liverpool Commemorate Jersey S-4XL",
+      "cats": [
+        "premier",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "263135641",
+      "title": "2026/27 Inter Milan Third Jersey Long Sleeve S-4XL",
+      "cats": [
+        "seriea",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "263135637",
+      "title": "2026/27 Inter Milan Pre-Match Holiday Jersey S-4XL",
+      "cats": [
+        "seriea",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "263135634",
+      "title": "Retro 2002 France Away Jersey S-XXL",
+      "cats": [
+        "retro",
+        "selecciones"
+      ],
+      "priceUsd": 13,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "263135627",
+      "title": "2026/27 Portugal Ronaldo Edition Jersey Player Version S-3XL",
+      "cats": [
+        "selecciones",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL",
+      "images": 2
+    },
+    {
+      "id": "263135619",
+      "title": "2026/27 Manchester United x DIOR Jersey Player Version S-3XL",
+      "cats": [
+        "premier",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL",
+      "images": 2
+    },
+    {
+      "id": "263135603",
+      "title": "2026/27 Como 1907 Third Jersey Player Version S-3XL",
+      "cats": [
+        "seriea",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL",
+      "images": 2
+    },
+    {
+      "id": "263135599",
+      "title": "2026/27 Como 1907 Away Jersey Player Version S-3XL",
+      "cats": [
+        "seriea",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL",
+      "images": 2
+    },
+    {
+      "id": "263135577",
+      "title": "2026/27 Venezia FC Away Jersey S-4XL",
+      "cats": [
+        "seriea",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "263135571",
+      "title": "Retro 1997/98 Aston Villa Third Jersey S-XXL",
+      "cats": [
+        "retro",
+        "premier"
+      ],
+      "priceUsd": 13,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "263135564",
+      "title": "Retro 1998/2000 Aston Villa Home Jersey S-XXL",
+      "cats": [
+        "retro",
+        "premier"
+      ],
+      "priceUsd": 13,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "263135554",
+      "title": "Retro 1986 Argentina Goalkeeper Jersey Long Sleeve S-XXL",
+      "cats": [
+        "retro",
+        "selecciones"
+      ],
+      "priceUsd": 13,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "263135550",
+      "title": "Retro 1976/77 Argentina Home Jersey S-XXL",
+      "cats": [
+        "retro",
+        "selecciones"
+      ],
+      "priceUsd": 13,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "263135548",
+      "title": "2026/27 Aston Villa Home Jersey Long Sleeve S-4XL",
+      "cats": [
+        "premier",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "263135546",
+      "title": "2026/27 Barcelona x Golf Wang El Clasico Green Jersey Long Sleeve S-4XL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "263135542",
+      "title": "2026/27 Bayern Munich Third Jersey Player Version Long Sleeve S-3XL",
+      "cats": [
+        "bundesliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL",
+      "images": 2
+    },
+    {
+      "id": "263135540",
+      "title": "2026/27 Bayern Munich MCM Jersey S-4XL",
+      "cats": [
+        "bundesliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "263135517",
+      "title": "2026/27 Spain Classic Street Style Jersey S-4XL",
+      "cats": [
+        "selecciones",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "263135512",
+      "title": "2026/27 Valencia CF Classic Street Style Jersey S-4XL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "263135504",
+      "title": "2026/27 Villarreal CF Classic Street Style Jersey S-4XL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "263135503",
+      "title": "2026/27 FC Porto Goalkeeper Yellow Jersey S-4XL",
+      "cats": [
+        "europa",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "263135498",
+      "title": "2026/27 FC Porto Goalkeeper Gray Jersey S-4XL",
+      "cats": [
+        "europa",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "263135495",
+      "title": "2026/27 Rayo Vallecano Classic Street Style Jersey S-4XL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "263135493",
+      "title": "Retro 1995/97 Aston Villa Home Jersey S-XXL",
+      "cats": [
+        "retro",
+        "premier"
+      ],
+      "priceUsd": 13,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "263135489",
+      "title": "Retro 1985/87 Aston Villa Home Jersey S-XXL",
+      "cats": [
+        "retro",
+        "premier"
+      ],
+      "priceUsd": 13,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "263135465",
+      "title": "2026/27 Sporting CP Vintage Jersey S-4XL",
+      "cats": [
+        "europa",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "263135459",
+      "title": "2026/27 Como 1907 Away Jersey S-4XL",
+      "cats": [
+        "seriea",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "263135455",
+      "title": "2026/27 Bayern Munich Originals Jersey S-4XL",
+      "cats": [
+        "bundesliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "263135449",
+      "title": "2026/27 Real Madrid Originals Jersey S-4XL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "263135374",
+      "title": "2026/27 Las Palmas Pink October Jersey S-4XL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "263135371",
+      "title": "2026/27 Celta Vigo Classic Street Style Jersey S-4XL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "263135370",
+      "title": "2026/27 Bologna Away Jersey S-4XL",
+      "cats": [
+        "seriea",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "263135368",
+      "title": "Retro 1994 Argentina Travel Blue Jersey Long Sleeve S-XXL",
+      "cats": [
+        "retro",
+        "selecciones"
+      ],
+      "priceUsd": 13,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "263135362",
+      "title": "2026/27 Bologna Yellow Jersey S-XXL",
+      "cats": [
+        "seriea",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "263135359",
+      "title": "2026/27 Lille OSC Third Jersey S-4XL",
+      "cats": [
+        "ligue1",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "263135357",
+      "title": "2026/27 Lille OSC Home Jersey S-4XL",
+      "cats": [
+        "ligue1",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "263135354",
+      "title": "2026/27 Arsenal Conceptual Jersey S-4XL",
+      "cats": [
+        "premier",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "263135350",
+      "title": "2026/27 PSG Special Edition Jersey S-4XL",
+      "cats": [
+        "ligue1",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "263135342",
+      "title": "2026/27 Venezia FC Third Jersey S-4XL",
+      "cats": [
+        "seriea",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "263135341",
+      "title": "2026/27 El Salvador Home Jersey S-XXL",
+      "cats": [
+        "selecciones",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "263135311",
+      "title": "2026/27 Valencia CF Home Jersey Player Version S-XXL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "263135302",
+      "title": "2026/27 Real Madrid Black Monogram Jersey Player Version S-XXL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "263135300",
+      "title": "2026/27 Real Madrid Black GK Jersey Player Version S-XXL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "263135297",
+      "title": "2026/27 Barcelona Third Jersey Player Version Long Sleeve S-4XL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "263135295",
+      "title": "2026/27 Barcelona GK Yellow Jersey Player Version S-XXL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "263135292",
+      "title": "2026 Barcelona Green Jersey Player Version S-XXL",
+      "cats": [
+        "laliga"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "263135289",
+      "title": "2026/27 Barcelona x Golf Wang El Clasico Green Jersey Player Version S-XXL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "263135284",
+      "title": "2026/27 Venezia FC Home Jersey Long Sleeve S-4XL",
+      "cats": [
+        "seriea",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "263135281",
+      "title": "2026/27 Venezia FC Home Jersey S-4XL",
+      "cats": [
+        "seriea",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 4
+    },
+    {
+      "id": "263135279",
+      "title": "2026/27 Sunderland Third Kids Kits 16-28",
+      "cats": [
+        "premier",
+        "nuevatemporada",
+        "kids"
+      ],
+      "priceUsd": 8,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 2
+    },
+    {
+      "id": "263135276",
+      "title": "2026/27 Sunderland Home Kids Kits 16-28",
+      "cats": [
+        "premier",
+        "nuevatemporada",
+        "kids"
+      ],
+      "priceUsd": 8,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 2
+    },
+    {
+      "id": "263135272",
+      "title": "2026/27 AS Roma Third Kids Kits 16-28",
+      "cats": [
+        "seriea",
+        "nuevatemporada",
+        "kids"
+      ],
+      "priceUsd": 8,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 2
+    },
+    {
+      "id": "263135266",
+      "title": "2026 Real Betis ISCO#22 Edition Jersey S-4XL",
+      "cats": [
+        "laliga"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "263135265",
+      "title": "2026/27 Racing de Santander Third Jersey S-4XL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "263135263",
+      "title": "2026/27 FC Porto Special Edition Apricot Jersey S-4XL",
+      "cats": [
+        "europa",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "263135234",
+      "title": "2026 Manchester United SPZL F.C. Jersey S-4XL",
+      "cats": [
+        "premier"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "263135232",
+      "title": "2026/27 Manchester United Goalkeeper Yellow Jersey S-XXL",
+      "cats": [
+        "premier",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "263135229",
+      "title": "2026/27 Manchester United Hellfire Jersey S-XXL",
+      "cats": [
+        "premier",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "263135227",
+      "title": "2026 Ivory Coast Special Edition Jersey S-XXL",
+      "cats": [
+        "selecciones"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "263135204",
+      "title": "2026/27 Barcelona x Golf Wang El Clasico Kids Kits 16-28",
+      "cats": [
+        "laliga",
+        "nuevatemporada",
+        "kids"
+      ],
+      "priceUsd": 8,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 2
+    },
+    {
+      "id": "263135202",
+      "title": "2026 Argentina Messi Farewell Blue Kids Kits 16-28",
+      "cats": [
+        "selecciones",
+        "kids"
+      ],
+      "priceUsd": 8,
+      "sizes": "16,18,20,22,24,26,28",
+      "images": 2
+    },
+    {
+      "id": "263135192",
+      "title": "Retro 1997/98 Werder Bremen Away Jersey S-XXL",
+      "cats": [
+        "retro",
+        "bundesliga"
+      ],
+      "priceUsd": 13,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "263135185",
+      "title": "Retro 2012/13 Napoli Home Jersey S-XXL",
+      "cats": [
+        "retro",
+        "seriea"
+      ],
+      "priceUsd": 13,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "263135180",
+      "title": "2026/27 Manchester United Goalkeeper Black Jersey Long Sleeve S-XXL",
+      "cats": [
+        "premier",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "263135176",
+      "title": "2026/27 Manchester City Away Jersey Long Sleeve S-4XL",
+      "cats": [
+        "premier",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "263135164",
+      "title": "2026 Barcelona Special Edition Apricot Jersey S-XXL",
+      "cats": [
+        "laliga"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "263135158",
+      "title": "Retro 2021/22 Barcelona Away Jersey S-XXL",
+      "cats": [
+        "retro",
+        "laliga"
+      ],
+      "priceUsd": 13,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "263135155",
+      "title": "2025/26 Barcelona Barça x Travis Scott Jersey Long Sleeve S-XXL",
+      "cats": [
+        "laliga"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "263135152",
+      "title": "2026 Arsenal F.C. SPZL Jersey Long Sleeve S-XXL",
+      "cats": [
+        "premier"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "263135148",
+      "title": "2026 Argentina EQT White Jersey S-3XL",
+      "cats": [
+        "selecciones"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL",
+      "images": 2
+    },
+    {
+      "id": "263135132",
+      "title": "2026/27 PSV Eindhoven Coen Dillen Jersey S-4XL",
+      "cats": [
+        "europa",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "263135121",
+      "title": "2026/27 Real Madrid Icon Black Jersey Player Version S-3XL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL",
+      "images": 2
+    },
+    {
+      "id": "263135118",
+      "title": "2026/27 Manchester United EQT Blue Jersey Player Version S-3XL",
+      "cats": [
+        "premier",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL",
+      "images": 1
+    },
+    {
+      "id": "263135115",
+      "title": "2026/27 Manchester United Icon Jersey Player Version S-3XL",
+      "cats": [
+        "premier",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL",
+      "images": 2
+    },
+    {
+      "id": "263135110",
+      "title": "2026 Japan EQT White Jersey Player Version S-3XL",
+      "cats": [
+        "selecciones"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL",
+      "images": 2
+    },
+    {
+      "id": "263135104",
+      "title": "2026/27 Hellas Verona Away Jersey Player Version S-XXL",
+      "cats": [
+        "seriea",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "263135103",
+      "title": "2026/27 Celtic Icon Jersey Player Version S-3XL",
+      "cats": [
+        "europa",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL",
+      "images": 2
+    },
+    {
+      "id": "263135098",
+      "title": "2026/27 Feyenoord Rotterdam Home Jersey Player Version S-XXL",
+      "cats": [
+        "europa",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
+    },
+    {
+      "id": "263135093",
+      "title": "2026/27 Real Madrid Special White Jersey S-4XL",
+      "cats": [
+        "laliga",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL,3XL,4XL",
+      "images": 2
+    },
+    {
+      "id": "263135086",
+      "title": "2026/27 PSG Black Jersey Player Version S-XXL",
+      "cats": [
+        "ligue1",
+        "nuevatemporada"
+      ],
+      "priceUsd": 8,
+      "sizes": "S,M,L,XL,2XL",
+      "images": 2
     }
   ],
   "review": [
     {
-      "id": "261459672",
-      "title": "Retro Mexico Guadalupe Virgin Special Edition Green Jersey S-XXL",
+      "id": "264970750",
+      "title": "Miami Heat × GTA6 × Cactus Jack Jesrey VICE CITY#6 S-XXL",
       "reason": "sin-temporada",
       "residual": []
     },
     {
-      "id": "261459671",
-      "title": "Retro Mexico Guadalupe Virgin Special Edition Gray Jersey S-XXL",
+      "id": "264970220",
+      "title": "Miami Heat × GTA6 × Cactus Jack Jesrey ADEBAYO#13 S-XXL",
+      "reason": "sin-temporada",
+      "residual": []
+    },
+    {
+      "id": "264970102",
+      "title": "Retro1988 Bahia Home Jersey S-XXL",
+      "reason": "sin-temporada",
+      "residual": []
+    },
+    {
+      "id": "263896348",
+      "title": "Miami Heat × GTA6 × Cactus Jack Jesrey ANTETOKOUNMPO#7 S-XXL",
+      "reason": "sin-temporada",
+      "residual": []
+    },
+    {
+      "id": "263896312",
+      "title": "Retro Bayern Munich1993/95 Away Kids Kits 16-28",
+      "reason": "sin-temporada",
+      "residual": []
+    },
+    {
+      "id": "263135561",
+      "title": "Miami Heat × GTA6 × Cactus Jack Jesrey WADE#3 S-XXL",
+      "reason": "sin-temporada",
+      "residual": []
+    },
+    {
+      "id": "263135558",
+      "title": "Miami Heat × GTA6 × Cactus Jack Jesrey ANTETOKOUNMPO#7 S-XXL",
       "reason": "sin-temporada",
       "residual": []
     }
   ],
   "unknownTeams": [
     {
+      "team": "beitar jerusalem",
+      "count": 8
+    },
+    {
+      "team": "versailles",
+      "count": 3
+    },
+    {
+      "team": "cd santa clara",
+      "count": 3
+    },
+    {
+      "team": "cd castellon",
+      "count": 3
+    },
+    {
+      "team": "maccabi netanya",
+      "count": 2
+    },
+    {
+      "team": "west bromwich albion",
+      "count": 2
+    },
+    {
+      "team": "hercules de alicante",
+      "count": 2
+    },
+    {
+      "team": "sv elversbery",
+      "count": 2
+    },
+    {
+      "team": "johor darul tazim",
+      "count": 2
+    },
+    {
+      "team": "club atletico cerro",
+      "count": 1
+    },
+    {
+      "team": "my chemical romance mcr themed",
+      "count": 1
+    },
+    {
+      "team": "lfc eqt",
+      "count": 1
+    },
+    {
+      "team": "estac troyes",
+      "count": 1
+    },
+    {
+      "team": "dynamo dresden",
+      "count": 1
+    },
+    {
+      "team": "club guarani anniversary",
+      "count": 1
+    },
+    {
+      "team": "birmingham city",
+      "count": 1
+    },
+    {
+      "team": "mls all star game campos",
+      "count": 1
+    },
+    {
+      "team": "lfc stadium red",
+      "count": 1
+    },
+    {
+      "team": "bohemians x kneecap green",
+      "count": 1
+    },
+    {
+      "team": "sportivo luqueno",
+      "count": 1
+    },
+    {
+      "team": "ravenna ronaldinho",
+      "count": 1
+    },
+    {
+      "team": "bohemians orange",
+      "count": 1
+    },
+    {
+      "team": "iphiladelphia union",
+      "count": 1
+    },
+    {
       "team": "lfc",
-      "count": 4
+      "count": 1
+    },
+    {
+      "team": "scu torreense",
+      "count": 1
+    },
+    {
+      "team": "lfc conceptual",
+      "count": 1
+    },
+    {
+      "team": "les marseillaises pink october",
+      "count": 1
+    },
+    {
+      "team": "kawasaki frontale 30th anniversary",
+      "count": 1
     }
   ]
 }
