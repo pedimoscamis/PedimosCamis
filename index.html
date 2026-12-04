@@ -624,6 +624,35 @@
       background: var(--accent); border-color: var(--accent); color: #fff;
     }
 
+    /* Píldoras de grupo (Liga / Tipo / Otros) con desplegable */
+    .cat-btn.cat-group { padding-right: 10px; }
+    .cat-group-sel { color: inherit; opacity: .85; font-weight: 600; }
+    .cat-chevron { width: 12px; height: 12px; display: block; transition: transform .2s; opacity: .7; }
+    .cat-btn.cat-group.open { border-color: var(--accent); color: var(--text); }
+    .cat-btn.cat-group.open .cat-chevron { transform: rotate(180deg); }
+    #cat-dropdown {
+      position: fixed; z-index: 1100; min-width: 210px; padding: 6px;
+      background: rgba(18,18,18,.98); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 14px 40px rgba(0,0,0,.55);
+      display: none; flex-direction: column; gap: 2px;
+      opacity: 0; transform: translateY(-4px); transition: opacity .15s, transform .15s;
+    }
+    #cat-dropdown.open { display: flex; }
+    #cat-dropdown.shown { opacity: 1; transform: none; }
+    .cat-dd-item {
+      display: flex; align-items: center; gap: 10px; width: 100%;
+      background: none; border: 0; border-radius: 8px; cursor: pointer;
+      padding: 9px 12px; text-align: left; white-space: nowrap;
+      font-family: 'Barlow', sans-serif; font-size: 14px; font-weight: 500; color: var(--muted);
+      transition: background .15s, color .15s;
+    }
+    .cat-dd-item:hover { background: rgba(255,255,255,.06); color: var(--text); }
+    .cat-dd-item.active { background: rgba(232,23,60,.14); color: var(--text); font-weight: 700; }
+    .cat-dd-item.active::after {
+      content: ''; margin-left: auto; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+    }
+
     /* ─── Filter Bar ───────────────────────────────────────── */
     #filter-bar {
       background: rgba(8,8,8,0.97);
@@ -2699,6 +2728,14 @@
     #sidebar-nav li button.cat-nuevatemporada:hover,
     #sidebar-nav li button.cat-nuevatemporada.active { background: rgba(232,23,60,.12); color: var(--accent); }
 
+    /* Secciones (Liga / Tipo / Otros) en el sidebar móvil */
+    #sidebar-nav li.sidebar-group-title {
+      border-bottom: 0; padding: 18px 20px 6px;
+      font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+      color: rgba(255,255,255,.4);
+    }
+    #sidebar-nav li.sidebar-sub button { padding: 11px 20px 11px 34px; font-size: 14px; }
+
     /* En móvil: ocultar cat-bar horizontal, mostrar hamburguesa */
     @media (max-width: 768px) {
       #cat-bar { display: none !important; }
@@ -4559,6 +4596,9 @@ const T = {
       especiales: 'Ediciones Especiales', chandals: 'Chándals',
       favoritos: 'Favoritos', gallery: 'Galería',
     },
+    // Barra de categorías agrupada (CAT_GROUPS)
+    cat_groups: { ligas: 'Liga', tipo: 'Tipo', mas: 'Otros' },
+    cat_pill: { nuevatemporada: 'Temporada 26/27' },
   },
   en: {
     search_placeholder: 'Search jersey, team, player…',
@@ -4651,6 +4691,8 @@ const T = {
       especiales: 'Special Editions', chandals: 'Tracksuits',
       favoritos: 'Favourites', gallery: 'Gallery',
     },
+    cat_groups: { ligas: 'League', tipo: 'Type', mas: 'More' },
+    cat_pill: { nuevatemporada: 'Season 26/27' },
   },
 };
 const t = () => T[lang];
@@ -4886,6 +4928,17 @@ function checkIconHtml() {
 // CATEGORIES
 // ═══════════════════════════════════════════════════════════════════════════
 const CAT_ORDER = ['all','nuevatemporada','selecciones','retro','laliga','premier','seriea','bundesliga','ligue1','women','sudamerica','shorts','chandals','nba','kids','europa','otros','mundial2026','gallery','especiales'];
+// Barra de categorías: píldoras sueltas y grupos con desplegable (en móvil,
+// secciones del sidebar). "Todos" no tiene píldora (el logo lleva al inicio)
+// y la galería tampoco. CAT_ORDER se mantiene para otros usos.
+const CAT_GROUPS = [
+  { cat: 'nuevatemporada' },
+  { group: 'ligas', icon: 'selecciones', items: ['selecciones','laliga','premier','seriea','bundesliga','ligue1'] },
+  { cat: 'retro' },
+  { group: 'tipo',  icon: 'chandals',    items: ['women','kids','chandals','shorts'] },
+  { group: 'mas',   icon: 'otros',       items: ['nba','europa','sudamerica','mundial2026','especiales','otros'] },
+];
+const CHEVRON_SVG = '<svg class="cat-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 // Categorías que sólo se muestran en modo socio
 const SOCIO_ONLY_CATS = new Set();
 // Categorías ocultas para usuarios normales (visibles en modo socio o si se accede directamente)
@@ -4906,44 +4959,119 @@ function closeSidebar() {
 function buildCatBar() {
   const bar        = document.getElementById('cat-bar');
   const sidebarNav = document.getElementById('sidebar-nav');
+  closeCatDropdown();
   bar.innerHTML        = '';
   sidebarNav.innerHTML = '';
 
   // Pre-compute si hay productos shorts cargados
   const hasShorts = allProducts.length > 0 && allProducts.some(isShortProduct);
+  const visible = (cat) => !(!socioMode && SOCIO_ONLY_CATS.has(cat))
+    && !(!socioMode && HIDDEN_NORMAL_CATS.has(cat))
+    && !(cat === 'shorts' && !hasShorts);
+  const labelOf = (cat) => t().cat_labels[cat] || t().cats[cat];
 
-  for (const cat of CAT_ORDER) {
-    if (!socioMode && SOCIO_ONLY_CATS.has(cat)) continue;
-    if (!socioMode && HIDDEN_NORMAL_CATS.has(cat)) continue;
-    if (cat === 'shorts' && !hasShorts) continue;
-
-    const label   = t().cat_labels[cat] || t().cats[cat];
-    const icon    = catIconHtml(cat);
-    const isNewSeason = cat === 'nuevatemporada';
-    const isActive = cat === activeCat;
-
-    // ── Pill desktop ────────────────────────────────────────────────────
-    const btn = document.createElement('button');
-    btn.className = 'cat-btn'
-      + (isNewSeason ? ' cat-nuevatemporada' : '')
-      + (isActive    ? ' active'             : '');
-    btn.innerHTML   = icon + `<span>${escHtml(label)}</span>`;
-    btn.dataset.cat  = cat;
-    btn.onclick = () => setCategory(cat);
-    bar.appendChild(btn);
-
-    // ── Ítem sidebar móvil ──────────────────────────────────────────────
-    const li  = document.createElement('li');
-    const sb  = document.createElement('button');
-    sb.className = (isNewSeason ? ' cat-nuevatemporada' : '')
-                 + (isActive    ? ' active'             : '');
-    sb.innerHTML = icon + `<span>${escHtml(label)}</span>`;
+  const sidebarItem = (cat, sub) => {
+    const li = document.createElement('li');
+    if (sub) li.className = 'sidebar-sub';
+    const sb = document.createElement('button');
+    sb.className = (cat === 'nuevatemporada' ? ' cat-nuevatemporada' : '')
+                 + (cat === activeCat        ? ' active'             : '');
+    sb.innerHTML = catIconHtml(cat) + `<span>${escHtml((!sub && t().cat_pill[cat]) || labelOf(cat))}</span>`;
     sb.dataset.cat = cat;
     sb.onclick = () => { setCategory(cat); closeSidebar(); };
     li.appendChild(sb);
     sidebarNav.appendChild(li);
+  };
+
+  for (const entry of CAT_GROUPS) {
+    // ── Píldora suelta ──────────────────────────────────────────────────
+    if (entry.cat) {
+      const cat = entry.cat;
+      if (!visible(cat)) continue;
+      const btn = document.createElement('button');
+      btn.className = 'cat-btn'
+        + (cat === 'nuevatemporada' ? ' cat-nuevatemporada' : '')
+        + (cat === activeCat        ? ' active'             : '');
+      btn.innerHTML  = catIconHtml(cat) + `<span>${escHtml(t().cat_pill[cat] || labelOf(cat))}</span>`;
+      btn.dataset.cat = cat;
+      btn.onclick = () => setCategory(cat);
+      bar.appendChild(btn);
+      sidebarItem(cat, false);
+      continue;
+    }
+
+    // ── Grupo con desplegable ───────────────────────────────────────────
+    const items = entry.items.filter(visible);
+    if (!items.length) continue;
+    const groupLabel = t().cat_groups[entry.group];
+    const current = items.includes(activeCat) ? activeCat : null;
+    const btn = document.createElement('button');
+    btn.className = 'cat-btn cat-group' + (current ? ' active' : '');
+    btn.setAttribute('aria-haspopup', 'true');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.dataset.group = entry.group;
+    btn.innerHTML = (current ? catIconHtml(current) : catIconHtml(entry.icon))
+      + `<span>${escHtml(groupLabel)}</span>`
+      + (current ? `<span class="cat-group-sel">· ${escHtml(labelOf(current))}</span>` : '')
+      + CHEVRON_SVG;
+    btn.onclick = (e) => { e.stopPropagation(); toggleCatDropdown(btn, items); };
+    bar.appendChild(btn);
+
+    const head = document.createElement('li');
+    head.className = 'sidebar-group-title';
+    head.textContent = groupLabel;
+    sidebarNav.appendChild(head);
+    items.forEach(cat => sidebarItem(cat, true));
   }
 }
+
+// ── Desplegable de las píldoras de grupo (uno solo, colgado del body para que
+// el overflow del #cat-bar no lo recorte) ─────────────────────────────────
+let catDropdownBtn = null;
+function toggleCatDropdown(btn, items) {
+  if (catDropdownBtn === btn) { closeCatDropdown(); return; }
+  closeCatDropdown();
+  let dd = document.getElementById('cat-dropdown');
+  if (!dd) {
+    dd = document.createElement('div');
+    dd.id = 'cat-dropdown';
+    dd.setAttribute('role', 'menu');
+    dd.addEventListener('click', e => e.stopPropagation());
+    document.body.appendChild(dd);
+  }
+  dd.innerHTML = '';
+  for (const cat of items) {
+    const it = document.createElement('button');
+    it.className = 'cat-dd-item' + (cat === activeCat ? ' active' : '');
+    it.setAttribute('role', 'menuitem');
+    it.innerHTML = catIconHtml(cat) + `<span>${escHtml(t().cat_labels[cat] || t().cats[cat])}</span>`;
+    it.onclick = () => { closeCatDropdown(); setCategory(cat); };
+    dd.appendChild(it);
+  }
+  const r = btn.getBoundingClientRect();
+  dd.classList.add('open');
+  const left = Math.max(8, Math.min(r.left, window.innerWidth - dd.offsetWidth - 8));
+  dd.style.left = left + 'px';
+  dd.style.top  = (r.bottom + 6) + 'px';
+  requestAnimationFrame(() => dd.classList.add('shown'));
+  btn.classList.add('open');
+  btn.setAttribute('aria-expanded', 'true');
+  catDropdownBtn = btn;
+}
+function closeCatDropdown() {
+  const dd = document.getElementById('cat-dropdown');
+  if (dd) dd.classList.remove('open', 'shown');
+  if (catDropdownBtn) {
+    catDropdownBtn.classList.remove('open');
+    catDropdownBtn.setAttribute('aria-expanded', 'false');
+  }
+  catDropdownBtn = null;
+}
+document.addEventListener('click', closeCatDropdown);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCatDropdown(); });
+window.addEventListener('scroll', () => { if (catDropdownBtn) closeCatDropdown(); }, { passive: true });
+window.addEventListener('resize', closeCatDropdown);
+document.getElementById('cat-bar').addEventListener('scroll', closeCatDropdown, { passive: true });
 
 // Inyecta el icono de categoría en los títulos de las filas destacadas de la
 // home y en los badges "26/27"/"2026" (sustituye a los emojis que llevaban
