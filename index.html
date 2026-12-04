@@ -410,129 +410,172 @@
       text-decoration: line-through; margin-right: 6px;
     }
 
-    /* ═══ BLACK FRIDAY (evento temporal) ═══════════════════════════════════
-       Todo cuelga de body.bf-on (lo pone syncBlackFriday() en el JS) o de
-       elementos #bf-* que van con `hidden`: con BLACK_FRIDAY.active = false
-       nada de esto se ve. Para borrarlo, elimina este bloque entero. */
-    :root { --bf-gold: #ffcc33; --bf-gold-2: #ff9f1c; }
-    .badge-bf {
-      background: #000; color: var(--bf-gold);
-      border: 1px solid var(--bf-gold); box-shadow: 0 0 10px rgba(255,204,51,.35);
+    /* ═══ PROMO: ESPECIAL NAVIDAD (evento temporal) ═════════════════════════
+       Todo cuelga de body.promo-on (lo pone syncPromo() en el JS) o de
+       elementos #promo-* que van con `hidden`: con PROMO.active = false
+       (o pasada PROMO.endsAt) nada de esto se ve. Para cambiar de campaña
+       basta con tocar estas variables, los textos de PROMO_TEXT y el título
+       del hero; la lógica de precios no depende del diseño. */
+    :root {
+      --promo-red: #d42a3c; --promo-red-dk: #7e0f1e;
+      --promo-green: #1f8a4c; --promo-green-dk: #0b3d23;
+      --promo-gold: #f5c451; --promo-gold-2: #e09a2b;
     }
-    .bf-price { color: var(--bf-gold); }
-    .featured-card-price .bf-price, .price-main .bf-price { text-shadow: 0 0 12px rgba(255,204,51,.25); }
+    .badge-promo {
+      background: var(--promo-red); color: #fff;
+      border: 1px solid rgba(245,196,81,.7); box-shadow: 0 0 10px rgba(212,42,60,.4);
+    }
+    .promo-price { color: var(--promo-gold); }
+    .featured-card-price .promo-price, .price-main .promo-price { text-shadow: 0 0 12px rgba(245,196,81,.25); }
 
-    /* Barra superior con cuenta atrás */
-    #bf-bar {
+    /* Barra superior con cuenta atrás: rojo navidad con ribete de cinta de regalo */
+    #promo-bar {
       display: flex; align-items: center; justify-content: center; gap: 10px;
       width: 100%; border: 0; cursor: pointer;
-      padding: 7px 16px; font-family: 'Barlow', sans-serif;
+      padding: 7px 16px 9px; font-family: 'Barlow', sans-serif;
       font-size: 13px; font-weight: 700; color: #fff; letter-spacing: .02em;
-      background: linear-gradient(90deg, #000 0%, #1a1405 50%, #000 100%);
-      border-bottom: 1px solid rgba(255,204,51,.45);
+      background: linear-gradient(90deg, var(--promo-red-dk) 0%, #b3172b 50%, var(--promo-red-dk) 100%);
       position: relative; overflow: hidden;
     }
-    #bf-bar[hidden] { display: none; }
-    #bf-bar::after { /* brillo que recorre la barra */
+    #promo-bar::before { /* ribete inferior a franjas verde/dorado */
+      content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+      background: repeating-linear-gradient(90deg, var(--promo-green) 0 14px, var(--promo-gold) 14px 18px);
+    }
+    #promo-bar[hidden] { display: none; }
+    #promo-bar::after { /* brillo que recorre la barra */
       content: ''; position: absolute; inset: 0; width: 40%;
-      background: linear-gradient(100deg, transparent, rgba(255,204,51,.18), transparent);
-      transform: translateX(-120%); animation: bf-shine 4.5s ease-in-out infinite;
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,.14), transparent);
+      transform: translateX(-120%); animation: promo-shine 5s ease-in-out infinite;
       pointer-events: none;
     }
-    @keyframes bf-shine { 60%, 100% { transform: translateX(320%); } }
-    .bf-bar-tag {
+    @keyframes promo-shine { 60%, 100% { transform: translateX(320%); } }
+    .promo-bar-tag {
+      display: inline-flex; align-items: center; gap: 5px;
       font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 1.5px;
-      background: var(--bf-gold); color: #000; padding: 1px 8px 0; border-radius: 3px;
+      background: #fff; color: var(--promo-red-dk); padding: 1px 8px 0; border-radius: 3px;
     }
-    .bf-bar-count {
-      font-variant-numeric: tabular-nums; color: var(--bf-gold);
+    .promo-bar-tag svg { width: 12px; height: 12px; margin-top: -1px; color: var(--promo-green); }
+    .promo-bar-count {
+      font-variant-numeric: tabular-nums; color: var(--promo-gold);
       font-family: 'Bebas Neue', sans-serif; font-size: 17px; letter-spacing: 1px; min-width: 92px; text-align: left;
     }
 
-    /* Hero: fondo más oscuro con resplandor dorado */
-    body.bf-on #hero::after {
+    /* Hero: luz cálida roja/verde y nieve cayendo */
+    body.promo-on #hero::after {
       background:
-        radial-gradient(ellipse 60% 45% at 50% 0%, rgba(255,204,51,.16) 0%, transparent 70%),
-        radial-gradient(ellipse at center, rgba(0,0,0,.78) 0%, rgba(0,0,0,.92) 100%);
+        radial-gradient(ellipse 45% 40% at 15% 0%, rgba(212,42,60,.28) 0%, transparent 70%),
+        radial-gradient(ellipse 45% 40% at 85% 0%, rgba(31,138,76,.26) 0%, transparent 70%),
+        radial-gradient(ellipse at center, rgba(0,0,0,.72) 0%, rgba(0,0,0,.9) 100%);
     }
-    #bf-hero { text-align: center; margin: 0 auto 6px; max-width: 900px; }
-    #bf-hero[hidden] { display: none; }
-    .bf-hero-kicker {
-      display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .16em;
-      text-transform: uppercase; color: var(--bf-gold);
-      border: 1px solid rgba(255,204,51,.5); border-radius: 99px; padding: 4px 14px;
-      animation: bf-pulse 2.2s ease-in-out infinite;
+    #hero > #promo-snow {
+      position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      background-image:
+        radial-gradient(3px 3px at 20px 30px, rgba(255,255,255,.95) 50%, transparent 51%),
+        radial-gradient(3px 3px at 140px 80px, rgba(255,255,255,.8) 50%, transparent 51%),
+        radial-gradient(3px 3px at 80px 150px, rgba(255,255,255,.8) 50%, transparent 51%),
+        radial-gradient(2px 2px at 190px 190px, rgba(255,255,255,.6) 50%, transparent 51%),
+        radial-gradient(3px 3px at 60px 60px, rgba(255,255,255,.5) 50%, transparent 51%),
+        radial-gradient(4px 4px at 170px 20px, rgba(255,255,255,.45) 50%, transparent 51%),
+        radial-gradient(4px 4px at 110px 120px, rgba(255,255,255,.35) 50%, transparent 51%);
+      background-size: 220px 220px, 220px 220px, 220px 220px, 220px 220px, 300px 300px, 300px 300px, 300px 300px;
+      animation: promo-snow 14s linear infinite;
     }
-    @keyframes bf-pulse { 50% { box-shadow: 0 0 0 6px rgba(255,204,51,0); background: rgba(255,204,51,.08); } }
-    .bf-hero-title {
+    #promo-snow[hidden] { display: none; }
+    @keyframes promo-snow {
+      to { background-position: 30px 220px, -20px 220px, 20px 220px, -30px 220px, 40px 300px, -40px 300px, 20px 300px; }
+    }
+    #promo-hero { text-align: center; margin: 0 auto 6px; max-width: 900px; }
+    #promo-hero[hidden] { display: none; }
+    .promo-hero-kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 700; letter-spacing: .16em;
+      text-transform: uppercase; color: #fff;
+      background: rgba(31,138,76,.22);
+      border: 1px solid rgba(245,196,81,.55); border-radius: 99px; padding: 5px 14px;
+    }
+    .promo-hero-kicker svg { width: 13px; height: 13px; color: var(--promo-gold); }
+    .promo-hero-title {
       font-family: 'Bebas Neue', sans-serif; line-height: .9; letter-spacing: 3px;
-      font-size: clamp(56px, 10vw, 128px); color: #fff; margin-top: 10px;
+      font-size: clamp(52px, 9vw, 116px); color: #fff; margin-top: 12px;
       text-shadow: 0 8px 40px rgba(0,0,0,.8);
     }
-    .bf-hero-title span { color: transparent; -webkit-text-stroke: 2px var(--bf-gold); }
-    .bf-hero-deal {
-      display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap;
-      margin-top: 4px;
-    }
-    .bf-hero-pct {
-      font-family: 'Bebas Neue', sans-serif; line-height: 1;
-      font-size: clamp(64px, 11vw, 140px);
-      background: linear-gradient(180deg, #fff3b0 0%, var(--bf-gold) 45%, var(--bf-gold-2) 100%);
+    .promo-hero-title span {
+      background: linear-gradient(180deg, #ff8a95 0%, #f03a4e 45%, #c81d31 100%);
       -webkit-background-clip: text; background-clip: text; color: transparent;
-      filter: drop-shadow(0 6px 28px rgba(255,170,30,.35));
+      filter: drop-shadow(0 4px 26px rgba(240,58,78,.55));
     }
-    .bf-hero-deal-txt {
+    .promo-hero-deal {
+      display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap;
+      margin-top: 2px;
+    }
+    .promo-hero-pct {
+      font-family: 'Bebas Neue', sans-serif; line-height: 1;
+      font-size: clamp(60px, 10vw, 128px);
+      background: linear-gradient(180deg, #fff6d6 0%, var(--promo-gold) 50%, var(--promo-gold-2) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 6px 28px rgba(245,196,81,.35));
+    }
+    .promo-hero-deal-txt {
       font-family: 'Bebas Neue', sans-serif; font-size: clamp(26px, 3.6vw, 44px);
       letter-spacing: 2px; color: #fff; text-align: left; line-height: 1;
     }
-    .bf-hero-count { display: flex; justify-content: center; gap: 8px; margin: 10px 0 14px; }
-    .bf-cd {
+    .promo-hero-deal-txt small {
+      display: block; font-family: 'Barlow', sans-serif; font-size: 12px; font-weight: 600;
+      letter-spacing: .04em; color: rgba(255,255,255,.6); margin-top: 6px;
+    }
+    .promo-hero-count { display: flex; justify-content: center; gap: 8px; margin: 10px 0 14px; }
+    .promo-cd {
       min-width: 64px; padding: 8px 6px 6px; border-radius: 8px;
-      background: rgba(255,255,255,.06); border: 1px solid rgba(255,204,51,.3);
+      background: rgba(255,255,255,.06); border: 1px solid rgba(245,196,81,.3);
+      border-top: 3px solid var(--promo-red);
       display: flex; flex-direction: column; align-items: center;
     }
-    .bf-cd b {
+    .promo-cd:nth-child(even) { border-top-color: var(--promo-green); }
+    .promo-cd b {
       font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 32px; line-height: 1;
       color: #fff; font-variant-numeric: tabular-nums;
     }
-    .bf-cd small { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.55); }
-    .bf-hero-cta {
+    .promo-cd small { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+    .promo-hero-cta {
       font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 1.5px;
-      background: var(--bf-gold); color: #000; border: 0; border-radius: 99px;
+      background: linear-gradient(180deg, #e2384a, var(--promo-red) 60%, #b51d2e);
+      color: #fff; border: 1px solid rgba(245,196,81,.6); border-radius: 99px;
       padding: 12px 28px 10px; cursor: pointer;
-      box-shadow: 0 8px 30px rgba(255,204,51,.3); transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 8px 30px rgba(212,42,60,.4); transition: transform .2s, box-shadow .2s;
     }
-    .bf-hero-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(255,204,51,.45); }
-    body.bf-on #vt-price .price-original { font-size: 22px; font-family: 'Bebas Neue', sans-serif; color: rgba(255,255,255,.5); }
-    body.bf-on #vt-price .badge-bf { font-family: 'Barlow', sans-serif; font-size: 13px; padding: 3px 8px; }
+    .promo-hero-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(212,42,60,.55); }
+    body.promo-on #vt-price .price-original { font-size: 22px; font-family: 'Bebas Neue', sans-serif; color: rgba(255,255,255,.5); }
+    body.promo-on #vt-price .badge-promo { font-family: 'Barlow', sans-serif; font-size: 13px; padding: 3px 8px; }
 
-    /* Etiqueta "-20%" sobre la foto de cada tarjeta del catálogo */
-    body.bf-on .card-img-wrap::after {
-      content: var(--bf-label, '-20%'); position: absolute; left: 8px; bottom: 8px; z-index: 2;
+    /* Etiqueta del descuento sobre la foto de cada tarjeta del catálogo */
+    body.promo-on .card-img-wrap::after {
+      content: var(--promo-label, '-15%'); position: absolute; left: 8px; bottom: 8px; z-index: 2;
       font-family: 'Bebas Neue', sans-serif; font-size: 15px; letter-spacing: 1px; line-height: 1;
-      background: #000; color: var(--bf-gold); border: 1px solid var(--bf-gold);
+      background: var(--promo-red); color: #fff; border: 1px solid var(--promo-gold);
       padding: 4px 7px 2px; border-radius: 4px; pointer-events: none;
+      box-shadow: 0 2px 8px rgba(0,0,0,.35);
     }
 
     @media (max-width: 700px) {
-      #bf-bar { font-size: 11px; gap: 7px; padding: 6px 10px; }
-      .bf-bar-tag { font-size: 14px; }
-      .bf-bar-count { font-size: 15px; min-width: 78px; }
-      .bf-hero-title { letter-spacing: 2px; }
-      .bf-hero-deal { gap: 8px; }
-      .bf-hero-deal-txt { text-align: center; width: 100%; }
-      .bf-cd { min-width: 56px; }
-      .bf-cd b { font-size: 26px; }
+      #promo-bar { font-size: 11px; gap: 7px; padding: 6px 10px 8px; }
+      .promo-bar-tag { font-size: 14px; }
+      .promo-bar-count { font-size: 15px; min-width: 78px; }
+      .promo-hero-title { letter-spacing: 2px; }
+      .promo-hero-deal { gap: 8px; }
+      .promo-hero-deal-txt { text-align: center; width: 100%; }
+      .promo-cd { min-width: 56px; }
+      .promo-cd b { font-size: 26px; }
     }
-    .bf-short { display: none; }
+    .promo-short { display: none; }
     @media (max-width: 480px) {
-      .bf-long { display: none; }
-      .bf-short { display: inline; }
+      .promo-long { display: none; }
+      .promo-short { display: inline; }
+      .promo-hero-kicker { font-size: 10px; letter-spacing: .08em; padding: 5px 12px; white-space: nowrap; }
     }
     @media (prefers-reduced-motion: reduce) {
-      #bf-bar::after, .bf-hero-kicker { animation: none; }
+      #promo-bar::after, #hero > #promo-snow { animation: none; }
     }
-    /* ═══ /BLACK FRIDAY ═══ */
+    /* ═══ /PROMO ═══ */
 
     /* ─── Category Bar ─────────────────────────────────────── */
     #cat-bar {
@@ -3166,13 +3209,13 @@
 <!-- ─── Sticky Wrapper ──────────────────────────────────────────────────── -->
 <div id="sticky-wrapper">
 
-<!-- ═══ BLACK FRIDAY: barra superior (se muestra sola mientras BLACK_FRIDAY esté activo) ═══ -->
-<button id="bf-bar" type="button" hidden onclick="goHome()">
-  <span class="bf-bar-tag">BLACK FRIDAY</span>
-  <span class="bf-bar-msg" id="bf-bar-msg"></span>
-  <span class="bf-bar-count" id="bf-bar-count"></span>
+<!-- ═══ PROMO: barra superior (se muestra sola mientras PROMO esté activa) ═══ -->
+<button id="promo-bar" type="button" hidden onclick="goHome()">
+  <span class="promo-bar-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/></svg><span id="promo-bar-tag"></span></span>
+  <span class="promo-bar-msg" id="promo-bar-msg"></span>
+  <span class="promo-bar-count" id="promo-bar-count"></span>
 </button>
-<!-- ═══ /BLACK FRIDAY ═══ -->
+<!-- ═══ /PROMO ═══ -->
 
 <!-- ─── Header ─────────────────────────────────────────────────────────── -->
 <header id="header">
@@ -3265,20 +3308,21 @@
 <!-- ─── Hero ──────────────────────────────────────────────────────────── -->
 <section id="hero">
   <h1 id="hero-season-title">LA TEMPORADA <span>26/27</span><br class="hero-title-break"> YA ESTÁ AQUÍ</h1>
-  <!-- ═══ BLACK FRIDAY: cabecera del hero (textos en BF_TEXT, JS) ═══ -->
-  <div id="bf-hero" hidden>
-    <div class="bf-hero-kicker" id="bf-hero-kicker"></div>
-    <div class="bf-hero-title">BLACK <span>FRIDAY</span></div>
-    <div class="bf-hero-deal">
-      <span class="bf-hero-pct" id="bf-hero-pct">-20%</span>
-      <span class="bf-hero-deal-txt" id="bf-hero-deal-txt"></span>
+  <!-- ═══ PROMO: nieve + cabecera del hero (textos en PROMO_TEXT, JS) ═══ -->
+  <div id="promo-snow" hidden></div>
+  <div id="promo-hero" hidden>
+    <div class="promo-hero-kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/></svg><span id="promo-hero-kicker"></span></div>
+    <div class="promo-hero-title" id="promo-hero-title"></div>
+    <div class="promo-hero-deal">
+      <span class="promo-hero-pct" id="promo-hero-pct"></span>
+      <span class="promo-hero-deal-txt" id="promo-hero-deal-txt"></span>
     </div>
-    <div class="bf-hero-count" id="bf-hero-count" aria-live="off"></div>
-    <div class="bf-hero-actions">
-      <button type="button" class="bf-hero-cta" id="bf-hero-cta" onclick="setCategory('nuevatemporada')"></button>
+    <div class="promo-hero-count" id="promo-hero-count" aria-live="off"></div>
+    <div class="promo-hero-actions">
+      <button type="button" class="promo-hero-cta" id="promo-hero-cta" onclick="setCategory('nuevatemporada')"></button>
     </div>
   </div>
-  <!-- ═══ /BLACK FRIDAY ═══ -->
+  <!-- ═══ /PROMO ═══ -->
   <div id="vestuario" aria-roledescription="carrusel" aria-label="Camisetas destacadas">
     <div id="vt-info" aria-live="polite">
       <span id="vt-season"></span>
@@ -4106,117 +4150,124 @@ const SOCIO_CODES    = new Set(['GIL13','BOSS7','JORGE71','MALYZ15',
 // Códigos de descuento 33% (precios normales con -33%, vista de usuario normal)
 const DISCOUNT_CODES = new Set(['TAYRON18', 'VALKYBRAWLER']);
 
-// ═══ BLACK FRIDAY (evento temporal) ═════════════════════════════════════════
-// -20% en el precio base de cada artículo (modo normal). NO se descuentan
+// ═══ PROMO: ESPECIAL NAVIDAD (evento temporal) ══════════════════════════════
+// Descuento en el precio base de cada artículo (modo normal). NO se descuentan
 // personalización (nombre/dorsal), parches ni envío. Socios y Superadmin no
-// cambian. Los cupones no se acumulan: si el cliente mete uno, sustituye al
-// Black Friday (y si no mejora el -20% se rechaza con un aviso).
-// PARA RETIRARLO: active: false (o simplemente deja pasar `endsAt`: a partir
-// de esa fecha la web vuelve sola a como estaba). Para borrarlo del todo,
-// busca "BLACK FRIDAY" en este archivo: CSS, HTML y JS están en bloques marcados.
-const BLACK_FRIDAY = {
+// cambian. Los cupones no se acumulan: si el cliente mete uno, sustituye a la
+// promoción (y si no la mejora se rechaza con un aviso).
+// PARA RETIRARLA: active: false (o simplemente deja pasar `endsAt`: a partir
+// de esa fecha la web vuelve sola a como estaba). Para otra campaña cambia
+// name/pct/endsAt, los textos de PROMO_TEXT y los colores del bloque CSS "PROMO".
+const PROMO = {
   active: true,
-  pct:    0.20,
-  endsAt: '2026-12-01T00:00:00+01:00', // fin del Cyber Monday (lunes 30, 23:59 hora peninsular)
+  name:   'Especial Navidad',     // aparece en checkout, desglose y pedido
+  pct:    0.15,
+  endsAt: '2027-01-31T00:00:00+01:00', // fin del sábado 30 de enero, 23:59 hora peninsular
 };
 
-/** true si el -20% se aplica ahora mismo a este visitante. */
-function isBlackFriday() {
-  return BLACK_FRIDAY.active
-    && Date.now() < new Date(BLACK_FRIDAY.endsAt).getTime()
+/** true si el descuento se aplica ahora mismo a este visitante. */
+function isPromo() {
+  return PROMO.active
+    && Date.now() < new Date(PROMO.endsAt).getTime()
     && !socioMode && !adminMode && !discountMode && !variableCouponMode;
 }
 
 /** true si el evento está en marcha (aunque el visitante tenga un modo especial). */
-function blackFridayRunning() {
-  return BLACK_FRIDAY.active && Date.now() < new Date(BLACK_FRIDAY.endsAt).getTime();
+function promoRunning() {
+  return PROMO.active && Date.now() < new Date(PROMO.endsAt).getTime();
 }
 
-/** Aplica el -20% a un precio base (al céntimo, sin redondear al alza). */
-function bfPrice(base) {
-  return Math.round(base * (1 - BLACK_FRIDAY.pct) * 100) / 100;
+/** Aplica el descuento a un precio base (al céntimo, sin redondear al alza). */
+function promoPrice(base) {
+  return Math.round(base * (1 - PROMO.pct) * 100) / 100;
 }
 
-/** Etiqueta del descuento, p. ej. "-20%". */
-function bfLabel() { return `-${Math.round(BLACK_FRIDAY.pct * 100)}%`; }
+/** Etiqueta del descuento, p. ej. "-15%". */
+function promoLabel() { return `-${Math.round(PROMO.pct * 100)}%`; }
 
 /** HTML de precio tachado + rebajado (size: 'sm' en filas del home; 'nobadge' en
- *  tarjetas del catálogo, que ya llevan la etiqueta "-20%" sobre la foto). */
-function bfPriceHtml(base, size) {
+ *  tarjetas del catálogo, que ya llevan la etiqueta del descuento sobre la foto). */
+function promoPriceHtml(base, size) {
   const style = size === 'sm' ? ' style="font-size:8px;padding:1px 4px;"' : '';
-  const badge = size === 'nobadge' ? '' : `<span class="badge-discount badge-bf"${style}>${bfLabel()}</span>`;
-  return `<span class="price-original">${fmtEur(base)}</span><span class="bf-price">${fmtEur(bfPrice(base))}</span>${badge}`;
+  const badge = size === 'nobadge' ? '' : `<span class="badge-discount badge-promo"${style}>${promoLabel()}</span>`;
+  return `<span class="price-original">${fmtEur(base)}</span><span class="promo-price">${fmtEur(promoPrice(base))}</span>${badge}`;
 }
 
-const BF_TEXT = {
+const PROMO_TEXT = {
   es: {
-    bar:    (pct) => `${pct} en toda la tienda · Termina en`,
+    tag:    'NAVIDAD',
+    bar:    (pct) => `${pct} en toda la tienda hasta el 30 de enero · Termina en`,
     barShort: (pct) => `${pct} en todo`,
-    kicker: 'Solo hasta el lunes 30 a medianoche',
-    deal:   'EN TODA LA TIENDA',
-    cta:    'VER LA TEMPORADA 26/27 →',
+    kicker: 'Especial Navidad · Hasta el 30 de enero',
+    title:  'FELIZ <span>NAVIDAD</span>',
+    deal:   'EN TODA LA TIENDA<small>Regala la camiseta de su equipo</small>',
+    cta:    'ENCONTRAR SU REGALO →',
     units:  ['días', 'horas', 'min', 'seg'],
-    ticker: (pct) => [`Black Friday: ${pct} en toda la tienda`, `${pct} en todas las camisetas · solo hasta el lunes`],
-    title:  (pct) => `BLACK FRIDAY ${pct} · PedimosCamis`,
+    ticker: (pct) => [`Especial Navidad: ${pct} en toda la tienda`, `${pct} en todas las camisetas · hasta el 30 de enero`],
+    docTitle: (pct) => `NAVIDAD ${pct} · PedimosCamis`,
   },
   en: {
-    bar:    (pct) => `${pct} off everything · Ends in`,
+    tag:    'CHRISTMAS',
+    bar:    (pct) => `${pct} off everything until 30 January · Ends in`,
     barShort: (pct) => `${pct} off all`,
-    kicker: 'Only until Monday 30th at midnight',
-    deal:   'STORE-WIDE',
-    cta:    'SHOP THE 26/27 SEASON →',
+    kicker: 'Christmas Special · Until 30 January',
+    title:  'MERRY <span>CHRISTMAS</span>',
+    deal:   'STORE-WIDE<small>Gift them their team\'s shirt</small>',
+    cta:    'FIND THEIR GIFT →',
     units:  ['days', 'hrs', 'min', 'sec'],
-    ticker: (pct) => [`Black Friday: ${pct} off everything`, `${pct} off every shirt · until Monday only`],
-    title:  (pct) => `BLACK FRIDAY ${pct} · PedimosCamis`,
+    ticker: (pct) => [`Christmas Special: ${pct} off everything`, `${pct} off every shirt · until 30 January`],
+    docTitle: (pct) => `CHRISTMAS ${pct} · PedimosCamis`,
   },
 };
-const BF_BASE_TITLE = document.title;
-let bfTimer = null;
+const PROMO_BASE_TITLE = document.title;
+let promoTimer = null;
 
-/** Muestra u oculta todo lo del Black Friday según el modo actual (se llama desde renderAll). */
-function syncBlackFriday() {
-  const on  = isBlackFriday();
-  const txt = BF_TEXT[lang] || BF_TEXT.es;
-  const changed = document.body.classList.contains('bf-on') !== on;
-  document.body.classList.toggle('bf-on', on);
+/** Muestra u oculta todo lo de la promoción según el modo actual (se llama desde renderAll). */
+function syncPromo() {
+  const on  = isPromo();
+  const txt = PROMO_TEXT[lang] || PROMO_TEXT.es;
+  const changed = document.body.classList.contains('promo-on') !== on;
+  document.body.classList.toggle('promo-on', on);
   if (changed && typeof renderVestuarioTicker === 'function') renderVestuarioTicker();
-  const bar  = document.getElementById('bf-bar');
-  const hero = document.getElementById('bf-hero');
-  if (bar)  bar.hidden  = !on;
-  if (hero) hero.hidden = !on;
-  document.title = on ? txt.title(bfLabel()) : BF_BASE_TITLE;
-  if (!on) { clearInterval(bfTimer); bfTimer = null; return; }
+  for (const id of ['promo-bar', 'promo-hero', 'promo-snow']) {
+    const el = document.getElementById(id);
+    if (el) el.hidden = !on;
+  }
+  document.title = on ? txt.docTitle(promoLabel()) : PROMO_BASE_TITLE;
+  if (!on) { clearInterval(promoTimer); promoTimer = null; return; }
 
-  document.getElementById('bf-bar-msg').innerHTML =
-    `<span class="bf-long">${txt.bar(bfLabel())}</span><span class="bf-short">${txt.barShort(bfLabel())}</span>`;
-  document.body.style.setProperty('--bf-label', `"${bfLabel()}"`);
-  document.getElementById('bf-hero-kicker').textContent   = txt.kicker;
-  document.getElementById('bf-hero-pct').textContent      = bfLabel();
-  document.getElementById('bf-hero-deal-txt').textContent = txt.deal;
-  document.getElementById('bf-hero-cta').textContent      = txt.cta;
-  bfTick();
-  if (!bfTimer) bfTimer = setInterval(bfTick, 1000);
+  document.getElementById('promo-bar-msg').innerHTML =
+    `<span class="promo-long">${txt.bar(promoLabel())}</span><span class="promo-short">${txt.barShort(promoLabel())}</span>`;
+  document.body.style.setProperty('--promo-label', `"${promoLabel()}"`);
+  document.getElementById('promo-bar-tag').textContent       = txt.tag;
+  document.getElementById('promo-hero-kicker').textContent   = txt.kicker;
+  document.getElementById('promo-hero-title').innerHTML      = txt.title;
+  document.getElementById('promo-hero-pct').textContent      = promoLabel();
+  document.getElementById('promo-hero-deal-txt').innerHTML   = txt.deal;
+  document.getElementById('promo-hero-cta').textContent      = txt.cta;
+  promoTick();
+  if (!promoTimer) promoTimer = setInterval(promoTick, 1000);
 }
 
 /** Cuenta atrás de la barra y del hero. Al llegar a cero la web vuelve a la normalidad. */
-function bfTick() {
-  const left = new Date(BLACK_FRIDAY.endsAt).getTime() - Date.now();
+function promoTick() {
+  const left = new Date(PROMO.endsAt).getTime() - Date.now();
   if (left <= 0) {
-    clearInterval(bfTimer); bfTimer = null;
-    renderAll(); renderCartItems(); // isBlackFriday() ya es false: precios normales
+    clearInterval(promoTimer); promoTimer = null;
+    renderAll(); renderCartItems(); // isPromo() ya es false: precios normales
     return;
   }
   const s = Math.floor(left / 1000);
   const parts = [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60];
   const pad = (n) => String(n).padStart(2, '0');
-  const units = (BF_TEXT[lang] || BF_TEXT.es).units;
-  const bar = document.getElementById('bf-bar-count');
+  const units = (PROMO_TEXT[lang] || PROMO_TEXT.es).units;
+  const bar = document.getElementById('promo-bar-count');
   if (bar) bar.textContent = `${parts[0]}d ${pad(parts[1])}:${pad(parts[2])}:${pad(parts[3])}`;
-  const hero = document.getElementById('bf-hero-count');
+  const hero = document.getElementById('promo-hero-count');
   if (hero) hero.innerHTML = parts.map((n, i) =>
-    `<span class="bf-cd"><b>${i ? pad(n) : n}</b><small>${units[i]}</small></span>`).join('');
+    `<span class="promo-cd"><b>${i ? pad(n) : n}</b><small>${units[i]}</small></span>`).join('');
 }
-// ═══ /BLACK FRIDAY ══════════════════════════════════════════════════════════
+// ═══ /PROMO ══════════════════════════════════════════════════════════
 
 // ── Cupones de descuento variable ────────────────────────────────────────────
 // Edita este objeto para añadir, cambiar o eliminar cupones promocionales.
@@ -4729,7 +4780,7 @@ async function init() {
   acctInit();
 
   updateLangUI();
-  syncBlackFriday(); // BLACK FRIDAY: visible ya, antes de que cargue el catálogo
+  syncPromo(); // PROMO: visible ya, antes de que cargue el catálogo
   buildCatBar();
   renderStaticCatIcons();
   document.getElementById('results-info').textContent = t().loading;
@@ -5181,8 +5232,8 @@ function vtRenderPrice() {
   const sizes = p.sizes || [];
   const note = vt.flipped ? `+${t().price_fmt(socioMode ? 3 / EUR_RATE : 3).main} ${t().vt_name_extra}`
     : sizes.length > 1 ? `${t().sizes} ${sizes[0]}–${sizes[sizes.length - 1]}` : '';
-  // BLACK FRIDAY: precio antiguo tachado + rebajado
-  const priceTxt = isBlackFriday() ? bfPriceHtml(getDisplayPrice(p)) : escHtml(main);
+  // PROMO: precio antiguo tachado + rebajado
+  const priceTxt = isPromo() ? promoPriceHtml(getDisplayPrice(p)) : escHtml(main);
   el.innerHTML = `${priceTxt}${note ? `<small>${escHtml(note)}</small>` : ''}`;
 }
 
@@ -5290,7 +5341,7 @@ function renderVestuarioTicker() {
     if (season) items.unshift(t().vt_tick_season(season));
     if (fresh >= 20) items.unshift(t().vt_tick_fresh(fresh));
   }
-  if (isBlackFriday()) items.unshift(...(BF_TEXT[lang] || BF_TEXT.es).ticker(bfLabel())); // BLACK FRIDAY
+  if (isPromo()) items.unshift(...(PROMO_TEXT[lang] || PROMO_TEXT.es).ticker(promoLabel())); // PROMO
   const set = items.map(s => `<span class="vt-tick">${escHtml(s)}</span>`).join('');
   if (set === vtTicker.html) return; // mismo contenido: no tocar (evita saltos)
   vtTicker.html = set;
@@ -6494,8 +6545,8 @@ function renderFeaturedNewSeason() {
       const discounted = getVariableCouponPrice(price);
       const pctLabel   = `-${Math.round(variableCouponPct * 100)}%`;
       priceHtml = `<span class="price-original">${fmtEur(price)}</span>${fmtEur(discounted)}<span class="badge-discount" style="font-size:8px;padding:1px 4px;">${pctLabel}</span>`;
-    } else if (isBlackFriday()) {
-      priceHtml = bfPriceHtml(price, 'sm');
+    } else if (isPromo()) {
+      priceHtml = promoPriceHtml(price, 'sm');
     } else {
       const { main } = t().price_fmt(price);
       priceHtml = main;
@@ -6562,8 +6613,8 @@ function renderFeaturedRecientes() {
       const discounted = getVariableCouponPrice(price);
       const pctLabel   = `-${Math.round(variableCouponPct * 100)}%`;
       priceHtml = `<span class="price-original">${fmtEur(price)}</span>${fmtEur(discounted)}<span class="badge-discount" style="font-size:8px;padding:1px 4px;">${pctLabel}</span>`;
-    } else if (isBlackFriday()) {
-      priceHtml = bfPriceHtml(price, 'sm');
+    } else if (isPromo()) {
+      priceHtml = promoPriceHtml(price, 'sm');
     } else {
       const { main } = t().price_fmt(price);
       priceHtml = main;
@@ -6661,8 +6712,8 @@ function renderFeaturedSecondStar() {
       const discounted = getVariableCouponPrice(price);
       const pctLabel   = `-${Math.round(variableCouponPct * 100)}%`;
       priceHtml = `<span class="price-original">${fmtEur(price)}</span>${fmtEur(discounted)}<span class="badge-discount" style="font-size:8px;padding:1px 4px;">${pctLabel}</span>`;
-    } else if (isBlackFriday()) {
-      priceHtml = bfPriceHtml(price, 'sm');
+    } else if (isPromo()) {
+      priceHtml = promoPriceHtml(price, 'sm');
     } else {
       const { main } = t().price_fmt(price);
       priceHtml = main;
@@ -6730,8 +6781,8 @@ function renderFeatured() {
       const discounted = getVariableCouponPrice(price);
       const pctLabel   = `-${Math.round(variableCouponPct * 100)}%`;
       priceHtml = `<span class="price-original">${fmtEur(price)}</span>${fmtEur(discounted)}<span class="badge-discount" style="font-size:8px;padding:1px 4px;">${pctLabel}</span>`;
-    } else if (isBlackFriday()) {
-      priceHtml = bfPriceHtml(price, 'sm');
+    } else if (isPromo()) {
+      priceHtml = promoPriceHtml(price, 'sm');
     } else {
       const { main } = t().price_fmt(price);
       priceHtml = main;
@@ -6808,8 +6859,8 @@ function renderHomeRow(sectionId, scrollId, cat, limit = 12) {
     } else if (variableCouponMode) {
       const discounted = getVariableCouponPrice(price);
       priceHtml = `<span class="price-original">${fmtEur(price)}</span>${fmtEur(discounted)}<span class="badge-discount" style="font-size:8px;padding:1px 4px;">-${Math.round(variableCouponPct*100)}%</span>`;
-    } else if (isBlackFriday()) {
-      priceHtml = bfPriceHtml(price, 'sm');
+    } else if (isPromo()) {
+      priceHtml = promoPriceHtml(price, 'sm');
     } else {
       priceHtml = t().price_fmt(price).main;
     }
@@ -7312,7 +7363,7 @@ function renderAll() {
   if (mainGrid) mainGrid.style.display = '';
 
   hero.style.display = (activeCat === 'all' && !searchQuery) ? 'block' : 'none';
-  syncBlackFriday(); // BLACK FRIDAY: barra, hero y título según el modo actual
+  syncPromo(); // PROMO: barra, hero y título según el modo actual
   vtRenderPrice(); // socio/admin cambian el precio mostrado
 
   renderGallery();
@@ -7773,8 +7824,8 @@ function createCard(p, idx = 0) {
     const pctLabel   = `-${Math.round(variableCouponPct * 100)}%`;
     priceHtml    = `<span class="price-original">${fmtEur(base)}</span>${fmtEur(discounted)}<span class="badge-discount">${pctLabel}</span>`;
     priceSubHtml = '';
-  } else if (isBlackFriday()) {
-    priceHtml    = bfPriceHtml(base, 'nobadge'); // la etiqueta -20% ya va sobre la foto
+  } else if (isPromo()) {
+    priceHtml    = promoPriceHtml(base, 'nobadge'); // la etiqueta del descuento ya va sobre la foto
     priceSubHtml = '';
   } else {
     const { main, sub } = t().price_fmt(base);
@@ -8095,9 +8146,9 @@ function buildSizeGrid(sizes) {
 
 // Devuelve el precio base + extras para guardar en carrito.
 // En modo descuento aplica el 33% sólo al precio base (los extras son siempre a precio completo).
-// applyBf=false devuelve el precio sin Black Friday (es lo que se guarda en el carrito: el -20%
+// applyPromo=false devuelve el precio sin promoción (es lo que se guarda en el carrito: el descuento
 // se aplica al vuelo en effectiveCartPrice, así el carrito vuelve solo al precio normal al acabar).
-function getModalPriceBase(applyBf = true) {
+function getModalPriceBase(applyPromo = true) {
   if (!currentProduct) return 0;
   let base;
   if (adminMode) {
@@ -8110,9 +8161,9 @@ function getModalPriceBase(applyBf = true) {
     base = getDiscountedPrice(getBasePrice(currentProduct));
   } else if (variableCouponMode) {
     base = getVariableCouponPrice(getBasePrice(currentProduct));
-  } else if (isBlackFriday() && applyBf) {
-    // BLACK FRIDAY: -20% solo sobre la camiseta base; los extras de abajo van a precio normal
-    base = bfPrice(getBasePrice(currentProduct));
+  } else if (isPromo() && applyPromo) {
+    // PROMO: descuento solo sobre la camiseta base; los extras de abajo van a precio normal
+    base = promoPrice(getBasePrice(currentProduct));
   } else {
     base = getBasePrice(currentProduct);
   }
@@ -8167,10 +8218,10 @@ function updateModalPrice() {
     const pctLabel  = `-${Math.round(variableCouponPct * 100)}%`;
     priceMainEl.innerHTML = `<span class="modal-price-original">${fmtEur(origBase)}</span>${fmtEur(price)}<span class="badge-discount" style="font-size:12px;padding:3px 7px;">${pctLabel}</span>`;
     priceSubEl.textContent = '';
-  } else if (isBlackFriday()) {
-    // BLACK FRIDAY: precio sin rebaja (camiseta + extras) tachado
+  } else if (isPromo()) {
+    // PROMO: precio sin rebaja (camiseta + extras) tachado
     const origTotal = getModalPriceBase(false);
-    priceMainEl.innerHTML = `<span class="modal-price-original">${fmtEur(origTotal)}</span><span class="bf-price">${fmtEur(price)}</span><span class="badge-discount badge-bf" style="font-size:12px;padding:3px 7px;">${bfLabel()}</span>`;
+    priceMainEl.innerHTML = `<span class="modal-price-original">${fmtEur(origTotal)}</span><span class="promo-price">${fmtEur(price)}</span><span class="badge-discount badge-promo" style="font-size:12px;padding:3px 7px;">${promoLabel()}</span>`;
     priceSubEl.textContent = '';
   } else {
     const { main, sub } = t().price_fmt(price);
@@ -8758,7 +8809,7 @@ function addToCart() {
     showToast(t().size_required);
     return;
   }
-  // Sin Black Friday: el carrito guarda el precio normal y el -20% se aplica en effectiveCartPrice
+  // Sin promoción: el carrito guarda el precio normal y el descuento se aplica en effectiveCartPrice
   const usd = getModalPriceBase(false);
   const customizations = [];
   if (document.getElementById('opt-dorsal').checked) {
@@ -8906,7 +8957,7 @@ function effectiveCartPrice(item) {
   const base   = item.priceUsd - extras;
   if (discountMode)       return getDiscountedPrice(base) + extras;
   if (variableCouponMode) return getVariableCouponPrice(base) + extras;
-  if (isBlackFriday())    return Math.round((bfPrice(base) + extras) * 100) / 100; // BLACK FRIDAY
+  if (isPromo())    return Math.round((promoPrice(base) + extras) * 100) / 100; // PROMO
   return item.priceUsd;
 }
 
@@ -8948,7 +8999,7 @@ function renderCartItems() {
     const customMeta = buildCustomMeta(item.customizations);
 
     // Mostrar tachado si hay descuento activo sobre este ítem (sin discountInfo propio)
-    const showStrike = !item.discountInfo && (discountMode || variableCouponMode || isBlackFriday());
+    const showStrike = !item.discountInfo && (discountMode || variableCouponMode || isPromo());
     const origLine   = item.priceUsd * qty;
     const priceHtml  = showStrike
       ? `<span class="price-original" style="font-size:11px">${t().cart_item_price(origLine)}</span> ${t().cart_item_price(lineTotal)}`
@@ -9073,8 +9124,8 @@ function updateCheckoutTotals() {
       discountRow.style.display = 'none';
       expiryEl.style.display    = 'none';
     }
-  } else if (isBlackFriday()) {
-    // BLACK FRIDAY: ahorro total sobre los precios base
+  } else if (isPromo()) {
+    // PROMO: ahorro total sobre los precios base
     subtotalRow.style.display   = 'none';
     conversionRow.style.display = 'none';
     document.getElementById('co-coupon-expiry').style.display = 'none';
@@ -9085,7 +9136,7 @@ function updateCheckoutTotals() {
     }
     totalDiscount = Math.round(totalDiscount * 100) / 100;
     discountRow.style.display = totalDiscount > 0 ? '' : 'none';
-    document.getElementById('co-discount-label').textContent = `Black Friday ${bfLabel()}`;
+    document.getElementById('co-discount-label').textContent = `${PROMO.name} ${promoLabel()}`;
     document.getElementById('co-discount-val').textContent   = '-' + fmtEur(totalDiscount);
   } else {
     subtotalRow.style.display   = 'none';
@@ -9171,10 +9222,10 @@ function openCheckout(e) {
       const discountedBase = getVariableCouponPrice(base);
       bdHtml += `<span>${isEs ? 'Precio base' : 'Base price'}</span>`;
       bdHtml += `<span><del style="color:var(--muted);margin-right:4px">${fmtEur(base)}</del>${fmtEur(discountedBase)}</span>`;
-    } else if (isBlackFriday() && !item.discountInfo) {
-      // BLACK FRIDAY: -20% solo en el precio base
-      bdHtml += `<span>${isEs ? 'Precio base' : 'Base price'} <span class="badge-discount badge-bf" style="font-size:9px;padding:1px 4px;">BLACK FRIDAY ${bfLabel()}</span></span>`;
-      bdHtml += `<span><del style="color:var(--muted);margin-right:4px">${fmtEur(base)}</del>${fmtEur(bfPrice(base))}</span>`;
+    } else if (isPromo() && !item.discountInfo) {
+      // PROMO: descuento solo en el precio base
+      bdHtml += `<span>${isEs ? 'Precio base' : 'Base price'} <span class="badge-discount badge-promo" style="font-size:9px;padding:1px 4px;">${PROMO.name.toUpperCase()} ${promoLabel()}</span></span>`;
+      bdHtml += `<span><del style="color:var(--muted);margin-right:4px">${fmtEur(base)}</del>${fmtEur(promoPrice(base))}</span>`;
     } else {
       bdHtml += `<span>${isEs ? 'Precio base' : 'Base price'}</span><span>${baseShown}${sym}</span>`;
     }
@@ -9232,7 +9283,7 @@ function openCheckout(e) {
     const dorsal   = item.customizations.find(c => c.type === 'dorsal');
     const patch    = item.customizations.find(c => c.type === 'patch');
     const eurPrice = socioMode ? Math.round(item.priceUsd * EUR_RATE * 100) / 100
-                   : isBlackFriday() ? effectiveCartPrice(item) // BLACK FRIDAY
+                   : isPromo() ? effectiveCartPrice(item) // PROMO
                    : item.priceUsd;
     const nameNum  = dorsal ? `${dorsal.name} #${dorsal.number}` : 'N/A';
     const version  = getCartVersion(item);
@@ -9372,7 +9423,7 @@ function buildWebhookPayload(nombre, telefono, correo, direccion, metodoPago) {
   const codigoDescuento = discountMode       ? `${activeDiscountCode} (-33%)`
                         : variableCouponMode ? `${activeCouponCode} (-${Math.round(variableCouponPct*100)}%)`
                         : flashItem          ? flashLabel
-                        : isBlackFriday()    ? `BLACK FRIDAY (${bfLabel()})`
+                        : isPromo()    ? `${PROMO.name.toUpperCase()} (${promoLabel()})`
                         : '';
 
   return {
@@ -9588,12 +9639,12 @@ function submitUserCode() {
     return;
   }
 
-  // BLACK FRIDAY: los cupones no se acumulan. Si no mejoran el -20%, no se activan
+  // PROMO: los cupones no se acumulan. Si no mejoran el descuento, no se activan
   // (no se consume ningún uso: los usos solo se cuentan al enviar el pedido).
-  if (blackFridayRunning() && !SOCIO_CODES.has(code)) {
+  if (promoRunning() && !SOCIO_CODES.has(code)) {
     const couponPct = DISCOUNT_CODES.has(code) ? 1 / 3 : variablePct;
-    if (couponPct <= BLACK_FRIDAY.pct) {
-      error.textContent = `Durante el Black Friday ya tienes ${bfLabel()} en toda la tienda. Los códigos no son acumulables: guárdalo para después.`;
+    if (couponPct <= PROMO.pct) {
+      error.textContent = `Durante la promoción ya tienes ${promoLabel()} en toda la tienda. Los códigos no son acumulables: guárdalo para después.`;
       error.style.display = 'block';
       input.value = '';
       input.focus();
