@@ -624,7 +624,13 @@
       background: var(--accent); border-color: var(--accent); color: #fff;
     }
 
-    /* Píldoras de grupo (Liga / Tipo / Otros) con desplegable */
+    /* Pantallas medianas: píldoras más compactas para que quepa toda la barra */
+    @media (max-width: 1240px) {
+      #cat-bar { padding: 10px 16px; justify-content: safe center; }
+      .cat-btn { padding: 6px 10px; font-size: 12.5px; gap: 5px; }
+      .cat-btn.cat-group { padding-right: 8px; }
+    }
+    /* Píldoras de grupo (Tipo / Otros) con desplegable */
     .cat-btn.cat-group { padding-right: 10px; }
     .cat-group-sel { color: inherit; opacity: .85; font-weight: 600; }
     .cat-chevron { width: 12px; height: 12px; display: block; transition: transform .2s; opacity: .7; }
@@ -4597,8 +4603,8 @@ const T = {
       favoritos: 'Favoritos', gallery: 'Galería',
     },
     // Barra de categorías agrupada (CAT_GROUPS)
-    cat_groups: { ligas: 'Liga', tipo: 'Tipo', mas: 'Otros' },
-    cat_pill: { nuevatemporada: 'Temporada 26/27' },
+    cat_groups: { tipo: 'Tipo', mas: 'Otros' },
+    cat_pill: { nuevatemporada: 'Temporada 26/27', premier: 'Premier' },
   },
   en: {
     search_placeholder: 'Search jersey, team, player…',
@@ -4691,8 +4697,8 @@ const T = {
       especiales: 'Special Editions', chandals: 'Tracksuits',
       favoritos: 'Favourites', gallery: 'Gallery',
     },
-    cat_groups: { ligas: 'League', tipo: 'Type', mas: 'More' },
-    cat_pill: { nuevatemporada: 'Season 26/27' },
+    cat_groups: { tipo: 'Type', mas: 'More' },
+    cat_pill: { nuevatemporada: 'Season 26/27', premier: 'Premier' },
   },
 };
 const t = () => T[lang];
@@ -4928,12 +4934,12 @@ function checkIconHtml() {
 // CATEGORIES
 // ═══════════════════════════════════════════════════════════════════════════
 const CAT_ORDER = ['all','nuevatemporada','selecciones','retro','laliga','premier','seriea','bundesliga','ligue1','women','sudamerica','shorts','chandals','nba','kids','europa','otros','mundial2026','gallery','especiales'];
-// Barra de categorías: píldoras sueltas y grupos con desplegable (en móvil,
+// Barra de categorías: píldoras sueltas (selecciones y ligas) y grupos con desplegable (en móvil,
 // secciones del sidebar). "Todos" no tiene píldora (el logo lleva al inicio)
 // y la galería tampoco. CAT_ORDER se mantiene para otros usos.
 const CAT_GROUPS = [
   { cat: 'nuevatemporada' },
-  { group: 'ligas', icon: 'selecciones', items: ['selecciones','laliga','premier','seriea','bundesliga','ligue1'] },
+  { cat: 'selecciones' }, { cat: 'laliga' }, { cat: 'premier' }, { cat: 'seriea' }, { cat: 'bundesliga' }, { cat: 'ligue1' },
   { cat: 'retro' },
   { group: 'tipo',  icon: 'chandals',    items: ['women','kids','chandals','shorts'] },
   { group: 'mas',   icon: 'otros',       items: ['nba','europa','sudamerica','mundial2026','especiales','otros'] },
