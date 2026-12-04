@@ -26,18 +26,25 @@ async function withRetry(fn, label, retries = 4) {
   throw new Error(`${label}: ${lastErr.message}`);
 }
 
+// Yupoo exige un Referer de la propia tienda: se deriva del dominio de la URL
+// (o del `shop` indicado para las fotos, que se sirven desde photo.yupoo.com).
+const headersFor = (url, shop) => {
+  const origin = shop || (String(url).match(/^https:\/\/[a-z0-9-]+\.x\.yupoo\.com/i) || [SHOP])[0];
+  return { ...HEADERS, Referer: `${origin}/` };
+};
+
 async function fetchHtml(url) {
   return withRetry(async () => {
-    const res = await fetch(url, { headers: HEADERS, signal: AbortSignal.timeout(25000) });
+    const res = await fetch(url, { headers: headersFor(url), signal: AbortSignal.timeout(25000) });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return res.text();
   }, url);
 }
 
-async function fetchBuffer(url) {
+async function fetchBuffer(url, shop) {
   return withRetry(async () => {
     const res = await fetch(url, {
-      headers: { ...HEADERS, Accept: 'image/webp,image/avif,image/*,*/*;q=0.8' },
+      headers: { ...headersFor(url, shop), Accept: 'image/webp,image/avif,image/*,*/*;q=0.8' },
       signal: AbortSignal.timeout(40000),
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -46,6 +53,8 @@ async function fetchBuffer(url) {
 }
 
 const photoId = u => (String(u).match(/\/ggjersey\/([A-Za-z0-9]+)\//) || [])[1] || null;
+// Cualquier tienda: //photo.yupoo.com/{tienda}/{idFoto}/…
+const anyPhotoId = u => (String(u).match(/photo\.yupoo\.com\/[A-Za-z0-9_-]+\/([A-Za-z0-9]+)\//) || [])[1] || null;
 const https = u => (u.startsWith('//') ? `https:${u}` : u);
 
 /** Una página de la colección. → { albums: [{id, title, coverId}], totalPages } */
@@ -109,4 +118,42 @@ async function albumPhotos(albumId, n = 4, hintCoverId = null) {
   };
 }
 
-module.exports = { SHOP, sleep, fetchHtml, fetchBuffer, listPage, albumPhotos };
+/**
+ * Una página de una categoría de cualquier tienda (otras plantillas de Yupoo
+ * no usan a.album__main: se toma cualquier enlace a álbum con título).
+ *   → [{ id, title }]
+ */
+async function listCategoryPage(categoryUrl, page) {
+  const sep = categoryUrl.includes('?') ? '&' : '?';
+  const $ = cheerio.load(await fetchHtml(`${categoryUrl}${sep}page=${page}`));
+  const out = [], seen = new Set();
+  $('a[href*="/albums/"][title]').each((_, a) => {
+    const id = (($(a).attr('href') || '').match(/\/albums\/(\d+)/) || [])[1];
+    const title = ($(a).attr('title') || '').replace(/\s+/g, ' ').trim();
+    if (!id || seen.has(id)) return;
+    seen.add(id);
+    out.push({ id, title });
+  });
+  return out;
+}
+
+/**
+ * Todas las fotos de un álbum de cualquier tienda, en el orden del álbum,
+ * y la portada elegida por la tienda (og:image).
+ *   → { photos: [{ id, origin, big }], coverId }
+ */
+async function albumPhotosOf(shop, albumId) {
+  const slug = shop.match(/^https:\/\/([a-z0-9-]+)\.x\.yupoo\.com/i)[1];
+  const $ = cheerio.load(await fetchHtml(`${shop}/albums/${albumId}?uid=1`));
+  const photos = [], seen = new Set();
+  $('img[data-origin-src], img.image__img').each((_, el) => {
+    const origin = $(el).attr('data-origin-src') || '';
+    const id = anyPhotoId(origin) || anyPhotoId($(el).attr('src') || $(el).attr('data-src') || '');
+    if (!id || seen.has(id)) return;
+    seen.add(id);
+    photos.push({ id, origin: origin ? https(origin) : null, big: `https://photo.yupoo.com/${slug}/${id}/big.jpg` });
+  });
+  return { photos, coverId: anyPhotoId($('meta[property="og:image"]').attr('content') || '') };
+}
+
+module.exports = { SHOP, sleep, fetchHtml, fetchBuffer, listPage, albumPhotos, listCategoryPage, albumPhotosOf };

@@ -17,7 +17,9 @@
     "apply-cloudinary": "node apply-cloudinary.js",
     "agent": "node agent/update-catalog.js",
     "agent:dry": "node agent/update-catalog.js --dry-run",
-    "agent:test": "node agent/selftest.js"
+    "agent:test": "node agent/selftest.js",
+    "agent:chandals": "node agent/update-tracksuits.js",
+    "agent:chandals:dry": "node agent/update-tracksuits.js --dry-run"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1053.0",

@@ -52,7 +52,7 @@ async function processPhoto(albumId, n, photo) {
   let buf, lastErr;
   for (const src of [photo.origin, photo.big].filter(Boolean)) {
     try {
-      buf = await fetchBuffer(src);
+      buf = await fetchBuffer(src, photo.shop);
       if (buf.length < MIN_BYTES) throw new Error(`demasiado pequeña (${buf.length} B)`);
       break;
     } catch (e) { lastErr = e; buf = null; }

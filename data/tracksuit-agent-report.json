@@ -1,0 +1,600 @@
+{
+  "runAt": "2026-12-04T14:51:41.844Z",
+  "dryRun": false,
+  "albums": 2480,
+  "crawlOk": true,
+  "tally": {
+    "include": 2179,
+    "skip": 189,
+    "review": 112,
+    "duplicate": 0
+  },
+  "skipReasons": {
+    "fuera-de-alcance": 189
+  },
+  "added": 3,
+  "failed": [],
+  "retryPending": 0,
+  "addedItems": [
+    {
+      "id": "20107183",
+      "title": "2018/19 Paris Saint-Germain Hooded Tracksuit Light Grey",
+      "source": "F101# 帽子1819乔丹巴黎浅灰",
+      "images": 2
+    },
+    {
+      "id": "20113574",
+      "title": "2018/19 Paris Saint-Germain Hooded Tracksuit White",
+      "source": "F104# 1819帽子乔丹巴黎白色",
+      "images": 2
+    },
+    {
+      "id": "75266324",
+      "title": "2019/20 Paris Saint-Germain Hooded Tracksuit White",
+      "source": "F231# 1920长拉帽子巴黎白色S~2XL",
+      "images": 2
+    }
+  ],
+  "review": [
+    {
+      "id": "190024431",
+      "title": "A2505#",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "169470030",
+      "title": "A751# 242长拉德国黑色（袖子红黄）-Germany",
+      "reason": "temporada-ilegible"
+    },
+    {
+      "id": "126110799",
+      "title": "A627# 22223长拉AC米兰红色（全身喷墨）",
+      "reason": "temporada-ilegible"
+    },
+    {
+      "id": "207868126",
+      "title": "E25156# 226半拉阿森纳彩兰复古版（蓝黄配色）童装-Arsenal",
+      "reason": "temporada-ilegible"
+    },
+    {
+      "id": "201055401",
+      "title": "E25110#",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "189752639",
+      "title": "E2505# 2504# 2526长拉皇马紫色复古版童装-Real Madri",
+      "reason": "temporada-ilegible"
+    },
+    {
+      "id": "143837007",
+      "title": "E698# 22324半拉乔丹巴黎黑色童装",
+      "reason": "temporada-ilegible"
+    },
+    {
+      "id": "224720552",
+      "title": "F640#",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "84070749",
+      "title": "F625# 长拉帽子乔丹白色袖子双色",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "77994575",
+      "title": "F621# 长拉帽子耐克灰色（灰色口袋）",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "78028636",
+      "title": "F620# 长拉帽子耐克灰色（黑色口袋） S-2XL",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "164878922",
+      "title": "F586# 2425长拉帽子耐克花灰",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "143432853",
+      "title": "F493# 2324长拉帽子阿迪宝蓝上截彩兰",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "140669246",
+      "title": "F492# 2324长拉帽子阿迪卡其上截浅灰",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "140669133",
+      "title": "F491# 2324长拉帽子阿迪彩兰上截浅紫",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "140055415",
+      "title": "F490# 2324长拉帽子阿迪白色",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "140055380",
+      "title": "F489# 2324长拉帽子阿迪彩兰",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "139831242",
+      "title": "F488# 2324长拉帽子阿迪黑色",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "139831190",
+      "title": "F487# 2324长拉帽子耐克宝蓝上截彩兰",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "138207778",
+      "title": "F494# 2324长拉帽子耐克浅灰上截深灰",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "137651811",
+      "title": "F486# 2324长拉帽子阿迪浅紫色下截枣红",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "137651773",
+      "title": "F485# 2324长拉帽子阿迪浅蓝",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "137315429",
+      "title": "F482# 2324长拉帽子耐克白色（蓝色帽子）",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "136541701",
+      "title": "F473# 2324长拉帽子耐克黑白拼色",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "136320304",
+      "title": "F469# 2324长拉帽子耐克彩兰色拼色",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "136268842",
+      "title": "F468# 2324长拉帽子耐克土黄拼色",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "136268840",
+      "title": "F470# 2324长拉帽子耐克黑色",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "136268838",
+      "title": "F478# 2324长拉帽子耐克黑灰拼色",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "136195125",
+      "title": "F456# 2324长拉帽子耐克枣红上截蓝色",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "136195101",
+      "title": "F472# 2324长拉帽子耐克彩兰",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "136085384",
+      "title": "F484# 2324长拉帽子耐克深灰",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "136085312",
+      "title": "F467# 2324长拉帽子耐克黑色",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "136085268",
+      "title": "F481# 2324长拉帽子耐克浅灰",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "136085219",
+      "title": "F462# 2324长拉帽子耐克灰色上截黄色",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "136085161",
+      "title": "F464# 2324长拉帽子耐克浅蓝",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "136085108",
+      "title": "F483# 2324长拉帽子耐克白色",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "136085054",
+      "title": "F479# 2324长拉帽子耐克卡其色的",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "136084969",
+      "title": "F460# 2324长拉帽子耐克浅蓝上截白色",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "135975150",
+      "title": "F473# 2324长拉帽子耐克浅绿拼色",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "135669332",
+      "title": "F459# 2324长拉帽子耐克枣红",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "135669181",
+      "title": "F458# 2324长拉帽子耐克黄色拼色",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "135372630",
+      "title": "F457# 2324长拉帽子耐克浅蓝上截白色",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "135372593",
+      "title": "F453# 2324长拉帽子耐克卡其上截白色",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "135372466",
+      "title": "F480# 2324长拉帽子耐克浅蓝",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "135137943",
+      "title": "F477# 2324长拉帽子耐克紫色拼色",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "135137923",
+      "title": "F466# 2324长拉帽子耐克灰色（橙色拉链）",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "135137899",
+      "title": "F463# 2324长拉帽子耐克浅绿",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "132556471",
+      "title": "F451# 2324长拉帽子耐克白色",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "130959126",
+      "title": "F448# 2324长拉帽子乔丹黑色",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "129970416",
+      "title": "1819长拉帽子耐克黑色",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "129970389",
+      "title": "1819长拉帽子耐克浅灰",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "128156425",
+      "title": "F443# 2223长拉帽子耐克灰色",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "124368887",
+      "title": "F429# 2223长拉帽子耐克白色上截绿色",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "124112037",
+      "title": "F428# 2223长拉帽子耐克白色上截橙色",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "123649167",
+      "title": "F223# 1920长拉帽子乔丹黑色（帽子白色织带）",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "121252395",
+      "title": "F427# 2223长拉帽子耐克灰色上截黄色",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "120581262",
+      "title": "F426# 2223长拉帽子耐克粉色上截白色",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "120492795",
+      "title": "F425# 2223长拉帽子耐克灰色上截白色",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "120102293",
+      "title": "F424# 2223长拉帽子耐克浅粉（上截棕色）",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "117883355",
+      "title": "F423# 2223长拉帽子耐克蓝色上截灰色",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "117883336",
+      "title": "F422# 2223长拉帽子耐克浅灰上截深灰",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "117821763",
+      "title": "F421# 2223长拉帽子耐克白色上截土黄",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "114464529",
+      "title": "F418# 2223长拉帽子耐克黑色",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "113461555",
+      "title": "F389# 2223长拉帽子耐克红色",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "113461522",
+      "title": "F388# 2223长拉帽子耐克白色",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "113461499",
+      "title": "F387# 2223长拉帽子耐克彩兰",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "113461469",
+      "title": "F386# 2223长拉帽子耐克橙色",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "113461435",
+      "title": "F385# 2223长拉帽子耐克宝蓝",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "108147052",
+      "title": "F378# 2122长拉帽子耐克黑色",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "107250203",
+      "title": "F367# 2122长拉帽子乔丹浅灰（圆点）",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "103861147",
+      "title": "F345# 2122长拉帽子乔丹白色S-2XL",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "80196671",
+      "title": "F243# 2021帽子乔丹黑色（胸前红白广告）S~2XL",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "96407446",
+      "title": "F318# 2122长拉帽子乔丹绿色半截白色S-2XL",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "95994422",
+      "title": "F313# 212长拉帽子热刺宝蓝S-2XL",
+      "reason": "temporada-ilegible"
+    },
+    {
+      "id": "94275543",
+      "title": "F307# 2122长拉帽子乔丹彩兰S-2XL",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "93590331",
+      "title": "F302# 2122帽子乔丹黑色（胸前彩色广告）S-2XL",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "93590313",
+      "title": "F301# 帽子2122乔丹白色（胸前彩色广告）",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "84070759",
+      "title": "F274# 2021长拉帽子乔丹红色袖子双色S-2XL",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "84070743",
+      "title": "F272# 2021长拉帽子乔丹彩蓝袖子双色S-2XL",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "83015457",
+      "title": "F271# 2021长拉帽子耐克粉色S-2XL",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "82985707",
+      "title": "F270# 2021长拉帽子耐克黑色上截浅紫S-2XL",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "82985700",
+      "title": "F269# 2021长拉帽子耐克红色S-2XL",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "82904197",
+      "title": "F268# 2021长拉帽子耐克紫色S-2XL",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "82644336",
+      "title": "F267# 2021长拉帽子耐克浅蓝袖子彩蓝S-2XL",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "82561292",
+      "title": "F266# 2021长拉帽子耐克宝蓝上截浅蓝S-2XL",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "82561290",
+      "title": "F265# 2021长拉帽子耐克浅蓝S-2XL",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "82561288",
+      "title": "F264# 2021长拉帽子耐克彩蓝S-2XL",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "82561286",
+      "title": "F263# 2021长拉帽子耐克浅蓝袖子黑色S-2XL",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "82561282",
+      "title": "F262# 2021长拉帽子耐克红色袖子黑色S-2XL",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "82561279",
+      "title": "F261# 2021长拉帽子耐克宝蓝上截彩蓝下截宝蓝S-2XL",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "82561276",
+      "title": "F260# 2021长拉帽子耐克黄色S-2XL",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "82561270",
+      "title": "F259# 2021长拉帽子耐克宝蓝S-2XL",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "81714550",
+      "title": "F258# 2021帽子乔丹白色黑色袖子S~2XL",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "81714530",
+      "title": "F257# 2021长拉帽子乔丹黑色（全黑）",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "81714493",
+      "title": "F256# 2021长拉帽子乔丹白色（全白）",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "81714454",
+      "title": "F255# 2021长拉帽子乔丹红色（全红）",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "81714426",
+      "title": "F254# 2021帽子乔丹黑色 灰色袖子S~2XL",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "81671398",
+      "title": "F253# 2021帽子乔丹红色黑色袖子S-2XL",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "81141501",
+      "title": "F250# 2021帽子乔丹红色胸前半截黑白",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "81105458",
+      "title": "F249# 2021帽子乔丹彩蓝胸前白色圈圈红飞人",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "80705800",
+      "title": "F248# 2021帽子乔丹黑色（胸前圆圈灰色飞人)",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "80622648",
+      "title": "F247# 2021帽子乔丹红色（胸前圆圈白飞人)",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "80517574",
+      "title": "F246# 2021帽子乔丹白色（胸前大飞人） S-2XL",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "80290218",
+      "title": "F245# 2021帽子乔丹彩兰（胸前红白广告）S~2XL",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "80196725",
+      "title": "F244# 2021帽子乔丹红色（胸前蓝白广告）S~2XL",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "80196634",
+      "title": "F242# 2021帽子乔丹白色（胸前蓝色广告）S~2XL",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "80148129",
+      "title": "F241# 2021帽子乔丹黑色（胸前红色飞人）S~2XL",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "80148123",
+      "title": "F240# 2021帽子乔丹红色（胸前黑色飞人）S~2XL",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "78659047",
+      "title": "F239# 2021长拉帽子乔丹黑色袖子双色S-2XL",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "69725932",
+      "title": "F204# 1920长拉帽子乔丹红色S~2XL",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "69725910",
+      "title": "F203# 1920长拉帽子乔丹黑色S~2XL",
+      "reason": "equipo-desconocido"
+    },
+    {
+      "id": "68988178",
+      "title": "F201# 1920长拉帽子乔丹黑色",
+      "reason": "equipo-desconocido"
+    }
+  ]
+}

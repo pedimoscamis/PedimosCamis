@@ -341123,5 +341123,83 @@
     "gallery": [
       "https://img.pedimoscamis.com/mascamis/263135086_photo2_resultado.webp"
     ]
+  },
+  {
+    "id": "20107183",
+    "nameEs": "2018/19 Paris Saint-Germain Hooded Tracksuit Light Grey",
+    "nameEn": "2018/19 Paris Saint-Germain Hooded Tracksuit Light Grey",
+    "cats": [
+      "chandals"
+    ],
+    "type": "chandal",
+    "priceUsd": 55,
+    "yupooCategory": "ligue1",
+    "yupooUrl": "https://dongshanstore.x.yupoo.com/albums/20107183?uid=1",
+    "supplier": "dongshan",
+    "img": "https://img.pedimoscamis.com/mascamis/dst20107183_photo1_resultado.webp",
+    "photos": 36,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "addedAt": 1796395941285,
+    "gallery": [
+      "https://img.pedimoscamis.com/mascamis/dst20107183_photo2_resultado.webp"
+    ]
+  },
+  {
+    "id": "20113574",
+    "nameEs": "2018/19 Paris Saint-Germain Hooded Tracksuit White",
+    "nameEn": "2018/19 Paris Saint-Germain Hooded Tracksuit White",
+    "cats": [
+      "chandals"
+    ],
+    "type": "chandal",
+    "priceUsd": 55,
+    "yupooCategory": "ligue1",
+    "yupooUrl": "https://dongshanstore.x.yupoo.com/albums/20113574?uid=1",
+    "supplier": "dongshan",
+    "img": "https://img.pedimoscamis.com/mascamis/dst20113574_photo1_resultado.webp",
+    "photos": 21,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "addedAt": 1796395945213,
+    "gallery": [
+      "https://img.pedimoscamis.com/mascamis/dst20113574_photo2_resultado.webp"
+    ]
+  },
+  {
+    "id": "75266324",
+    "nameEs": "2019/20 Paris Saint-Germain Hooded Tracksuit White",
+    "nameEn": "2019/20 Paris Saint-Germain Hooded Tracksuit White",
+    "cats": [
+      "chandals"
+    ],
+    "type": "chandal",
+    "priceUsd": 55,
+    "yupooCategory": "ligue1",
+    "yupooUrl": "https://dongshanstore.x.yupoo.com/albums/75266324?uid=1",
+    "supplier": "dongshan",
+    "img": "https://img.pedimoscamis.com/mascamis/dst75266324_photo1_resultado.webp",
+    "photos": 33,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "addedAt": 1796395950128,
+    "gallery": [
+      "https://img.pedimoscamis.com/mascamis/dst75266324_photo2_resultado.webp"
+    ]
   }
 ]
