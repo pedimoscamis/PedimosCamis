@@ -77,12 +77,14 @@ const ZH_COLORS = [
 const CATEGORY_KIND = {
   '322329': 'full',      // 夹克-jacket: cremallera completa (长拉)
   '322331': 'half',      // Long-sleeved training suit: media cremallera (半拉)
-  '347310': 'hooded',    // 连帽夹克（长拉）
-  '4912757': 'hooded',   // 连帽夹克（半拉）
+  '347310': 'hooded',    // 连帽夹克（长拉）: chaqueta con capucha
+  '4912757': 'hoodie',   // 连帽夹克（半拉）: sudadera con capucha
   '322330': null,        // 童装 kids: el tipo sale del título
 };
 const KIDS_CATEGORY = '322330';
-const KIND_LABEL = { full: 'Full-Zip Tracksuit', half: 'Half-Zip Tracksuit', hooded: 'Hooded Tracksuit', generic: 'Tracksuit' };
+// Todos son conjuntos (parte de arriba + pantalón); el tipo decide la categoría de la tienda
+const KIND_LABEL = { full: 'Jacket & Pants Set', half: 'Half-Zip Tracksuit', hooded: 'Hooded Jacket & Pants Set', hoodie: 'Hoodie & Pants Set', generic: 'Tracksuit' };
+const KIND_CAT = { full: 'chaquetas', half: 'chandals', hooded: 'chaquetascapucha', hoodie: 'sudaderas', generic: 'chandals' };
 
 const ADULT_SIZES = ['S', 'M', 'L', 'XL', '2XL'];
 const KIDS_SIZES = ['10', '12', '14', '16', '18'];
@@ -117,7 +119,10 @@ function parseTracksuitTitle(title, category) {
 
   // Tipo y niño
   t.kids = category === KIDS_CATEGORY || /童装/.test(body);
-  if (/帽/.test(body)) t.kind = 'hooded';
+  if (/帽/.test(body)) {
+    // 长拉帽子 = chaqueta con capucha · 半拉帽子 (o 帽子 a secas fuera de 347310) = sudadera
+    t.kind = /半拉/.test(body) ? 'hoodie' : /长拉|长啦/.test(body) || category === '347310' ? 'hooded' : 'hoodie';
+  }
   else if (/半拉/.test(body)) t.kind = 'half';
   else if (/长拉|长啦/.test(body)) t.kind = 'full';
   else t.kind = CATEGORY_KIND[category] || 'generic';
@@ -190,7 +195,7 @@ function buildTracksuitProduct(t, { id, yupooUrl, priceEur }) {
     id: String(id),
     nameEs: t.nameEn,
     nameEn: t.nameEn,
-    cats: ['chandals'],
+    cats: [KIND_CAT[t.kind]],
     type: 'chandal',
     priceUsd: priceEur,                // informativo: el precio real lo fija index.html (categoría chandals)
     yupooCategory: t.scope,            // liga/selección del equipo

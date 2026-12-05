@@ -83,7 +83,7 @@ async function main() {
   const state = readJson(STATE_FILE, {});
   const retry = state.retry || {};
   const given = new Set(state.givenUp || []);   // álbumes descartados tras varios fallos de imagen
-  log(`Catálogo: ${products.length} productos · chándals: ${products.filter(p => (p.cats || []).includes('chandals')).length}`);
+  log(`Catálogo: ${products.length} productos · conjuntos: ${products.filter(p => p.supplier === 'dongshan').length}`);
   if (CFG.dryRun) log('MODO DRY-RUN: no se descarga nada ni se escribe nada.\n');
 
   // ── 1) Listado completo de las categorías de chándal ──────────────────────
