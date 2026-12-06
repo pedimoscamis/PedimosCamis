@@ -7688,6 +7688,10 @@ const CHANDAL_PRICE_NORMAL = 55;     // € finales que paga el cliente
 const CHANDAL_PRICE_SOCIO  = 40;     // € finales en modo socio
 const CHANDAL_COST         = 32.34;  // € coste proveedor (columna coste del Sheet)
 const TRACKSET_CATS = ['chandals', 'chaquetas', 'chaquetascapucha', 'sudaderas'];
+// Chaquetas (solo la categoría 'chaquetas'): precio y coste propios
+const CHAQUETA_PRICE_NORMAL = 60;    // € finales que paga el cliente (modo normal)
+const CHAQUETA_COST         = 41.54; // € coste proveedor
+const isChaqueta = p => (p.cats || []).includes('chaquetas');
 const isTrackSet = p => (p.cats || []).some(c => TRACKSET_CATS.includes(c));
 // Talla niño/adulto (filtro "Talla" de todas las categorías que mezclan ambas)
 const isKidsSized = p => (p.cats || []).includes('kids') || /\b(kids?|baby)\b/i.test(p.nameEn || '');
@@ -7789,7 +7793,7 @@ function computeBasePrice(p) {
 
   // ①ª Chándal → precio fijo. getBasePrice() suma +2€ (normal) o +1€ (socio, en $)
   // encima, así que se descuentan aquí para que el precio final sea el pactado.
-  if (isTrackSet(p)) return socioMode ? (CHANDAL_PRICE_SOCIO - 1) / EUR_RATE : CHANDAL_PRICE_NORMAL - 2;
+  if (isTrackSet(p)) return socioMode ? (CHANDAL_PRICE_SOCIO - 1) / EUR_RATE : (isChaqueta(p) ? CHAQUETA_PRICE_NORMAL : CHANDAL_PRICE_NORMAL) - 2;
 
   // ① Pantalón corto → precio fijo según versión (sin recargo manga larga)
   if (isShortProduct(p)) {
@@ -9506,6 +9510,7 @@ function closeCheckoutOnOverlay(e) {
  */
 function computeSupplierCostBase(name, cats) {
   cats = cats || [];
+  if (isChaqueta({ cats })) return CHAQUETA_COST;             // Chaquetas (dongshan)
   if (isTrackSet({ cats })) return CHANDAL_COST;              // Conjuntos (dongshan)
   if (cats.includes('nba')) return 15;                        // NBA: 15€ (sin cambios, fuera del alcance 26/27)
   if (isShortProduct({ nameEn: name, cats })) return 6;        // Shorts: 6€ (sin cambios, fuera del alcance 26/27)

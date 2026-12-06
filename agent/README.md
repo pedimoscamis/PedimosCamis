@@ -36,7 +36,7 @@ Productos que se pasan a mano (todo lo que no es la importación automática de 
 - `tracksuits-parse.js` traduce el título chino: temporada (`2627` → 2026/27), tipo, niño, equipo (diccionario `ZH_TEAMS`, con el alcance de `teams.js`) y colores (`ZH_COLORS`). Nombre resultante: `2026/27 Real Madrid Half-Zip Tracksuit Black / Purple` (o `Jacket & Pants Set`, `Hooded Jacket & Pants Set`, `Hoodie & Pants Set`); si ya existe se añade ` (2)`, ` (3)`… (favoritos y carrito van por nombre).
 - Lo dudoso no entra (sudaderas Nike/Jordan/Adidas sin equipo, temporada ilegible): queda en `data/tracksuit-agent-report.json` (`review`).
 - 2 fotos por producto → R2 `mascamis/dst{id}_photoN_resultado.webp`. Álbumes de 2 fotos: la limpia (la 2.ª) de portada. Álbumes antiguos: la portada del proveedor (og:image) + la última foto.
-- Producto: `cats` con una sola de esas cuatro (sin liga, para no salir en LaLiga/Premier…), liga del equipo en `yupooCategory` (filtro "Liga"), tallas S–2XL o 10–18 niño. Precio y coste los fija `index.html` (`CHANDAL_PRICE_NORMAL` 55 €, `CHANDAL_PRICE_SOCIO` 40 €, `CHANDAL_COST` 32,34 €), no `priceUsd`.
+- Producto: `cats` con una sola de esas cuatro (sin liga, para no salir en LaLiga/Premier…), liga del equipo en `yupooCategory` (filtro "Liga"), tallas S–2XL o 10–18 niño. Precio y coste los fija `index.html` (`CHANDAL_PRICE_NORMAL` 55 €, `CHANDAL_PRICE_SOCIO` 40 €, `CHANDAL_COST` 32,34 €; la categoría `chaquetas` usa `CHAQUETA_PRICE_NORMAL` 60 € y `CHAQUETA_COST` 41,54 €), no `priceUsd`.
 
 ```bash
 npm run agent:chandals:dry   # simula: cuántos entran, cuáles se descartan
