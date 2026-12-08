@@ -5897,6 +5897,8 @@ function isBabyJersey(p) {
 function matchesTipo(p, tipo) {
   if (isTrackSet(p)) return false;   // los conjuntos no son versiones de camiseta
   const cats = p.cats || [];
+  if (tipo === 'Camiseta NBA')   return cats.includes('nba') && !isNbaShort(p);
+  if (tipo === 'Pantalón NBA')   return isNbaShort(p);
   if (tipo === 'Player Version') return PLAYER_RE.test(p.nameEn);
   if (tipo === 'Fan Version')    return !PLAYER_RE.test(p.nameEn) && !WOMEN_RE.test(p.nameEn) && !cats.includes('kids') && !cats.includes('windbreaker');
   if (tipo === 'Mujer')          return WOMEN_RE.test(p.nameEn);
@@ -6149,7 +6151,9 @@ function buildFilterBar() {
   }
 
   // ── 2. Tipo — pills → #filter-pill-rows ─────────────────────────────────
-  const TIPOS = ['Fan Version','Player Version','Mujer','Baby Jersey','Cortavientos','Retro'];
+  // En NBA el tipo útil es camiseta / pantalón (Fan/Player no distinguen nada ahí)
+  const TIPOS = activeCat === 'nba' ? ['Camiseta NBA','Pantalón NBA','Retro']
+    : ['Fan Version','Player Version','Mujer','Baby Jersey','Cortavientos','Retro'];
   const tiposPresent = TIPOS.filter(ti => catProducts.some(p => matchesTipo(p, ti)));
   if (tiposPresent.length > 1) {
     pillRows.appendChild(makeFilterRow(isEs ? 'Tipo' : 'Type', 'tipos', tiposPresent));
@@ -6367,6 +6371,8 @@ function getFiltered() {
       return seasonSortDir === 'desc' ? ab - aa : aa - ab;
     });
   }
+  // NBA: primero camisetas y después pantalones (orden estable dentro de cada grupo)
+  if (activeCat === 'nba') result = result.slice().sort((a, b) => isNbaShort(a) - isNbaShort(b));
   return result;
 }
 
@@ -7004,7 +7010,7 @@ function renderHomeRow(sectionId, scrollId, cat, limit = 12) {
 
   // Mismo criterio de relevancia que la categoría, para que el expositor
   // de la home refleje el mismo orden que se ve al entrar en esa categoría.
-  const pool = allProducts.filter(p => p.img && inCategory(p, cat));
+  const pool = allProducts.filter(p => p.img && inCategory(p, cat) && !(cat === 'nba' && isNbaShort(p)));   // en la home NBA, solo camisetas
   const items = (cat === 'retro' ? getRetroRelevanceItems(pool)
                 : cat === 'selecciones' ? pool.slice().sort(countriesFirstComparator)
                 : pool.slice().sort(bigClubsFirstComparator)
@@ -7703,6 +7709,10 @@ const CHANDAL_COST         = 32.34;  // € coste proveedor (columna coste del S
 // Artículos NBA agrupados: un solo artículo con varios jugadores/dorsales (p.variants)
 const hasVariants = p => Array.isArray(p.variants) && p.variants.length > 1;
 const variantLabel = v => v.name ? `${v.name} #${v.number}` : (lang === 'es' ? 'Sin nombre ni dorsal' : 'No name or number');
+// NBA: pantalones (Short/Shorts en el nombre) frente a camisetas
+const isNbaShort = p => (p.cats || []).includes('nba') && /\bshorts?\b/i.test(p.nameEn || '');
+const nbaKindLabel = p => !(p.cats || []).includes('nba') ? null
+  : isNbaShort(p) ? (lang === 'es' ? 'NBA · Pantalón' : 'NBA · Shorts') : (lang === 'es' ? 'NBA · Camiseta' : 'NBA · Jersey');
 const TRACKSET_CATS = ['chandals', 'chaquetas', 'chaquetascapucha', 'sudaderas'];
 // Chaquetas (solo la categoría 'chaquetas'): precio y coste propios
 const CHAQUETA_PRICE_NORMAL = 60;    // € finales que paga el cliente (modo normal)
@@ -7985,7 +7995,7 @@ function buildKitLabel(name) {
 function createCard(p, idx = 0) {
   const base = getDisplayPrice(p);
   const pc       = primaryCat(p);
-  const catLabel = buildKitLabel(p.nameEn) || t().cat_labels[pc] || pc;
+  const catLabel = nbaKindLabel(p) || buildKitLabel(p.nameEn) || t().cat_labels[pc] || pc;
   const sizesStr = p.sizes ? p.sizes.join(' · ') : '';
   const player   = isPlayerVersion(p);
   const hiPri    = idx < 12 ? ' fetchpriority="high"' : '';
@@ -8194,7 +8204,7 @@ function openModal(p) {
   modalFavBtn.onclick = () => toggleFav(p.nameEn);
 
   const mpc = primaryCat(p);
-  document.getElementById('modal-cat').textContent = buildKitLabel(p.nameEn) || t().cat_labels[mpc] || mpc;
+  document.getElementById('modal-cat').textContent = nbaKindLabel(p) || buildKitLabel(p.nameEn) || t().cat_labels[mpc] || mpc;
   document.getElementById('modal-name').textContent = traducirNombre(p.nameEn);
 
   // Badges Player Version / Retro
