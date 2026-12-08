@@ -10,10 +10,13 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  actions: read   # para comprobar que el artefacto ya está registrado antes de desplegar
 
+# Un deploy nuevo espera en cola en vez de cancelar el que está en marcha
+# (cancelarlo a medias dejaba despliegues fallidos al relanzar varias veces).
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -23,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
 
     steps:
       - name: Checkout
@@ -64,6 +67,31 @@ jobs:
         with:
           path: '_site'
 
+      # deploy-pages a veces busca el artefacto un segundo después de subirlo y
+      # GitHub aún no lo lista ("No artifacts named github-pages were found"):
+      # esperamos a que aparezca y, si aun así falla, se reintenta una vez.
+      - name: Esperar a que GitHub registre el artefacto
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 30); do
+            n=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" \
+                  -q '[.artifacts[] | select(.name=="github-pages")] | length' 2>/dev/null || echo 0)
+            if [ "${n:-0}" -gt 0 ]; then echo "Artefacto disponible tras $((i*2)) s"; exit 0; fi
+            sleep 2
+          done
+          echo "El artefacto aún no aparece en la API; se intenta desplegar igualmente"
+
       - name: Desplegar en GitHub Pages
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Esperar antes de reintentar
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 20
+
+      - name: Reintentar el despliegue
+        id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
