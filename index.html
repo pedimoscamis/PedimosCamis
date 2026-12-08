@@ -7759,6 +7759,10 @@ function traducirNombre(name) {
 const NORMAL_PLAYER        = 20;
 const NORMAL_SHORTS_FAN    = 13;
 const NORMAL_SHORTS_PLAYER = 18;
+// Pantalones cortos NBA: precio y coste propios (el precio normal incluye el +2€ de getBasePrice)
+const NBA_SHORTS_PRICE_NORMAL = 20;     // € finales que paga el cliente (modo normal)
+const NBA_SHORTS_COST         = 12.88;  // € coste proveedor
+const isNbaShort = p => (p.cats || []).includes('nba') && /short/i.test(p.nameEn || p.name || '');
 
 // ── Precios modo SOCIO (en $) ──────────────────────────────────────────────
 const SOCIO_PRICES = {
@@ -7810,6 +7814,9 @@ function computeBasePrice(p) {
   // ①ª Chándal → precio fijo. getBasePrice() suma +2€ (normal) o +1€ (socio, en $)
   // encima, así que se descuentan aquí para que el precio final sea el pactado.
   if (isTrackSet(p)) return socioMode ? (CHANDAL_PRICE_SOCIO - 1) / EUR_RATE : (isChaqueta(p) ? CHAQUETA_PRICE_NORMAL : CHANDAL_PRICE_NORMAL) - 2;
+
+  // ⓪b Pantalón corto NBA → 20€ finales en modo normal (getBasePrice suma +2€); socio sin cambios
+  if (!socioMode && isNbaShort(p)) return NBA_SHORTS_PRICE_NORMAL - 2;
 
   // ① Pantalón corto → precio fijo según versión (sin recargo manga larga)
   if (isShortProduct(p)) {
@@ -9560,6 +9567,7 @@ function computeSupplierCostBase(name, cats) {
   cats = cats || [];
   if (isChaqueta({ cats })) return CHAQUETA_COST;             // Chaquetas (dongshan)
   if (isTrackSet({ cats })) return CHANDAL_COST;              // Conjuntos (dongshan)
+  if (isNbaShort({ nameEn: name, cats })) return NBA_SHORTS_COST; // Shorts NBA: 12,88€
   if (cats.includes('nba')) return 15;                        // NBA: 15€ (sin cambios, fuera del alcance 26/27)
   if (isShortProduct({ nameEn: name, cats })) return 6;        // Shorts: 6€ (sin cambios, fuera del alcance 26/27)
   if (PLAYER_RE.test(name)) return 10.5;                       // Versión Player
