@@ -167,7 +167,9 @@ function obtenerCuenta(token) {
 
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var pedidos = ss.getSheetByName('pedidos').getDataRange().getValues();
-  var articulos = ss.getSheetByName('articulos').getDataRange().getValues();
+  var rangoArt = ss.getSheetByName('articulos').getDataRange();
+  var articulos = rangoArt.getValues();
+  var articulosForm = rangoArt.getFormulas(); // la foto (col. D) se guarda como =IMAGE("url")
   var encargos = ss.getSheetByName('encargos').getDataRange().getValues();
 
   var lista = [];
@@ -193,7 +195,8 @@ function obtenerCuenta(token) {
       if (normalizarATexto(articulos[k][0]) === fecha && articulos[k][1].toString().trim() === cliente) {
         var jersey = articulos[k][2].toString();
         var esEnvio = esFilaNoArticulo(jersey);
-        items.push({ jersey: jersey, version: articulos[k][4], name: articulos[k][5], patches: articulos[k][6],
+        var mImg = String(articulosForm[k][3] || '').match(/IMAGE\(\s*"([^"]+)"/i);
+        items.push({ picture: mImg ? mImg[1] : '', jersey: jersey, version: articulos[k][4], name: articulos[k][5], patches: articulos[k][6],
                      size: articulos[k][7], cobro: articulos[k][9], envio: esEnvio });
       }
     }
