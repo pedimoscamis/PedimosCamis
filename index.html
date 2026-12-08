@@ -3844,6 +3844,16 @@
           <input class="custom-input" id="input-name" type="text" data-i18n-placeholder="player_name" placeholder="Nombre del jugador" maxlength="20" />
           <input class="custom-input" id="input-number" type="number" min="1" max="99" placeholder="Nº" style="max-width:72px" />
         </div>
+        <!-- Artículos NBA agrupados: elegir jugador + dorsal entre las opciones disponibles (gratis) -->
+        <div id="variant-wrap" style="display:none">
+          <div class="custom-option" style="cursor:default">
+            <span class="custom-option-label" id="variant-label">Jugador + dorsal</span>
+            <span class="custom-option-price" id="variant-free">Gratis</span>
+          </div>
+          <div class="custom-inputs visible">
+            <select class="custom-select" id="variant-select"></select>
+          </div>
+        </div>
         <label class="custom-option" id="opt-patch-wrap">
           <input type="checkbox" id="opt-patch" />
           <span class="custom-option-label" data-i18n="patch">Parche</span>
@@ -6245,7 +6255,8 @@ function matchesSearch(p) {
   const catStr  = (p.cats || []).join(' ');
   const haystack = (
     p.nameEn + ' ' + traducirNombre(p.nameEn) + ' ' + (p.nameEs || '') + ' ' +
-    (t().cat_labels[pc] || '') + ' ' + catStr
+    (t().cat_labels[pc] || '') + ' ' + catStr +
+    (p.variants ? ' ' + p.variants.map(v => `${v.name} ${v.number}`).join(' ') : '')
   ).toLowerCase();
   return searchQuery.split(/\s+/).filter(Boolean).every(tok => haystack.includes(tok));
 }
@@ -7689,6 +7700,9 @@ const NORMAL_RETRO         = 22;
 const CHANDAL_PRICE_NORMAL = 50;     // € finales que paga el cliente
 const CHANDAL_PRICE_SOCIO  = 40;     // € finales en modo socio
 const CHANDAL_COST         = 32.34;  // € coste proveedor (columna coste del Sheet)
+// Artículos NBA agrupados: un solo artículo con varios jugadores/dorsales (p.variants)
+const hasVariants = p => Array.isArray(p.variants) && p.variants.length > 1;
+const variantLabel = v => v.name ? `${v.name} #${v.number}` : (lang === 'es' ? 'Sin nombre ni dorsal' : 'No name or number');
 const TRACKSET_CATS = ['chandals', 'chaquetas', 'chaquetascapucha', 'sudaderas'];
 // Chaquetas (solo la categoría 'chaquetas'): precio y coste propios
 const CHAQUETA_PRICE_NORMAL = 60;    // € finales que paga el cliente (modo normal)
@@ -8200,8 +8214,21 @@ function openModal(p) {
     ? warningIconSvg + 'Aunque en la imagen del producto salga solo 1 estrella, esta equipación se entrega con las 2 estrellas.'
     : warningIconSvg + 'Es posible que no nos quede stock de este artículo. En ese caso te contactaremos cuando realices tu pedido (no se te cobrará nada).';
 
-  // Conjuntos con pantalón: sin dorsal ni parches
-  document.getElementById('opt-dorsal-wrap').style.display = isTrackSet(p) ? 'none' : '';
+  // Artículo con variantes (NBA agrupado): selector gratuito de jugador en lugar del dorsal de pago
+  const variants = hasVariants(p) ? p.variants : null;
+  const variantWrap = document.getElementById('variant-wrap');
+  variantWrap.style.display = variants ? '' : 'none';
+  if (variants) {
+    const isEs = lang === 'es';
+    document.getElementById('variant-label').textContent = isEs ? 'Jugador + dorsal' : 'Player + number';
+    document.getElementById('variant-free').textContent  = isEs ? 'Gratis' : 'Free';
+    const sel = document.getElementById('variant-select');
+    sel.innerHTML = `<option value="">${isEs ? 'Elige jugador y dorsal…' : 'Choose player and number…'}</option>`
+      + variants.map((v, i) => `<option value="${i}">${escHtml(variantLabel(v))}</option>`).join('');
+  }
+
+  // Conjuntos con pantalón y artículos con variantes: sin dorsal de pago (ni parches en los conjuntos)
+  document.getElementById('opt-dorsal-wrap').style.display = (isTrackSet(p) || variants) ? 'none' : '';
 
   // Patches
   const isMundialPatch = isMundial2026(p);
@@ -8626,9 +8653,16 @@ document.getElementById('modal-share-btn').onclick = shareCurrentProduct;
 function openProductFromUrl() {
   const id = new URLSearchParams(location.search).get('p');
   if (!id) return;
-  const p = allProducts.find(x => String(x.id) === id);
-  if (p) openModal(p);
-  else setProductUrl(null);
+  let p = allProducts.find(x => String(x.id) === id);
+  let variantIdx = -1;
+  if (!p) {   // álbum NBA fusionado en un artículo con variantes: abrir ese artículo con el jugador elegido
+    p = allProducts.find(x => (x.variants || []).some(v => v.id === id));
+    if (p) variantIdx = p.variants.findIndex(v => v.id === id);
+  }
+  if (p) {
+    openModal(p);
+    if (variantIdx >= 0) document.getElementById('variant-select').value = String(variantIdx);
+  } else setProductUrl(null);
 }
 
 function closeModalOnOverlay(e) {
@@ -8975,9 +9009,20 @@ function addToCart() {
     showToast(t().size_required);
     return;
   }
+  // Artículo con variantes: hay que elegir jugador + dorsal (gratis)
+  const variantSel = hasVariants(currentProduct) ? document.getElementById('variant-select') : null;
+  if (variantSel && variantSel.value === '') {
+    showToast(lang === 'es' ? 'Elige jugador y dorsal' : 'Choose a player and number');
+    variantSel.focus();
+    return;
+  }
   // Sin promoción: el carrito guarda el precio normal y el descuento se aplica en effectiveCartPrice
   const usd = getModalPriceBase(false);
   const customizations = [];
+  if (variantSel) {
+    const v = currentProduct.variants[+variantSel.value];
+    if (v && v.name) customizations.push({ type: 'dorsal', name: v.name, number: v.number, extraUsd: 0, variant: true, variantId: v.id });
+  }
   if (document.getElementById('opt-dorsal').checked) {
     const name   = document.getElementById('input-name').value.trim().toUpperCase();
     const number = document.getElementById('input-number').value.trim();
@@ -9397,10 +9442,10 @@ function openCheckout(e) {
     }
     for (const c of item.customizations) {
       let lbl;
-      if (c.type === 'dorsal') lbl = isEs ? 'Nombre + dorsal' : 'Name + number';
+      if (c.type === 'dorsal') lbl = c.variant ? `${isEs ? 'Jugador' : 'Player'}: ${c.name} #${c.number}` : (isEs ? 'Nombre + dorsal' : 'Name + number');
       else if (c.type === 'patch') lbl = `Parche: ${c.label}`;
       else lbl = c.type;
-      bdHtml += `<span class="extra">${escHtml(lbl)}</span><span class="extra">+${c.extraUsd}${sym}</span>`;
+      bdHtml += `<span class="extra">${escHtml(lbl)}</span><span class="extra">${c.variant ? (isEs ? 'Gratis' : 'Free') : `+${c.extraUsd}${sym}`}</span>`;
     }
     if (qty > 1) {
       // Mostrar desglose de cantidad: precio unitario × cantidad (precio efectivo con cupón aplicado)
@@ -9560,7 +9605,7 @@ function buildWebhookPayload(nombre, telefono, correo, direccion, metodoPago) {
     const hasLongSleeve = LONG_SLEEVE_RE.test(item.name);
     const coste = Math.round((
       costeBase
-      + (hasDorsal ? 2.6 : 0)
+      + (hasDorsal && !cats.includes('nba') ? 2.6 : 0)   // en NBA la personalización no cuesta
       + (hasLongSleeve ? 2.59 : 0)
       + (hasPatch ? 0.86 : 0)
     ) * 100) / 100;
