@@ -583,14 +583,6 @@
       color: #fff; font-variant-numeric: tabular-nums;
     }
     .promo-cd small { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.55); }
-    .promo-hero-cta {
-      font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 1.5px;
-      background: linear-gradient(180deg, #e2384a, var(--promo-red) 60%, #b51d2e);
-      color: #fff; border: 1px solid rgba(245,196,81,.6); border-radius: 99px;
-      padding: 12px 28px 10px; cursor: pointer;
-      box-shadow: 0 8px 30px rgba(212,42,60,.4); transition: transform .2s, box-shadow .2s;
-    }
-    .promo-hero-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(212,42,60,.55); }
     body.promo-on #vt-price .price-original { font-size: 22px; font-family: 'Bebas Neue', sans-serif; color: rgba(255,255,255,.5); }
     body.promo-on #vt-price .badge-promo { font-family: 'Barlow', sans-serif; font-size: 13px; padding: 3px 8px; }
 
@@ -3562,9 +3554,6 @@
       <span class="promo-hero-deal-txt" id="promo-hero-deal-txt"></span>
     </div>
     <div class="promo-hero-count" id="promo-hero-count" aria-live="off"></div>
-    <div class="promo-hero-actions">
-      <button type="button" class="promo-hero-cta" id="promo-hero-cta" onclick="setCategory('nuevatemporada')"></button>
-    </div>
   </div>
   <!-- ═══ /PROMO ═══ -->
   <div id="vestuario" aria-roledescription="carrusel" aria-label="Camisetas destacadas">
@@ -4499,7 +4488,6 @@ const PROMO_TEXT = {
     kicker: 'Especial Navidad · Hasta el 7 de enero',
     title:  'FELIZ <span>NAVIDAD</span>',
     deal:   'EN TODA LA TIENDA<small>Regala la camiseta de su equipo</small>',
-    cta:    'ENCONTRAR SU REGALO →',
     units:  ['días', 'horas', 'min', 'seg'],
     ticker: (pct) => [`Especial Navidad: ${pct} en toda la tienda`, `${pct} en todas las camisetas · hasta el 7 de enero`],
     docTitle: (pct) => `NAVIDAD ${pct} · PedimosCamis`,
@@ -4511,7 +4499,6 @@ const PROMO_TEXT = {
     kicker: 'Christmas Special · Until 7 January',
     title:  'MERRY <span>CHRISTMAS</span>',
     deal:   'STORE-WIDE<small>Gift them their team\'s shirt</small>',
-    cta:    'FIND THEIR GIFT →',
     units:  ['days', 'hrs', 'min', 'sec'],
     ticker: (pct) => [`Christmas Special: ${pct} off everything`, `${pct} off every shirt · until 7 January`],
     docTitle: (pct) => `CHRISTMAS ${pct} · PedimosCamis`,
@@ -4542,7 +4529,6 @@ function syncPromo() {
   document.getElementById('promo-hero-title').innerHTML      = txt.title;
   document.getElementById('promo-hero-pct').textContent      = promoLabel();
   document.getElementById('promo-hero-deal-txt').innerHTML   = txt.deal;
-  document.getElementById('promo-hero-cta').textContent      = txt.cta;
   promoTick();
   if (!promoTimer) promoTimer = setInterval(promoTick, 1000);
 }
