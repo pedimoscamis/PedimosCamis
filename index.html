@@ -744,6 +744,10 @@
     #fab-top.visible { opacity: 1; transform: scale(1); pointer-events: auto; }
     /* Con el modal de artículo abierto no tiene sentido (el fondo no hace scroll) */
     body:has(#modal-overlay.open) #fab-top { opacity: 0; transform: scale(0.7); pointer-events: none; }
+    /* Carrito abierto o finalizando compra: sin "volver arriba"; en el checkout tampoco el carrito flotante */
+    body:has(#cart-drawer.open) #fab-top,
+    body:has(#checkout-overlay.open) #fab-top,
+    body:has(#checkout-overlay.open) #fab-cart { opacity: 0 !important; transform: scale(0.7); pointer-events: none !important; }
     /* Fila superior: pills scrollables */
     #filter-pill-rows {
       width: 100%;
