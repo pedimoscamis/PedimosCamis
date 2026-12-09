@@ -4393,6 +4393,7 @@ const QTY_TEXT = {
     unlocked:   (what, eur) => `Tienes ${what}: ahorras <strong>${eur}</strong>`,
     all_done:   (eur) => `¡Nivel máximo desbloqueado! Ahorras <strong>${eur}</strong>`,
     ship_done:  '¡Envío <strong>GRATIS</strong> desbloqueado!',
+    head_last:  (n, eur) => `¡Añade 1 camiseta más y <strong>la ${n}ª te sale por solo ${eur}</strong>! (con envío GRATIS)`,
     ship_free:  'envío gratis',
     node_ship:  'GRATIS',
     node_sub:   (n) => `${n} camis`,
@@ -4408,6 +4409,7 @@ const QTY_TEXT = {
     unlocked:   (what, eur) => `You've got ${what}: you save <strong>${eur}</strong>`,
     all_done:   (eur) => `Top level unlocked! You save <strong>${eur}</strong>`,
     ship_done:  '<strong>FREE</strong> shipping unlocked!',
+    head_last:  (n, eur) => `Add 1 more shirt and <strong>your ${n}th costs just ${eur}</strong>! (with FREE shipping)`,
     ship_free:  'free shipping',
     node_ship:  'FREE',
     node_sub:   (n) => `${n} shirts`,
@@ -4493,6 +4495,9 @@ function tierProgressHtml(domicilio) {
                  : next.ship                     ? tx.reward_ship(fmtEur(SHIPPING_COST))
                  :                                 tx.reward_pct(qtyPctLabel(pctNext));
     head = tx.head_next(missing, reward);
+    // A 1 de la camiseta del envío gratis: precio real de esa última camiseta
+    const lastCost = next.ship && missing === 1 ? lastShirtCost(qty) : null;
+    if (lastCost != null) head = tx.head_last(next.qty, fmtEur(lastCost));
   } else {
     head = steps.some(s => s.pct) ? tx.all_done(fmtEur(saved)) : tx.ship_done;
   }
@@ -4522,6 +4527,30 @@ function tierProgressHtml(domicilio) {
   return `<div class="tier-head">${head}</div>${sub}
     <div class="tier-track"><div class="tier-rail"><div class="tier-fill" style="width:${fill}%"></div></div>${nodes}</div>
     ${next ? `<button type="button" class="tier-cta" onclick="tierKeepShopping()">${tx.cta}</button>` : ''}`;
+}
+
+/**
+ * Lo que de verdad le cuesta al cliente añadir una camiseta más (la del envío
+ * gratis): precio de la más barata del carrito (sin personalización) con el
+ * descuento que tendría + lo que cambian las demás − el envío que se ahorra.
+ * null si no aplica (socios, cupones…) o si no sale más barata que su precio.
+ */
+function lastShirtCost(qty) {
+  if (!qtyDiscountOn() && !isPromo()) return null;
+  const bases = cart.filter(i => !i.discountInfo).map(i =>
+    i.priceUsd - (i.customizations || []).reduce((s, c) => s + (c.extraUsd || 0), 0));
+  if (!bases.length) return null;
+  const base = Math.min(...bases);
+  const unit = (b, n) => isPromo() ? promoPrice(b) : qtyDiscountPrice(b, qtyDiscountPct(n));
+  let delta = unit(base, qty + 1);
+  for (const i of cart) {
+    if (i.discountInfo) continue;
+    const b = i.priceUsd - (i.customizations || []).reduce((s, c) => s + (c.extraUsd || 0), 0);
+    delta += (unit(b, qty + 1) - unit(b, qty)) * (i.qty || 1);
+  }
+  delta -= SHIPPING_COST;
+  delta = Math.round(delta * 100) / 100;
+  return delta > 0 && delta < base ? delta : null;
 }
 
 /** Botón "Añadir otra camiseta": cierra checkout/carrito para seguir comprando. */
