@@ -3292,6 +3292,156 @@
       }
       #modal-content-col > * { flex-shrink: 0; }
     }
+
+    /* ─── Compra por pasos (estilo Apple) ──────────────────────────────── */
+    #buy-flow {
+      --bs-blue: #2997ff;
+      --bs-line: rgba(255,255,255,.09);
+      --bs-tile: rgba(255,255,255,.035);
+      --bs-tile-bd: rgba(255,255,255,.16);
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Barlow', system-ui, sans-serif;
+      border-top: 1px solid var(--bs-line);
+      -webkit-font-smoothing: antialiased;
+    }
+    .buy-step { border-bottom: 1px solid var(--bs-line); }
+    .buy-step-head {
+      width: 100%; display: flex; align-items: center; gap: 12px;
+      background: none; border: none; color: var(--text);
+      padding: 15px 0; cursor: pointer; text-align: left; font: inherit;
+    }
+    .buy-step-head:disabled { cursor: default; }
+    .bs-num {
+      flex: 0 0 22px; width: 22px; height: 22px; border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,.32);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11.5px; font-weight: 600; color: rgba(255,255,255,.75);
+      transition: background .25s, border-color .25s, color .25s;
+    }
+    .buy-step.is-open .bs-num { border-color: #fff; color: #fff; }
+    .buy-step.is-done .bs-num { background: #fff; border-color: #fff; color: transparent; position: relative; }
+    .buy-step.is-done .bs-num::after {
+      content: ''; position: absolute; width: 5px; height: 9px;
+      border: solid #000; border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg);
+    }
+    .bs-title { font-size: 16px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; }
+    .bs-summary {
+      flex: 1; min-width: 0; text-align: right;
+      font-size: 14.5px; color: rgba(255,255,255,.62);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .bs-edit { font-size: 14px; color: var(--bs-blue); display: none; white-space: nowrap; }
+    .buy-step.is-done:not(.is-open) .bs-edit { display: inline; }
+    .buy-step.is-locked .buy-step-head { opacity: .38; }
+    .sf-modal-locked .bs-edit { display: none !important; }
+
+    /* Cuerpo plegable (animación de altura con grid 0fr → 1fr) */
+    .buy-step-body {
+      display: grid; grid-template-rows: 0fr;
+      transition: grid-template-rows .32s cubic-bezier(.4,0,.2,1);
+    }
+    .buy-step.is-open .buy-step-body { grid-template-rows: 1fr; }
+    .buy-step-inner {
+      min-height: 0; overflow: hidden;
+      display: flex; flex-direction: column; gap: 10px;
+      opacity: 0; transition: opacity .2s;
+    }
+    .buy-step.is-open .buy-step-inner { opacity: 1; padding-bottom: 18px; transition: opacity .3s .08s; }
+    #buy-flow #custom-section { border-top: none; padding-top: 0; }
+    .bs-summary { color: rgba(255,255,255,.82) !important; }
+    .bs-hint-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .bs-hint { font-size: 14px; color: rgba(255,255,255,.62); }
+    #buy-flow .size-info-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      font: inherit; font-size: 13.5px; color: var(--bs-blue);
+    }
+    #buy-flow .size-info-btn:hover { color: #6cb6ff; }
+
+    /* Tallas: rejilla de baldosas redondeadas */
+    #buy-flow #size-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 8px; }
+    #buy-flow .size-btn {
+      height: 46px; padding: 0; border-radius: 12px;
+      background: var(--bs-tile); border: 1px solid var(--bs-tile-bd);
+      color: var(--text); font: inherit; font-size: 15px; font-weight: 500;
+      transition: border-color .15s, box-shadow .15s, background .15s;
+    }
+    #buy-flow .size-btn:hover { border-color: rgba(255,255,255,.4); }
+    #buy-flow .size-btn.selected {
+      background: rgba(41,151,255,.08); border-color: var(--bs-blue);
+      box-shadow: inset 0 0 0 1px var(--bs-blue); color: #fff;
+    }
+
+    /* Opciones (personalizar / parche) como baldosas de selección única */
+    .bs-choices { display: flex; flex-direction: column; gap: 8px; }
+    #buy-flow .bs-choice {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      width: 100%; min-height: 54px; padding: 0 16px;
+      background: var(--bs-tile); border: 1px solid var(--bs-tile-bd); border-radius: 12px;
+      color: var(--text); font: inherit; text-align: left; cursor: pointer;
+      transition: border-color .15s, box-shadow .15s, background .15s;
+    }
+    #buy-flow .bs-choice:hover { border-color: rgba(255,255,255,.4); }
+    #buy-flow .bs-choice.selected {
+      background: rgba(41,151,255,.08); border-color: var(--bs-blue);
+      box-shadow: inset 0 0 0 1px var(--bs-blue);
+    }
+    #buy-flow .bs-choice input[type="checkbox"] { position: absolute; opacity: 0; pointer-events: none; width: 0; height: 0; }
+    #buy-flow .bs-choice .custom-option-label,
+    #buy-flow .bs-choice-label { flex: 1; font-size: 15px; font-weight: 500; }
+    #buy-flow .bs-choice .custom-option-price,
+    #buy-flow .bs-choice-price { font-size: 14px; color: rgba(255,255,255,.62); font-weight: 400; }
+    #buy-flow #mundial-patch-wrap { display: contents; }
+    #buy-flow #mundial-patch-wrap[style*="none"] { display: none !important; }
+
+    /* Campos */
+    #buy-flow .custom-inputs { padding: 2px 0 0; gap: 8px; }
+    #buy-flow .custom-input, #buy-flow .custom-select {
+      height: 46px; padding: 0 14px; border-radius: 12px;
+      background: var(--bs-tile); border: 1px solid var(--bs-tile-bd);
+      font: inherit; font-size: 15px; color: var(--text);
+    }
+    #buy-flow .custom-select { padding-right: 34px; }
+    #buy-flow .custom-input:focus, #buy-flow .custom-select:focus {
+      border-color: var(--bs-blue); box-shadow: inset 0 0 0 1px var(--bs-blue);
+    }
+    #buy-flow #input-name { min-width: 0; }
+    #buy-flow #input-number { flex: 0 0 84px; max-width: 84px; text-align: center; }
+    #buy-flow #variant-wrap .custom-option { border: none; padding: 0 0 2px; }
+    #buy-flow #variant-wrap .custom-option-label { font-size: 14px; color: rgba(255,255,255,.62); }
+    #buy-flow #variant-wrap .custom-option-price { color: #30d158; }
+    #buy-flow #variant-wrap .custom-option:first-child { display: none; }
+    .bs-continue {
+      align-self: flex-start; margin-top: 4px;
+      background: #fff; color: #000; border: none; border-radius: 980px;
+      padding: 10px 22px; font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer;
+      transition: transform .15s, background .15s;
+    }
+    .bs-continue:hover { background: #e8e8ed; }
+    .bs-continue:active { transform: scale(.97); }
+    @keyframes bsShake { 0%,100% { transform: translateX(0) } 20%,60% { transform: translateX(-6px) } 40%,80% { transform: translateX(6px) } }
+    .bs-shake { animation: bsShake .36s; border-color: #ff453a !important; }
+
+    /* Botón de carrito: píldora; atenuado hasta completar los pasos */
+    #add-to-cart-btn {
+      border-radius: 980px; margin-top: 18px;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Barlow', system-ui, sans-serif;
+      font-size: 16px; font-weight: 600; letter-spacing: 0; padding: 15px 18px;
+      transition: background .2s, opacity .25s, transform .15s;
+    }
+    #add-to-cart-btn:active { transform: scale(.985); }
+    #add-to-cart-btn.is-pending { opacity: .42; }
+    #add-to-cart-btn.is-pending:hover { background: var(--accent); }
+    .sf-modal-locked #step-patch { display: none !important; }
+    .sf-modal-locked #opt-dorsal-none { display: none; }
+    #modal-content-col .player-upgrade-btn { margin-bottom: 0; border-radius: 980px; padding: 8px 12px; }
+    @media (max-width: 620px) {
+      .buy-step-head { padding: 14px 0; }
+      #buy-flow #size-grid { grid-template-columns: repeat(4, 1fr); }
+      /* Toda la fila es pulsable: sin el texto "Cambiar" cabe la elección entera */
+      .buy-step.is-done:not(.is-open) .bs-edit { display: none; }
+      .bs-summary { font-size: 14px; }
+      /* El botón flotante del carrito tapaba "Añadir al carrito" con la ficha abierta */
+      body:has(#modal-overlay.open) #fab-cart { opacity: 0; pointer-events: none; }
+    }
   </style>
 </head>
 <body>
@@ -3862,74 +4012,120 @@
         <div class="modal-price-main" id="modal-price-main"></div>
         <div class="modal-price-sub" id="modal-price-sub"></div>
       </div>
-      <div>
-        <div class="section-label-row">
-          <p class="section-label" data-i18n="sizes">Tallas</p>
-          <button class="size-info-btn" onclick="openSizesGuide()" aria-label="Guía de tallas" title="Guía de tallas">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
-              <circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.5"/>
-              <line x1="10" y1="9" x2="10" y2="14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              <circle cx="10" cy="6.5" r="0.9" fill="currentColor"/>
-            </svg>
+      <button id="opt-player-upgrade-wrap" class="player-upgrade-btn" style="display:none" onclick="goToPlayerVersion()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;flex-shrink:0"><path d="M12 3l2.6 5.9 6.4.7-4.8 4.3 1.4 6.3L12 17l-5.6 3.2 1.4-6.3-4.8-4.3 6.4-.7z"/></svg>VER VERSIÓN PLAYER <strong>+5€</strong>
+      </button>
+      <!-- ─── Compra por pasos: cada paso se recoge al elegir y abre el siguiente ─── -->
+      <div id="buy-flow">
+        <section class="buy-step" id="step-size" data-step="size">
+          <button type="button" class="buy-step-head" onclick="buyStepOpen('size')">
+            <span class="bs-num"><span>1</span></span>
+            <span class="bs-title" data-i18n="sizes">Talla</span>
+            <span class="bs-summary"></span>
+            <span class="bs-edit">Cambiar</span>
           </button>
-        </div>
-        <div id="size-grid"></div>
-      </div>
-      <div id="custom-section">
-        <p class="section-label" data-i18n="personalization">Personalización</p>
-        <button id="opt-player-upgrade-wrap" class="player-upgrade-btn" style="display:none" onclick="goToPlayerVersion()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;flex-shrink:0"><path d="M12 3l2.6 5.9 6.4.7-4.8 4.3 1.4 6.3L12 17l-5.6 3.2 1.4-6.3-4.8-4.3 6.4-.7z"/></svg>VER VERSIÓN PLAYER <strong>+5€</strong>
-        </button>
-        <label class="custom-option" id="opt-dorsal-wrap">
-          <input type="checkbox" id="opt-dorsal" />
-          <span class="custom-option-label" data-i18n="name_number">Nombre + dorsal</span>
-          <span class="custom-option-price">+3€</span>
-        </label>
-        <div class="custom-inputs" id="dorsal-inputs">
-          <input class="custom-input" id="input-name" type="text" data-i18n-placeholder="player_name" placeholder="Nombre del jugador" maxlength="20" />
-          <input class="custom-input" id="input-number" type="number" min="1" max="99" placeholder="Nº" style="max-width:72px" />
-        </div>
-        <!-- Artículos NBA agrupados: elegir jugador + dorsal entre las opciones disponibles (gratis) -->
-        <div id="variant-wrap" style="display:none">
-          <div class="custom-option" style="cursor:default">
-            <span class="custom-option-label" id="variant-label">Jugador + dorsal</span>
-            <span class="custom-option-price" id="variant-free">Gratis</span>
-          </div>
-          <div class="custom-inputs visible">
-            <select class="custom-select" id="variant-select"></select>
-          </div>
-        </div>
-        <label class="custom-option" id="opt-patch-wrap">
-          <input type="checkbox" id="opt-patch" />
-          <span class="custom-option-label" data-i18n="patch">Parche</span>
-          <span class="custom-option-price">+1€</span>
-        </label>
-        <div class="custom-inputs" id="patch-inputs">
-          <select class="custom-select" id="patch-type">
-            <option value="">Seleccionar parche…</option>
-            <option value="Liga">Liga</option>
-            <option value="Champions">Champions</option>
-            <option value="Mundial">Mundial</option>
-            <option value="Otro">Otro</option>
-          </select>
-          <input class="custom-input" id="patch-other" type="text" placeholder="Especificar…" maxlength="30" style="display:none" />
-        </div>
-        <!-- Parches específicos Mundial 2026 -->
-        <div id="mundial-patch-wrap" style="display:none">
-          <label class="custom-option" id="opt-mundial-patch-label">
-            <input type="checkbox" id="opt-mundial-patch" />
-            <span class="custom-option-label">Parche Mundial</span>
-            <span class="custom-option-price" id="mundial-patch-price-label">+1€</span>
-          </label>
-          <div class="custom-inputs" id="mundial-patch-inputs">
-            <select class="custom-select" id="mundial-patch-type" onchange="updateModalPrice()">
-              <option value="" data-price="0">Seleccionar parche…</option>
-              <option value="Mundial 2 parches" data-price="2">Mundial 2 parches (+2€)</option>
-              <option value="Mundial parche derecho" data-price="1">Mundial parche derecho (+1€)</option>
-              <option value="Mundial parche izquierdo" data-price="1">Mundial parche izquierdo (+1€)</option>
-            </select>
-          </div>
-        </div>
+          <div class="buy-step-body"><div class="buy-step-inner">
+            <div class="bs-hint-row">
+              <span class="bs-hint" id="bs-hint-size">¿Qué talla quieres?</span>
+              <button type="button" class="size-info-btn" onclick="openSizesGuide()" aria-label="Guía de tallas" title="Guía de tallas">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" width="14" height="14" fill="none" aria-hidden="true">
+                  <circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.5"/>
+                  <line x1="10" y1="9" x2="10" y2="14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  <circle cx="10" cy="6.5" r="0.9" fill="currentColor"/>
+                </svg><span id="bs-guide-txt">Guía de tallas</span>
+              </button>
+            </div>
+            <div id="size-grid"></div>
+          </div></div>
+        </section>
+
+        <section class="buy-step" id="step-custom" data-step="custom">
+          <button type="button" class="buy-step-head" onclick="buyStepOpen('custom')">
+            <span class="bs-num"><span>2</span></span>
+            <span class="bs-title" id="bs-title-custom">Nombre y dorsal</span>
+            <span class="bs-summary"></span>
+            <span class="bs-edit">Cambiar</span>
+          </button>
+          <div class="buy-step-body"><div class="buy-step-inner" id="custom-section">
+            <span class="bs-hint" id="bs-hint-custom" data-i18n="personalization">¿Quieres personalizarla?</span>
+            <div class="bs-choices" id="bs-dorsal-choices">
+              <button type="button" class="bs-choice" id="opt-dorsal-none" onclick="buyChooseDorsal(false)">
+                <span class="bs-choice-label" id="bs-dorsal-none-txt">Sin personalizar</span>
+                <span class="bs-choice-price" id="bs-dorsal-none-price">Incluido</span>
+              </button>
+              <label class="custom-option bs-choice" id="opt-dorsal-wrap">
+                <input type="checkbox" id="opt-dorsal" />
+                <span class="custom-option-label" data-i18n="name_number">Nombre + dorsal</span>
+                <span class="custom-option-price">+3€</span>
+              </label>
+            </div>
+            <div class="custom-inputs" id="dorsal-inputs">
+              <input class="custom-input" id="input-name" type="text" data-i18n-placeholder="player_name" placeholder="Nombre del jugador" maxlength="20" />
+              <input class="custom-input" id="input-number" type="number" inputmode="numeric" min="1" max="99" placeholder="Nº" />
+            </div>
+            <!-- Artículos NBA agrupados: elegir jugador + dorsal entre las opciones disponibles (gratis) -->
+            <div id="variant-wrap" style="display:none">
+              <div class="custom-option" style="cursor:default">
+                <span class="custom-option-label" id="variant-label">Jugador + dorsal</span>
+                <span class="custom-option-price" id="variant-free">Gratis</span>
+              </div>
+              <div class="custom-inputs visible">
+                <select class="custom-select" id="variant-select"></select>
+              </div>
+            </div>
+            <button type="button" class="bs-continue" id="bs-continue-custom" onclick="buyContinue('custom')">Continuar</button>
+          </div></div>
+        </section>
+
+        <section class="buy-step" id="step-patch" data-step="patch">
+          <button type="button" class="buy-step-head" onclick="buyStepOpen('patch')">
+            <span class="bs-num"><span>3</span></span>
+            <span class="bs-title" id="bs-title-patch">Parche</span>
+            <span class="bs-summary"></span>
+            <span class="bs-edit">Cambiar</span>
+          </button>
+          <div class="buy-step-body"><div class="buy-step-inner">
+            <span class="bs-hint" id="bs-hint-patch">¿Le añadimos un parche?</span>
+            <div class="bs-choices">
+              <button type="button" class="bs-choice" id="opt-patch-none" onclick="buyChoosePatch(false)">
+                <span class="bs-choice-label" id="bs-patch-none-txt">Sin parche</span>
+                <span class="bs-choice-price" id="bs-patch-none-price">Incluido</span>
+              </button>
+              <label class="custom-option bs-choice" id="opt-patch-wrap">
+                <input type="checkbox" id="opt-patch" />
+                <span class="custom-option-label" data-i18n="patch">Parche</span>
+                <span class="custom-option-price">+1€</span>
+              </label>
+              <!-- Parches específicos Mundial 2026 -->
+              <div id="mundial-patch-wrap" style="display:none">
+                <label class="custom-option bs-choice" id="opt-mundial-patch-label">
+                  <input type="checkbox" id="opt-mundial-patch" />
+                  <span class="custom-option-label">Parche Mundial</span>
+                  <span class="custom-option-price" id="mundial-patch-price-label">+1€</span>
+                </label>
+              </div>
+            </div>
+            <div class="custom-inputs" id="patch-inputs">
+              <select class="custom-select" id="patch-type">
+                <option value="">Seleccionar parche…</option>
+                <option value="Liga">Liga</option>
+                <option value="Champions">Champions</option>
+                <option value="Mundial">Mundial</option>
+                <option value="Otro">Otro</option>
+              </select>
+              <input class="custom-input" id="patch-other" type="text" placeholder="Especificar…" maxlength="30" style="display:none" />
+            </div>
+            <div class="custom-inputs" id="mundial-patch-inputs">
+              <select class="custom-select" id="mundial-patch-type" onchange="updateModalPrice()">
+                <option value="" data-price="0">Seleccionar parche…</option>
+                <option value="Mundial 2 parches" data-price="2">Mundial 2 parches (+2€)</option>
+                <option value="Mundial parche derecho" data-price="1">Mundial parche derecho (+1€)</option>
+                <option value="Mundial parche izquierdo" data-price="1">Mundial parche izquierdo (+1€)</option>
+              </select>
+            </div>
+            <button type="button" class="bs-continue" id="bs-continue-patch" onclick="buyContinue('patch')">Continuar</button>
+          </div></div>
+        </section>
       </div>
       <button id="add-to-cart-btn" onclick="addToCart()"></button>
       <!-- Super Admin: editor de categorías — solo visible en adminMode -->
@@ -4784,7 +4980,7 @@ const T = {
     name_number: 'Añadir nombre y dorsal',
     player_name: 'Nombre del jugador',
     patch: 'Parche',
-    add_cart: (p) => `AÑADIR AL CARRITO — ${p}`,
+    add_cart: (p) => `Añadir al carrito · ${p}`,
     cart: 'Carrito',
     total: 'Total',
     finish_order: 'FINALIZAR PEDIDO',
@@ -4878,7 +5074,7 @@ const T = {
     name_number: 'Add name & number',
     player_name: 'Player name',
     patch: 'Patch',
-    add_cart: (p) => `ADD TO CART — ${p}`,
+    add_cart: (p) => `Add to cart · ${p}`,
     cart: 'Cart',
     total: 'Total',
     finish_order: 'CHECKOUT',
@@ -7772,6 +7968,7 @@ function renderSuperFlash() {
         document.getElementById('dorsal-inputs').classList.add('visible');
         updateModalPrice();
       }
+      buyFlowLocked();
     });
   };
 
@@ -8704,6 +8901,7 @@ function openModal(p) {
   // Super Admin: editor de categorías (solo si adminMode)
   renderAdminCatEditor(p);
 
+  buyFlowInit(p);
   setModalTeamChip(p);
   setProductUrl(p);
 
@@ -8771,6 +8969,7 @@ function buildSizeGrid(sizes) {
       grid.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
       btn.classList.add('selected');
       updateModalPrice();
+      buyStepDone('size');
     };
     grid.appendChild(btn);
   }
@@ -8865,6 +9064,7 @@ function updateModalPrice() {
   const priceEur = socioMode ? Math.round(price * EUR_RATE * 100) / 100 : price;
   const fmtBtn   = Number.isInteger(priceEur) ? priceEur : priceEur.toFixed(2).replace('.', ',');
   document.getElementById('add-to-cart-btn').textContent = t().add_cart(`${fmtBtn}€`);
+  buyFlowSync();
 }
 
 // Dorsal toggle
@@ -8902,6 +9102,242 @@ document.getElementById('mundial-patch-type').addEventListener('change', functio
   document.getElementById('mundial-patch-price-label').textContent = price > 0 ? `+${price}€` : '+1€';
   updateModalPrice();
 });
+
+// ─── Compra por pasos (estilo Apple) ─────────────────────────────────────────
+// Talla → nombre/dorsal (o jugador NBA) → parche → añadir al carrito.
+// Cada paso se recoge al elegir mostrando la elección y abre el siguiente.
+// Solo orquesta la interfaz: los checkboxes/inputs originales (#opt-dorsal,
+// #opt-patch, #opt-mundial-patch, selects…) siguen siendo la fuente de verdad
+// para getModalPriceBase() y addToCart(), así que precios y carrito no cambian.
+const buyFlow = { steps: [], open: null, done: new Set(), locked: false };
+const BUY_TXT = {
+  es: { size: 'Talla', sizeHint: '¿Qué talla quieres?', guide: 'Guía de tallas',
+        custom: 'Nombre y dorsal', customHint: '¿Quieres personalizarla?', variant: 'Jugador y dorsal',
+        variantHint: 'Elige jugador y dorsal (incluido en el precio).',
+        noCustom: 'Sin personalizar', included: 'Incluido', patch: 'Parche', patchHint: '¿Le añadimos un parche?',
+        noPatch: 'Sin parche', cont: 'Continuar', edit: 'Cambiar',
+        needName: 'Escribe el nombre o el dorsal', needPatch: 'Elige qué parche quieres', next: 'Completa los pasos' },
+  en: { size: 'Size', sizeHint: 'Which size do you want?', guide: 'Size guide',
+        custom: 'Name & number', customHint: 'Want to personalise it?', variant: 'Player & number',
+        variantHint: 'Choose player and number (included in the price).',
+        noCustom: 'No personalisation', included: 'Included', patch: 'Patch', patchHint: 'Add a patch?',
+        noPatch: 'No patch', cont: 'Continue', edit: 'Change',
+        needName: 'Enter a name or number', needPatch: 'Choose a patch', next: 'Complete the steps' },
+};
+const bt = () => BUY_TXT[lang === 'es' ? 'es' : 'en'];
+
+function buyFlowTexts() {
+  const x = bt();
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  document.querySelector('#step-size .bs-title').textContent = x.size;
+  set('bs-hint-size', x.sizeHint); set('bs-guide-txt', x.guide);
+  const isVar = currentProduct && hasVariants(currentProduct);
+  set('bs-title-custom', isVar ? x.variant : x.custom);
+  set('bs-hint-custom', isVar ? x.variantHint : x.customHint);
+  set('bs-dorsal-none-txt', x.noCustom); set('bs-dorsal-none-price', x.included);
+  set('bs-title-patch', x.patch); set('bs-hint-patch', x.patchHint);
+  set('bs-patch-none-txt', x.noPatch); set('bs-patch-none-price', x.included);
+  set('bs-continue-custom', x.cont); set('bs-continue-patch', x.cont);
+  document.querySelectorAll('#buy-flow .bs-edit').forEach(el => el.textContent = x.edit);
+  buyFlowSync();
+}
+
+function buyFlowInit(p) {
+  const variants = hasVariants(p);
+  const isMundialPatch = isMundial2026(p);
+  const showPatches = isMundialPatch || (p.cats || []).some(c => PATCH_CATS.has(c));
+  const showCustom = variants || !isTrackSet(p);
+  buyFlow.steps = ['size'];
+  if (showCustom) buyFlow.steps.push('custom');
+  if (showPatches) buyFlow.steps.push('patch');
+  buyFlow.done = new Set();
+  buyFlow.locked = false;
+  buyFlow.open = 'size';
+  document.getElementById('step-custom').style.display = showCustom ? '' : 'none';
+  document.getElementById('step-patch').style.display  = showPatches ? '' : 'none';
+  document.getElementById('bs-dorsal-choices').style.display = variants ? 'none' : '';
+  document.getElementById('dorsal-inputs').classList.remove('visible');
+  // Numeración según los pasos visibles
+  buyFlow.steps.forEach((s, i) => { document.querySelector(`#step-${s} .bs-num span`).textContent = i + 1; });
+  buyFlowTexts();
+  buyFlowRender(false);
+}
+
+// Super Flash: talla y dorsal fijados → todo hecho y recogido
+function buyFlowLocked() {
+  buyFlow.locked = true;
+  buyFlow.steps = buyFlow.steps.filter(s => s !== 'patch');
+  buyFlow.steps.forEach(s => buyFlow.done.add(s));
+  buyFlow.open = null;
+  buyFlowRender(false);
+}
+
+function buyStepOpen(step) {
+  if (buyFlow.locked) return;
+  const idx = buyFlow.steps.indexOf(step);
+  // Solo se puede abrir un paso ya alcanzado (los anteriores están hechos)
+  if (idx < 0 || buyFlow.steps.slice(0, idx).some(s => !buyFlow.done.has(s))) return;
+  buyFlow.open = buyFlow.open === step && buyFlow.done.has(step) ? null : step;
+  buyFlowRender(true);
+}
+
+function buyStepDone(step) {
+  buyFlow.done.add(step);
+  buyFlow.open = buyFlow.steps.find(s => !buyFlow.done.has(s)) || null;
+  buyFlowRender(true);
+}
+
+function buyFlowReady() {
+  return buyFlow.steps.every(s => buyFlow.done.has(s));
+}
+
+function buyChooseDorsal(on) {
+  const chk = document.getElementById('opt-dorsal');
+  if (chk.checked !== on) { chk.checked = on; chk.dispatchEvent(new Event('change')); }
+  if (!on) {
+    document.getElementById('input-name').value = '';
+    document.getElementById('input-number').value = '';
+    buyStepDone('custom');
+  } else {
+    buyFlow.done.delete('custom');
+    buyFlowRender(false);
+    setTimeout(() => document.getElementById('input-name').focus({ preventScroll: true }), 60);
+  }
+}
+
+function buyChoosePatch(kind) {
+  // kind: false = sin parche, 'patch' = parche normal, 'mundial' = parche Mundial 2026
+  const normal  = document.getElementById('opt-patch');
+  const mundial = document.getElementById('opt-mundial-patch');
+  const want = { patch: kind === 'patch', mundial: kind === 'mundial' };
+  if (normal.checked !== want.patch)    { normal.checked  = want.patch;  normal.dispatchEvent(new Event('change')); }
+  if (mundial.checked !== want.mundial) { mundial.checked = want.mundial; mundial.dispatchEvent(new Event('change')); }
+  if (!kind) { buyStepDone('patch'); return; }
+  buyFlow.done.delete('patch');
+  buyFlowRender(false);
+}
+
+function buyShake(el) {
+  if (!el) return;
+  el.classList.remove('bs-shake'); void el.offsetWidth; el.classList.add('bs-shake');
+  el.focus({ preventScroll: true });
+}
+
+function buyContinue(step) {
+  if (step === 'custom') {
+    if (hasVariants(currentProduct)) {
+      const sel = document.getElementById('variant-select');
+      if (sel.value === '') { showToast(lang === 'es' ? 'Elige jugador y dorsal' : 'Choose a player and number'); buyShake(sel); return; }
+    } else if (document.getElementById('opt-dorsal').checked) {
+      const name = document.getElementById('input-name').value.trim();
+      const num  = document.getElementById('input-number').value.trim();
+      if (!name && !num) { showToast(bt().needName); buyShake(document.getElementById('input-name')); return; }
+    } else { showToast(bt().customHint); return; }
+  }
+  if (step === 'patch') {
+    if (document.getElementById('opt-mundial-patch').checked) {
+      const sel = document.getElementById('mundial-patch-type');
+      if (!sel.value) { showToast(bt().needPatch); buyShake(sel); return; }
+    } else if (document.getElementById('opt-patch').checked) {
+      const sel = document.getElementById('patch-type');
+      if (!sel.value) { showToast(bt().needPatch); buyShake(sel); return; }
+    } else { showToast(bt().patchHint); return; }
+  }
+  buyStepDone(step);
+}
+
+function buyStepSummary(step) {
+  const x = bt();
+  if (step === 'size') return selectedSize || '';
+  if (step === 'custom') {
+    if (hasVariants(currentProduct)) {
+      const v = currentProduct.variants[+document.getElementById('variant-select').value];
+      return v ? variantLabel(v) : '';
+    }
+    if (!document.getElementById('opt-dorsal').checked) return x.noCustom;
+    const name = document.getElementById('input-name').value.trim().toUpperCase();
+    const num  = document.getElementById('input-number').value.trim();
+    return [name, num].filter(Boolean).join(' · ');
+  }
+  if (step === 'patch') {
+    if (document.getElementById('opt-mundial-patch').checked) {
+      const sel = document.getElementById('mundial-patch-type');
+      const opt = sel.options[sel.selectedIndex];
+      return sel.value ? `${sel.value} (+${opt.dataset.price}€)` : '';
+    }
+    if (document.getElementById('opt-patch').checked) {
+      const type = document.getElementById('patch-type').value;
+      const other = document.getElementById('patch-other').value.trim();
+      return type ? (type === 'Otro' ? (other || 'Otro') : type) : '';
+    }
+    return x.noPatch;
+  }
+  return '';
+}
+
+// Refresca resúmenes, selección de opciones y estado del botón (sin mover el paso abierto)
+function buyFlowSync() {
+  if (!currentProduct || !buyFlow.steps.length) return;
+  for (const s of ['size', 'custom', 'patch']) {
+    const el = document.getElementById('step-' + s);
+    el.querySelector('.bs-summary').textContent = buyFlow.done.has(s) ? buyStepSummary(s) : '';
+  }
+  const dorsalOn = document.getElementById('opt-dorsal').checked;
+  document.getElementById('opt-dorsal-none').classList.toggle('selected', buyFlow.done.has('custom') && !dorsalOn);
+  document.getElementById('opt-dorsal-wrap').classList.toggle('selected', dorsalOn);
+  const patchOn = document.getElementById('opt-patch').checked;
+  const mundialOn = document.getElementById('opt-mundial-patch').checked;
+  document.getElementById('opt-patch-none').classList.toggle('selected', buyFlow.done.has('patch') && !patchOn && !mundialOn);
+  document.getElementById('opt-patch-wrap').classList.toggle('selected', patchOn);
+  document.getElementById('opt-mundial-patch-label').classList.toggle('selected', mundialOn);
+  // "Continuar" solo cuando hace falta (opción con campos que rellenar)
+  document.getElementById('bs-continue-custom').style.display = (dorsalOn || hasVariants(currentProduct)) ? '' : 'none';
+  document.getElementById('bs-continue-patch').style.display  = (patchOn || mundialOn) ? '' : 'none';
+  document.getElementById('add-to-cart-btn').classList.toggle('is-pending', !buyFlowReady());
+}
+
+function buyFlowRender(scroll) {
+  buyFlow.steps.forEach((s, i) => {
+    const el = document.getElementById('step-' + s);
+    const reached = buyFlow.steps.slice(0, i).every(p => buyFlow.done.has(p));
+    el.classList.toggle('is-open', buyFlow.open === s);
+    el.classList.toggle('is-done', buyFlow.done.has(s));
+    el.classList.toggle('is-locked', !reached);
+    el.querySelector('.buy-step-head').disabled = !reached || buyFlow.locked;
+  });
+  buyFlowSync();
+  if (!scroll) return;
+  // Lleva a la vista el paso que se abre (o el botón de carrito si ya está todo)
+  const target = buyFlow.open ? document.getElementById('step-' + buyFlow.open) : document.getElementById('add-to-cart-btn');
+  setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 280);
+}
+
+// Las opciones con checkbox se comportan como botones de opción (no se desmarcan al repulsar)
+[['opt-dorsal-wrap', () => buyChooseDorsal(true)],
+ ['opt-patch-wrap', () => buyChoosePatch('patch')],
+ ['opt-mundial-patch-label', () => buyChoosePatch('mundial')]].forEach(([id, fn]) => {
+  document.getElementById(id).addEventListener('click', e => { e.preventDefault(); if (!buyFlow.locked) fn(); });
+});
+// Jugador NBA: elegirlo completa el paso
+document.getElementById('variant-select').addEventListener('change', function() {
+  if (this.value !== '') buyStepDone('custom'); else { buyFlow.done.delete('custom'); buyFlowRender(false); }
+});
+// Parche: elegir en el desplegable completa el paso (salvo "Otro", que pide texto)
+document.getElementById('patch-type').addEventListener('change', function() {
+  if (this.value && this.value !== 'Otro') buyStepDone('patch');
+  else if (this.value === 'Otro') setTimeout(() => document.getElementById('patch-other').focus(), 30);
+});
+document.getElementById('mundial-patch-type').addEventListener('change', function() {
+  if (this.value) buyStepDone('patch');
+});
+// Enter en los campos de dorsal = Continuar
+['input-name', 'input-number', 'patch-other'].forEach(id => {
+  document.getElementById(id).addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); buyContinue(id === 'patch-other' ? 'patch' : 'custom'); }
+  });
+});
+document.getElementById('input-name').addEventListener('input', buyFlowSync);
+document.getElementById('input-number').addEventListener('input', buyFlowSync);
 
 // ─── Modal Carousel ──────────────────────────────────────────────────────────
 /**
@@ -9447,6 +9883,14 @@ function cartItemKey(item) {
 function addToCart() {
   if (!selectedSize) {
     showToast(t().size_required);
+    buyStepOpen('size');
+    return;
+  }
+  // Compra por pasos: si falta alguno, abrir el primero pendiente
+  if (!buyFlowReady()) {
+    const pending = buyFlow.steps.find(s => !buyFlow.done.has(s));
+    showToast(bt().next);
+    buyFlow.open = pending; buyFlowRender(true);
     return;
   }
   // Artículo con variantes: hay que elegir jugador + dorsal (gratis)
@@ -10500,8 +10944,7 @@ function updateLangUI() {
   document.getElementById('checkout-btn').textContent = t().finish_order;
   document.getElementById('checkout-title').textContent = t().order_summary;
   document.getElementById('modal-yupoo-btn').textContent = t().see_photos;
-  document.querySelector('[data-i18n="sizes"]').textContent = t().sizes;
-  document.querySelector('[data-i18n="personalization"]').textContent = t().personalization;
+  buyFlowTexts();
   document.querySelector('[data-i18n="name_number"]').textContent = t().name_number;
   document.getElementById('input-name').placeholder = t().player_name;
   document.querySelector('[data-i18n="patch"]').textContent = t().patch;
