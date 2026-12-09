@@ -3438,6 +3438,402 @@
       /* El botón flotante del carrito tapaba "Añadir al carrito" con la ficha abierta */
       body:has(#modal-overlay.open) #fab-cart { opacity: 0; pointer-events: none; }
     }
+    /* ═══════════════════════════════════════════════════════════════════
+       REDISEÑO TÁCTIL (estilo Apple): botones píldora, barra de categorías
+       segmentada, filtros en chips + hoja inferior, menú y panel de cuenta
+       animados. Va al final para ganar a las reglas anteriores.
+       ═══════════════════════════════════════════════════════════════════ */
+    :root {
+      --ui-font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Barlow', system-ui, sans-serif;
+      --ui-blue: #2997ff;
+      --ui-fill: rgba(255,255,255,.07);
+      --ui-fill-hi: rgba(255,255,255,.12);
+      --ui-line: rgba(255,255,255,.1);
+      --ui-ease: cubic-bezier(.32,.72,0,1);
+      --ui-spring: cubic-bezier(.34,1.36,.64,1);
+    }
+
+    /* ── 1. Botones: todos en píldora (acciones) o círculo (iconos) ───── */
+    #lang-toggle, #mob-lang-toggle, .vt-btn, .account-primary, #user-code-submit,
+    #user-logout-btn, #mob-code-submit, #mob-user-logout-btn, #checkout-btn,
+    #order-submit-btn, #order-error-retry, #back-shopping-btn, .cta-btn, #gallery-cta .cta-btn,
+    .tracker-ctt-btn, #super-flash-cta, .tier-cta, .player-upgrade-btn, #add-to-cart-btn,
+    #user-btn, .home-row-see-all, #filter-clear-btn {
+      border-radius: 980px !important;
+    }
+    #sidebar-close, #modal-share-btn, #modal-fav-btn, #mob-user-btn, #mobile-menu-toggle,
+    .qty-btn, #account-close { border-radius: 50% !important; }
+    .vt-btn, .account-primary, #checkout-btn, #order-submit-btn, #back-shopping-btn,
+    #add-to-cart-btn, .tracker-ctt-btn, #user-code-submit {
+      transition: transform .15s, background .18s, opacity .2s;
+    }
+    .vt-btn:active, .account-primary:active, #checkout-btn:active, #order-submit-btn:active,
+    #back-shopping-btn:active, .tracker-ctt-btn:active, #user-code-submit:active,
+    .fchip:active, .cat-btn:active { transform: scale(.96); }
+    #lang-toggle, #mob-lang-toggle { padding-left: 14px; padding-right: 14px; }
+
+    /* ── 2. Barra de categorías segmentada (móvil siempre; PC si nav-v2) ─ */
+    html.nav-v2 #cat-bar {
+      display: flex !important; position: relative;
+      gap: 2px; padding: 8px 14px 10px;
+      background: rgba(8,8,8,.92); border-bottom: 1px solid rgba(255,255,255,.06);
+      overflow-x: auto; scroll-behavior: smooth; scroll-padding: 0 40px;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 28px), transparent 100%);
+              mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 28px), transparent 100%);
+    }
+    html.nav-v2 #mobile-menu-toggle { display: none !important; }
+    html.nav-v2 .cat-btn {
+      position: relative; z-index: 1;
+      border: none !important; background: transparent !important;
+      color: rgba(255,255,255,.62); height: 36px; padding: 0 14px;
+      font-family: var(--ui-font); font-size: 14px; font-weight: 500; letter-spacing: -.01em;
+      transition: color .25s, transform .15s; -webkit-tap-highlight-color: transparent;
+    }
+    html.nav-v2 .cat-btn:hover { color: #fff; }
+    html.nav-v2 .cat-btn.active { color: #000 !important; font-weight: 600; }
+    html.nav-v2 .cat-btn.cat-nuevatemporada { color: #ff4d6a; }
+    html.nav-v2 .cat-btn.cat-nuevatemporada.active { color: #000 !important; }
+    html.nav-v2 .cat-btn .cat-icon-logo { border-radius: 5px; }
+    html.nav-v2 .cat-btn.cat-group { padding-right: 10px; }
+    html.nav-v2 .cat-btn.cat-group.open { color: #fff; }
+    html.nav-v2 .cat-btn.cat-group.active.open { color: #000; }
+    /* Fondo del carril + "tinta" blanca que se desliza hasta la activa */
+    html.nav-v2 #cat-bar .cat-rail {
+      position: absolute; z-index: 0; top: 8px; height: 36px; left: 14px; right: auto;
+      border-radius: 980px; background: rgba(255,255,255,.07); pointer-events: none;
+    }
+    html.nav-v2 #cat-bar .cat-ink {
+      position: absolute; z-index: 0; top: 8px; height: 36px; left: 0; width: 0;
+      border-radius: 980px; background: #f5f5f7; pointer-events: none;
+      box-shadow: 0 2px 10px rgba(0,0,0,.35);
+      transition: transform .42s var(--ui-ease), width .42s var(--ui-ease), opacity .2s;
+    }
+    html.nav-v2 #cat-bar .cat-ink.no-anim { transition: none; }
+    @media (min-width: 769px) {
+      html.nav-v2 #cat-bar { justify-content: safe center; padding: 10px 24px 12px; scroll-padding: 0 24px;
+        -webkit-mask-image: none; mask-image: none; }
+      html.nav-v2 #cat-bar .cat-rail, html.nav-v2 #cat-bar .cat-ink { top: 10px; }
+    }
+
+    /* ── 3. Filtros: una fila de chips + hoja inferior (móvil) / popover (PC) ── */
+    #filter-bar {
+      padding: 0 !important; max-height: none !important; margin: 0 !important;
+      background: rgba(8,8,8,.92); border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    #filter-chips {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 24px; overflow-x: auto; scrollbar-width: none;
+      font-family: var(--ui-font);
+    }
+    #filter-chips::-webkit-scrollbar { display: none; }
+    @media (max-width: 768px) {
+      #filter-chips { padding: 10px 14px 12px;
+        -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+                mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+    }
+    .fchip {
+      flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px;
+      height: 34px; padding: 0 14px; border-radius: 980px;
+      background: var(--ui-fill); border: 1px solid transparent; color: rgba(255,255,255,.88);
+      font: 500 13.5px/1 var(--ui-font); letter-spacing: -.01em; white-space: nowrap;
+      cursor: pointer; -webkit-tap-highlight-color: transparent;
+      transition: background .2s, color .2s, transform .15s, border-color .2s;
+    }
+    .fchip:hover { background: var(--ui-fill-hi); }
+    .fchip svg { width: 14px; height: 14px; flex-shrink: 0; }
+    .fchip .fchip-chev { width: 10px; height: 10px; opacity: .6; transition: transform .25s; }
+    .fchip.open .fchip-chev { transform: rotate(180deg); }
+    .fchip.on { background: #f5f5f7; color: #000; font-weight: 600; }
+    .fchip.on .fchip-chev { opacity: .5; }
+    .fchip-main { padding-left: 12px; }
+    .fchip-badge {
+      min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;
+      background: var(--ui-blue); color: #fff; font-size: 11px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .fchip-sep { flex-shrink: 0; width: 1px; height: 20px; background: rgba(255,255,255,.12); margin: 0 2px; }
+    .fchip-clear { background: transparent; color: var(--ui-blue); padding: 0 8px; }
+    .fchip-clear:hover { background: transparent; color: #6cb6ff; }
+    .fchip-label { max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Hoja / popover genérico */
+    #ui-sheet-backdrop {
+      position: fixed; inset: 0; z-index: 9600; background: rgba(0,0,0,.5);
+      opacity: 0; pointer-events: none; transition: opacity .3s ease;
+    }
+    #ui-sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+    #ui-sheet {
+      position: fixed; z-index: 9601; left: 0; right: 0; bottom: 0;
+      max-height: 82vh; max-height: 82dvh; display: flex; flex-direction: column;
+      background: rgba(28,28,30,.98); color: #fff;
+      -webkit-backdrop-filter: blur(30px) saturate(1.6); backdrop-filter: blur(30px) saturate(1.6);
+      border-radius: 22px 22px 0 0; box-shadow: 0 -10px 50px rgba(0,0,0,.6);
+      font-family: var(--ui-font); -webkit-font-smoothing: antialiased;
+      transform: translateY(105%); visibility: hidden;
+      transition: transform .42s var(--ui-ease), visibility 0s .42s;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    #ui-sheet.open { transform: translateY(0); visibility: visible; transition: transform .42s var(--ui-ease), visibility 0s; }
+    #ui-sheet.dragging { transition: none; }
+    .sheet-grab { flex-shrink: 0; padding: 8px 0 2px; display: flex; justify-content: center; touch-action: none; cursor: grab; }
+    .sheet-grab::before { content: ''; width: 36px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.28); }
+    .sheet-head {
+      flex-shrink: 0; display: flex; align-items: center; gap: 10px; padding: 8px 18px 12px; touch-action: none;
+    }
+    .sheet-title { flex: 1; font-size: 19px; font-weight: 700; letter-spacing: -.02em; }
+    .sheet-back { background: none; border: 0; color: var(--ui-blue); font: 500 16px var(--ui-font); padding: 0 4px 0 0; cursor: pointer; display: inline-flex; align-items: center; gap: 2px; }
+    .sheet-back svg { width: 18px; height: 18px; }
+    .sheet-x {
+      width: 30px; height: 30px; border-radius: 50%; border: 0; cursor: pointer;
+      background: rgba(255,255,255,.12); color: rgba(255,255,255,.75);
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .sheet-x svg { width: 12px; height: 12px; }
+    .sheet-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 18px 16px; -webkit-overflow-scrolling: touch; }
+    .sheet-foot {
+      flex-shrink: 0; display: flex; gap: 10px; align-items: center;
+      padding: 12px 18px 16px; border-top: 1px solid var(--ui-line);
+    }
+    .sheet-cta {
+      flex: 1; height: 48px; border: 0; border-radius: 980px; cursor: pointer;
+      background: var(--ui-blue); color: #fff; font: 600 16px var(--ui-font);
+      transition: transform .15s, background .2s;
+    }
+    .sheet-cta:active { transform: scale(.97); }
+    .sheet-ghost { height: 48px; padding: 0 18px; border: 0; border-radius: 980px; cursor: pointer;
+      background: rgba(255,255,255,.1); color: #fff; font: 500 15px var(--ui-font); }
+    .sheet-ghost:disabled { opacity: .35; cursor: default; }
+    /* Animación de "empujar" al entrar en una sub-lista */
+    .sheet-pane-in-r { animation: sheetInR .32s var(--ui-ease); }
+    .sheet-pane-in-l { animation: sheetInL .32s var(--ui-ease); }
+    @keyframes sheetInR { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+    @keyframes sheetInL { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+
+    /* PC: popover anclado bajo el chip */
+    @media (min-width: 769px) {
+      #ui-sheet-backdrop { background: transparent; }
+      #ui-sheet.as-pop {
+        left: var(--pop-x, 24px); right: auto; bottom: auto; top: var(--pop-y, 120px);
+        width: 340px; max-height: min(520px, calc(100vh - var(--pop-y, 120px) - 20px));
+        border-radius: 18px; border: 1px solid rgba(255,255,255,.1);
+        box-shadow: 0 24px 60px rgba(0,0,0,.6);
+        transform: translateY(-6px) scale(.97); opacity: 0; transform-origin: top left;
+        transition: transform .26s var(--ui-spring), opacity .18s, visibility 0s .26s;
+      }
+      #ui-sheet.as-pop.open { transform: none; opacity: 1; transition: transform .26s var(--ui-spring), opacity .18s, visibility 0s; }
+      #ui-sheet.as-pop.wide { width: 420px; }
+      #ui-sheet.as-pop .sheet-grab { display: none; }
+      #ui-sheet.as-pop .sheet-head { padding-top: 16px; }
+      #ui-sheet.as-center {
+        left: 50%; right: auto; bottom: auto; top: 50%; width: 520px; max-height: min(680px, 88vh);
+        border-radius: 22px; border: 1px solid rgba(255,255,255,.1);
+        transform: translate(-50%, -48%) scale(.96); opacity: 0;
+        transition: transform .3s var(--ui-spring), opacity .2s, visibility 0s .3s;
+      }
+      #ui-sheet.as-center.open { transform: translate(-50%, -50%); opacity: 1; transition: transform .3s var(--ui-spring), opacity .2s, visibility 0s; }
+      #ui-sheet.as-center .sheet-grab { display: none; }
+      #ui-sheet.as-center .sheet-head { padding-top: 18px; }
+      #ui-sheet-backdrop.dim { background: rgba(0,0,0,.5); }
+    }
+
+    /* Contenido de las hojas */
+    .sh-list { display: flex; flex-direction: column; background: rgba(255,255,255,.05); border-radius: 14px; overflow: hidden; }
+    .sh-row {
+      display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 0 16px;
+      background: none; border: 0; color: #fff; text-align: left; cursor: pointer;
+      font: 400 16px var(--ui-font); letter-spacing: -.01em; position: relative;
+      -webkit-tap-highlight-color: transparent; transition: background .15s;
+    }
+    .sh-row + .sh-row::before { content: ''; position: absolute; top: 0; left: 16px; right: 0; height: 1px; background: var(--ui-line); }
+    .sh-row:hover { background: rgba(255,255,255,.05); }
+    .sh-row:active { background: rgba(255,255,255,.1); }
+    .sh-row .sh-row-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sh-row .sh-row-val { color: rgba(255,255,255,.55); font-size: 15px; max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sh-row .sh-check { width: 18px; height: 18px; color: var(--ui-blue); opacity: 0; transform: scale(.6); transition: opacity .2s, transform .25s var(--ui-spring); }
+    .sh-row.sel .sh-check { opacity: 1; transform: none; }
+    .sh-row.sel { font-weight: 600; }
+    .sh-row .sh-chev { width: 14px; height: 14px; color: rgba(255,255,255,.35); }
+    .sh-row .cat-icon { width: 20px; height: 20px; }
+    .sh-row .cat-icon-logo, .sh-row .cat-icon-svg svg { width: 20px; height: 20px; }
+    .sh-section { margin-top: 18px; }
+    .sh-section:first-child { margin-top: 4px; }
+    .sh-section-title { font-size: 13px; font-weight: 600; color: rgba(255,255,255,.5); text-transform: uppercase; letter-spacing: .04em; margin: 0 4px 8px; }
+    .sh-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .sh-pill {
+      height: 38px; padding: 0 16px; border-radius: 980px; cursor: pointer;
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); color: #fff;
+      font: 500 14.5px var(--ui-font); transition: background .18s, color .18s, border-color .18s, transform .15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .sh-pill:active { transform: scale(.95); }
+    .sh-pill.sel { background: #f5f5f7; border-color: #f5f5f7; color: #000; font-weight: 600; }
+    .sh-search {
+      position: sticky; top: 0; z-index: 2; margin: 0 -18px 10px; padding: 2px 18px 8px;
+      background: inherit;
+    }
+    .sh-search input {
+      width: 100%; height: 40px; border-radius: 12px; border: 0; outline: none;
+      background: rgba(118,118,128,.24); color: #fff; padding: 0 12px 0 36px;
+      font: 400 16px var(--ui-font);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: 11px center;
+    }
+    .sh-empty { padding: 20px 4px; color: rgba(255,255,255,.5); font-size: 14px; text-align: center; }
+
+    /* ── 4. Menú de usuario (móvil): anclado al icono, con muelle ─────── */
+    #mob-user-btn { width: 40px; height: 40px; padding: 0; }
+    #mob-user-btn:hover, #mob-user-btn.menu-open { background: rgba(255,255,255,.1); color: #fff; }
+    #mob-user-dropdown {
+      display: block !important; visibility: hidden; opacity: 0;
+      transform: scale(.85); transform-origin: top right;
+      width: 250px; border-radius: 18px; padding: 6px;
+      background: rgba(36,36,38,.9); border: 1px solid rgba(255,255,255,.1);
+      -webkit-backdrop-filter: blur(30px) saturate(1.8); backdrop-filter: blur(30px) saturate(1.8);
+      box-shadow: 0 18px 50px rgba(0,0,0,.6);
+      font-family: var(--ui-font);
+      transition: transform .32s var(--ui-spring), opacity .18s, visibility 0s .32s;
+    }
+    #mob-user-dropdown.open {
+      visibility: visible; opacity: 1; transform: scale(1); animation: none;
+      transition: transform .38s var(--ui-spring), opacity .18s, visibility 0s;
+    }
+    #mob-user-dropdown .mob-menu-item { border-radius: 12px; padding: 12px 12px; font-family: var(--ui-font); font-size: 15.5px; }
+    #mob-user-dropdown .mob-menu-item:active { background: rgba(255,255,255,.1); }
+    #mob-user-dropdown .mob-menu-divider { margin: 4px 10px; border-top-color: rgba(255,255,255,.1); }
+    #mob-user-dropdown .mob-menu-lang-wrap { padding: 8px 12px; }
+    #mob-user-dropdown .mob-menu-lang-label { font-family: var(--ui-font); font-size: 15.5px; }
+    #mob-user-dropdown #mob-lang-toggle { background: rgba(255,255,255,.12); border: 0; font-family: var(--ui-font); }
+
+    /* ── 5. Panel "Mi cuenta": hoja inferior (móvil) / tarjeta centrada (PC) ── */
+    #account-overlay {
+      display: flex !important; visibility: hidden; opacity: 0;
+      background: rgba(0,0,0,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+      transition: opacity .3s ease, visibility 0s .4s;
+    }
+    #account-overlay.open { visibility: visible; opacity: 1; transition: opacity .3s ease, visibility 0s; }
+    #account-modal {
+      font-family: var(--ui-font); -webkit-font-smoothing: antialiased;
+      background: #1c1c1e; border: 1px solid rgba(255,255,255,.08); border-radius: 24px;
+      max-width: 460px; height: min(640px, 88vh); max-height: none;
+      padding: 22px 22px 18px; display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,.6);
+      transform: translateY(18px) scale(.96); opacity: 0;
+      transition: transform .42s var(--ui-spring), opacity .25s;
+    }
+    #account-overlay.open #account-modal { transform: none; opacity: 1; }
+    #account-close {
+      top: 18px; right: 18px; width: 30px; height: 30px; font-size: 0; z-index: 3;
+      background: rgba(255,255,255,.12); color: rgba(255,255,255,.75);
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    #account-close::before {
+      content: ''; width: 12px; height: 12px;
+      background: currentColor;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1 1l10 10M11 1L1 11' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
+              mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1 1l10 10M11 1L1 11' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
+    }
+    #account-close:hover { color: #fff; background: rgba(255,255,255,.18); }
+    /* Contenido con scroll interno: la caja mide siempre lo mismo */
+    #account-modal > *:not(#account-close):not(.acct-grab) { flex-shrink: 0; }
+    #account-modal .acct-scroll { flex: 1 1 auto !important; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 0 -22px; padding: 0 22px 6px; -webkit-overflow-scrolling: touch; }
+    #account-modal h2 {
+      font-family: var(--ui-font); font-size: 28px; font-weight: 700; letter-spacing: -.025em;
+      text-transform: none; margin: 4px 0 6px;
+    }
+    .account-head { padding-right: 40px; margin-bottom: 16px; align-items: flex-end; }
+    .account-head .account-link { color: var(--ui-blue); text-decoration: none; font-size: 14px; padding: 0 0 4px !important; white-space: nowrap; font-family: var(--ui-font); }
+    .account-email { font-size: 14px; color: rgba(255,255,255,.55); }
+    .account-sub { font-size: 15px; color: rgba(255,255,255,.62); line-height: 1.45; }
+    /* Segmentado con "tinta" deslizante */
+    #account-modal .account-tabs {
+      position: relative; display: flex; gap: 0; padding: 3px; margin: 0 40px 18px 0;
+      background: rgba(118,118,128,.24); border-radius: 11px; border: 0;
+    }
+    #account-modal #account-view-main .account-tabs { margin-right: 0; }
+    #account-modal .account-tab {
+      flex: 1; position: relative; z-index: 1; border: 0; margin: 0; padding: 0 6px; height: 32px;
+      font: 500 13.5px var(--ui-font); color: rgba(255,255,255,.8); border-radius: 8px;
+      white-space: nowrap; transition: color .2s;
+    }
+    #account-modal .account-tab.active { color: #fff; font-weight: 600; border-bottom: 0; }
+    #account-modal .acct-seg-ink {
+      position: absolute; z-index: 0; top: 3px; bottom: 3px; left: 0; width: 0; border-radius: 8px;
+      background: #636366; box-shadow: 0 3px 8px rgba(0,0,0,.3);
+      transition: transform .38s var(--ui-ease), width .38s var(--ui-ease);
+    }
+    #account-modal .acct-seg-ink.no-anim { transition: none; }
+    /* Todas las secciones con la misma tarjeta */
+    .acct-card, #account-modal .tracker-order-card {
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.07);
+      border-radius: 18px; padding: 18px; margin: 0 0 12px;
+    }
+    #account-modal .tracker-orders-title { font-size: 13px; font-weight: 600; color: rgba(255,255,255,.5); text-transform: uppercase; letter-spacing: .04em; margin: 2px 4px 10px; }
+    #account-modal .tracker-order-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 4px; }
+    #account-modal .tracker-order-date { font-size: 15px; font-weight: 600; color: #fff; }
+    #account-modal .tracker-order-status {
+      font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 980px;
+      background: rgba(41,151,255,.16); color: #6cb6ff; border: 0;
+    }
+    #account-modal .account-order-total { font-size: 15px; }
+    #account-modal .tracker-ctt-btn { width: 100%; height: 42px; margin-top: 6px; background: rgba(48,209,88,.16) !important; color: #30d158; border: 0; font: 600 14.5px var(--ui-font); }
+    #account-modal .account-input {
+      height: 46px; border-radius: 12px; background: rgba(118,118,128,.18); border: 1px solid transparent;
+      font: 400 16px var(--ui-font); padding: 0 14px; margin-bottom: 12px;
+    }
+    #account-modal .account-input:focus { border-color: var(--ui-blue); box-shadow: 0 0 0 3px rgba(41,151,255,.25); }
+    #account-modal #account-code-input { font-size: 26px; letter-spacing: 10px; font-weight: 600; }
+    #account-modal .account-label { font-size: 13px; color: rgba(255,255,255,.55); margin: 0 4px 6px; }
+    #account-modal .account-primary { height: 50px; padding: 0 18px; font: 600 16px var(--ui-font); margin-top: 4px; }
+    #account-modal .account-link { font-family: var(--ui-font); color: var(--ui-blue); text-decoration: none; font-size: 14.5px; }
+    #account-modal .account-nonote { border-radius: 14px; background: transparent; border: 0; padding: 14px 4px 0; text-align: center; font-size: 13px; color: rgba(255,255,255,.45); }
+    #account-modal #account-refresh { margin: 6px auto 0 !important; }
+    #account-modal #account-code-section #user-code-submit { height: 46px; font: 600 15px var(--ui-font); }
+    #account-modal #user-logout-btn { height: 44px; padding: 0 20px; font-family: var(--ui-font); }
+    #account-modal #account-msg { flex-shrink: 0; text-align: center; min-height: 0; margin-top: 8px; }
+    #account-modal #account-msg:empty { display: none; }
+    /* Transición entre secciones */
+    .acct-in-r { animation: acctInR .36s var(--ui-ease) both; }
+    .acct-in-l { animation: acctInL .36s var(--ui-ease) both; }
+    .acct-in-u { animation: acctInU .36s var(--ui-ease) both; }
+    @keyframes acctInR { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+    @keyframes acctInL { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+    @keyframes acctInU { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    .acct-grab { display: none; }
+    .sh-row[hidden], .sh-list[hidden], .sh-empty[hidden] { display: none !important; }
+    #account-modal .acct-card .account-input:last-of-type { margin-bottom: 12px; }
+    #account-modal .acct-card > .account-primary { margin-top: 2px; }
+    #account-modal #account-tab-data .acct-card { padding-bottom: 6px; }
+    #account-modal #account-tab-data > .account-primary { margin-top: 4px; }
+    #account-modal #user-menu-login.acct-card .account-input { margin-bottom: 0; background: rgba(118,118,128,.18); }
+    #account-modal #user-menu-active.acct-card { margin: 0; }
+    #account-modal #user-code-input { min-width: 0; }
+    #account-modal #account-code-section .account-code-row { align-items: center; }
+    #account-modal #user-code-submit { flex-shrink: 0; }
+    @media (min-width: 769px) { #account-modal { height: min(580px, 88vh); } }
+    /* Con una hoja o el panel de cuenta abiertos, fuera botones flotantes */
+    body:has(#ui-sheet.open) #fab-cart, body:has(#ui-sheet.open) #fab-top,
+    body:has(#account-overlay.open) #fab-cart, body:has(#account-overlay.open) #fab-top { opacity: 0 !important; pointer-events: none !important; }
+    #mob-user-dropdown { background: #242426; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    @media (max-width: 768px) {
+      #account-overlay { padding: 0; align-items: flex-end; }
+      #account-modal {
+        max-width: none; height: 90vh; height: 90dvh; border-radius: 24px 24px 0 0; border-bottom: 0;
+        padding: 8px 18px calc(14px + env(safe-area-inset-bottom));
+        transform: translateY(100%); opacity: 1;
+        transition: transform .45s var(--ui-ease);
+      }
+      #account-modal.dragging { transition: none; }
+      #account-modal .acct-scroll { margin: 0 -18px; padding: 0 18px 6px; }
+      .acct-grab { display: flex; justify-content: center; padding: 0 0 10px; touch-action: none; }
+      .acct-grab::before { content: ''; width: 36px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.28); }
+      #account-close { top: 22px; right: 16px; }
+      #account-modal .account-tabs { margin-top: 6px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #ui-sheet, #account-modal, #mob-user-dropdown, .cat-ink, .acct-seg-ink { transition-duration: .01s !important; }
+      .acct-in-r, .acct-in-l, .acct-in-u, .sheet-pane-in-r, .sheet-pane-in-l { animation: none; }
+    }
+
   </style>
 </head>
 <body>
@@ -3518,13 +3914,8 @@
 
 <!-- ─── Filter Bar ────────────────────────────────────────────────────── -->
 <div id="filter-bar" style="display:none">
-  <!-- Fila superior: pills scrollables (Tipo, Equipación) -->
-  <div id="filter-pill-rows"></div>
-  <!-- Fila inferior: selectores + ordenar, siempre lado a lado -->
-  <div id="filter-ctrl-row">
-    <div id="filter-selects"></div>
-    <div id="sort-wrap"></div>
-  </div>
+  <!-- Una fila de chips: Filtros · Ordenar · Equipo · Talla · Tipo… (buildFilterBar) -->
+  <div id="filter-chips"></div>
 </div>
 
 </div><!-- /#sticky-wrapper -->
@@ -3679,29 +4070,35 @@
 <!-- ─── Tracker de Pedidos Modal ─────────────────────────────────────── -->
 <!-- ─── Cuenta de cliente (opcional) ──────────────────────────────── -->
 <div id="account-overlay" onclick="if(event.target===this) closeAccount()">
-  <div id="account-modal">
-    <button id="account-close" onclick="closeAccount()" aria-label="Cerrar">✕</button>
+  <div id="account-modal" role="dialog" aria-modal="true">
+    <div class="acct-grab"></div>
+    <button id="account-close" onclick="closeAccount()" aria-label="Cerrar"></button>
     <div id="account-out-tabs" class="account-tabs">
       <button class="account-tab active" data-otab="login" onclick="acctOutTab('login')">Entrar</button>
       <button class="account-tab" data-otab="code" onclick="acctOutTab('code')">Código de acceso</button>
     </div>
+    <div class="acct-scroll">
     <div id="account-view-email">
-      <h2>MI CUENTA</h2>
+      <h2>Mi cuenta</h2>
       <p class="account-sub">Entra con tu correo, sin contraseña: te enviamos un código. Verás todos tus pedidos, tus favoritos en cualquier dispositivo y harás el checkout en un clic.</p>
+      <div class="acct-card">
       <input id="account-email-input" class="account-input" type="email" placeholder="tucorreo@ejemplo.com" autocomplete="email" onkeydown="if(event.key==='Enter') acctRequestCode()" />
       <button id="account-email-submit" class="account-primary" onclick="acctRequestCode()">Enviarme el código</button>
+      </div>
       <div class="account-nonote">La cuenta es opcional: puedes comprar sin cuenta.</div>
     </div>
     <div id="account-view-code" style="display:none">
-      <h2>REVISA TU CORREO</h2>
+      <h2>Revisa tu correo</h2>
       <p class="account-sub" id="account-code-sub">Introduce el código de 6 dígitos que te hemos enviado.</p>
+      <div class="acct-card">
       <input id="account-code-input" class="account-input" type="text" inputmode="numeric" maxlength="6" placeholder="······" autocomplete="one-time-code" onkeydown="if(event.key==='Enter') acctVerifyCode()" />
       <button id="account-code-submit" class="account-primary" onclick="acctVerifyCode()">Entrar</button>
+      </div>
       <button class="account-link" onclick="acctBackToEmail()">Usar otro correo / reenviar código</button>
     </div>
     <div id="account-view-main" style="display:none">
       <div class="account-head">
-        <div><h2 style="margin-bottom:2px">MI CUENTA</h2><div class="account-email" id="account-email-label"></div></div>
+        <div><h2 style="margin-bottom:2px">Mi cuenta</h2><div class="account-email" id="account-email-label"></div></div>
         <button class="account-link" style="padding:0" onclick="acctLogout()">Cerrar sesión</button>
       </div>
       <div class="account-tabs">
@@ -3713,6 +4110,7 @@
       <button class="account-link" id="account-refresh" onclick="acctLoadMain(true)" style="display:block;margin:12px auto 0">↻ Actualizar pedidos</button>
       <div id="account-tab-data" style="display:none">
         <p class="account-sub" style="margin-bottom:14px">Se rellenan solos en el checkout.</p>
+        <div class="acct-card">
         <label class="account-label" for="acd-nombre">Nombre completo</label><input id="acd-nombre" class="account-input" autocomplete="name" />
         <label class="account-label" for="acd-telefono">Teléfono</label><input id="acd-telefono" class="account-input" autocomplete="tel" inputmode="numeric" />
         <div class="account-grid2">
@@ -3722,24 +4120,27 @@
           <div><label class="account-label" for="acd-cp">Código postal</label><input id="acd-cp" class="account-input" autocomplete="postal-code" inputmode="numeric" /></div>
         </div>
         <label class="account-label" for="acd-camino">Dirección (calle y número)</label><input id="acd-camino" class="account-input" autocomplete="street-address" />
+        </div>
         <button class="account-primary" id="acd-save" onclick="acctSaveProfile()">Guardar mis datos</button>
       </div>
     </div>
     <div id="account-code-section" style="display:none">
+      <p class="account-sub acct-code-sub">¿Tienes un código de socio o de descuento? Introdúcelo aquí para ver tus precios especiales.</p>
       <div class="account-code-title" style="display:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px"><circle cx="7" cy="14.5" r="3.3"/><path d="M9.3 12.2L18 3.5M15.3 6.2l2 2M17.6 3.9l2 2"/></svg>Código de acceso</div>
-      <div id="user-menu-login">
+      <div id="user-menu-login" class="acct-card">
         <div class="account-code-row">
           <input type="text" id="user-code-input" class="account-input" placeholder="Introduce tu código" autocomplete="off" onkeydown="if(event.key==='Enter') submitUserCode()" />
           <button id="user-code-submit" onclick="submitUserCode()">Entrar</button>
         </div>
         <div id="user-code-error">Código no válido</div>
       </div>
-      <div id="user-menu-active">
+      <div id="user-menu-active" class="acct-card">
         <div id="socio-active-label">Modo socio activo</div>
         <div id="coupon-expiry-note" style="display:none"></div>
         <button id="user-logout-btn" onclick="deactivateSocio()">Cerrar sesión</button>
       </div>
     </div>
+    </div><!-- /.acct-scroll -->
     <div id="account-msg"></div>
   </div>
 </div>
@@ -5454,7 +5855,7 @@ function buildCatBar() {
       + `<span>${escHtml(groupLabel)}</span>`
       + (current ? `<span class="cat-group-sel">· ${escHtml(labelOf(current))}</span>` : '')
       + CHEVRON_SVG;
-    btn.onclick = (e) => { e.stopPropagation(); toggleCatDropdown(btn, items); };
+    btn.onclick = (e) => { e.stopPropagation(); if (window.innerWidth <= 768) openCatGroupSheet(btn, groupLabel, items); else toggleCatDropdown(btn, items); };
     bar.appendChild(btn);
 
     const head = document.createElement('li');
@@ -5463,6 +5864,7 @@ function buildCatBar() {
     sidebarNav.appendChild(head);
     items.forEach(cat => sidebarItem(cat, true));
   }
+  catInkSync(true);
 }
 
 // ── Desplegable de las píldoras de grupo (uno solo, colgado del body para que
@@ -6666,43 +7068,20 @@ function getProductsForSeasonFilter() {
   });
 }
 
-function buildFilterBar() {
-  const bar      = document.getElementById('filter-bar');
-  const pillRows = document.getElementById('filter-pill-rows'); // pills scrollables
-  const selects  = document.getElementById('filter-selects');   // selects compactos
+// ═══════════════════════════════════════════════════════════════════════════
+// FILTROS — una fila de chips; cada chip abre una hoja (móvil) o un popover
+// (PC). "Filtros" abre todos juntos. Las opciones se calculan en
+// computeFilterFacets() y se guardan en filterFacets para que las hojas
+// siempre lean las opciones vigentes.
+// ═══════════════════════════════════════════════════════════════════════════
+let filterFacets = [];
+let filterSortHidden = false;
 
-  // Ocultar cuando no hay nada que filtrar
-  const isSearchMode = activeCat === 'all' && !!searchQuery;
-  if ((!isSearchMode && activeCat === 'all') ||
-      activeCat === 'favoritos' || activeCat === 'gallery' ||
-      allProducts.length === 0) {
-    bar.style.display = 'none';
-    return;
-  }
-
-  // Mundial 2026: solo equipaciones 2026 (sin retros del escaparate)
-  const mundialBase = p => isMundial2026(p) && !(p.cats || []).includes('retro');
-  // En modo búsqueda: base = resultados ya filtrados por matchesSearch
-  const catProducts = isSearchMode
-    ? getFiltered()
-    : activeCat === 'mundial2026'
-      ? allProducts.filter(mundialBase)
-      : allProducts.filter(p => inCategory(p, activeCat));
-  if (catProducts.length === 0) { bar.style.display = 'none'; return; }
-
-  // En vistas temáticas (Mundial 2026 y Nueva Temp) → ocultar Temporada y Ordenar
-  const ctrlRow = document.getElementById('filter-ctrl-row');
-  const hideCtrl = activeCat === 'mundial2026' || activeCat === 'nuevatemporada';
-  if (ctrlRow) ctrlRow.style.display = hideCtrl ? 'none' : '';
-
-  bar.style.display = '';
-  pillRows.innerHTML = '';
-  selects.innerHTML  = '';
-  navScroll.reset(); // Al entrar en categoría, siempre mostrar la barra de filtros
-
+function computeFilterFacets(catProducts, isSearchMode) {
   const isEs = lang === 'es';
+  const facets = [];
 
-  // ── 0. Liga — select → #filter-pill-rows (categorías multi-liga + búsqueda) ──
+  // Liga (categorías multi-liga + búsqueda)
   const LIGA_FILTER_CATS = new Set(['women','retro','kids','nuevatemporada','shorts','especiales',...TRACKSET_CATS]);
   if (LIGA_FILTER_CATS.has(activeCat) || isSearchMode) {
     const LIGA_LIST = [
@@ -6717,141 +7096,428 @@ function buildFilterBar() {
       { cat: 'nba',        es: 'NBA',            en: 'NBA' },
       { cat: 'nfl',        es: 'NFL',            en: 'NFL' },
     ];
-    const ligasPresent = LIGA_LIST.filter(({ cat }) =>
-      catProducts.some(p => inLeague(p, cat))
-    );
-    if (ligasPresent.length > 1) {
-      pillRows.appendChild(makeSelectRow(
-        isEs ? 'Liga' : 'League',
-        'liga',
-        ligasPresent.map(({ cat, es, en }) => ({ value: cat, label: isEs ? es : en })),
-        isEs ? 'Todas las ligas' : 'All leagues'
-      ));
-    }
+    const ligasPresent = LIGA_LIST.filter(({ cat }) => catProducts.some(p => inLeague(p, cat)));
+    if (ligasPresent.length > 1) facets.push({
+      key: 'liga', label: isEs ? 'Liga' : 'League', allLabel: isEs ? 'Todas las ligas' : 'All leagues',
+      options: ligasPresent.map(({ cat, es, en }) => ({ value: cat, label: isEs ? es : en })),
+    });
   }
 
-  // ── 1. Equipo — select → #filter-pill-rows (nivel 1, con Tipo y Equipación) ──
+  // Equipo
   const NO_TEAM_CATS = new Set(['streetwear','windbreaker','otros']);
   if (!NO_TEAM_CATS.has(activeCat)) {
-    const teamCount = new Map();
-    for (const p of catProducts) {
-      const tm = teamOf(p);
-      if (tm) teamCount.set(tm, (teamCount.get(tm) || 0) + 1);
-    }
-    if (teamCount.size > 0) {
-      const sorted = [...teamCount.entries()]
-        .sort((a, b) => a[0].localeCompare(b[0]))
-        .map(([name]) => name);
-      pillRows.appendChild(makeSelectRow(
-        isEs ? 'Equipo' : 'Team',
-        'teams',
-        sorted,
-        isEs ? 'Todos los equipos' : 'All teams'
-      ));
-    }
+    const teams = new Set();
+    for (const p of catProducts) { const tm = teamOf(p); if (tm) teams.add(tm); }
+    if (teams.size > 0) facets.push({
+      key: 'teams', label: isEs ? 'Equipo' : 'Team', allLabel: isEs ? 'Todos los equipos' : 'All teams',
+      search: teams.size > 8,
+      options: [...teams].sort((a, b) => a.localeCompare(b)).map(v => ({ value: v, label: v })),
+    });
   }
 
-  // ── 1b. Talla (adulto / niño) — solo si la categoría mezcla ambas ─────────
-  if (catProducts.some(isKidsSized) && !catProducts.every(isKidsSized)) {
-    pillRows.appendChild(makeSelectRow(
-      isEs ? 'Talla' : 'Size',
-      'talla',
-      [{ value: 'adulto', label: isEs ? 'Adulto' : 'Adult' }, { value: 'nino', label: isEs ? 'Niño' : 'Kids' }],
-      isEs ? 'Todas las tallas' : 'All sizes'
-    ));
-  }
+  // Talla (adulto / niño) — solo si la categoría mezcla ambas
+  if (catProducts.some(isKidsSized) && !catProducts.every(isKidsSized)) facets.push({
+    key: 'talla', label: isEs ? 'Talla' : 'Size', allLabel: isEs ? 'Todas las tallas' : 'All sizes',
+    options: [{ value: 'adulto', label: isEs ? 'Adulto' : 'Adult' }, { value: 'nino', label: isEs ? 'Niño' : 'Kids' }],
+  });
 
-  // ── 2. Tipo — pills → #filter-pill-rows ─────────────────────────────────
-  // En NBA el tipo útil es camiseta / pantalón (Fan/Player no distinguen nada ahí)
+  // Tipo (multi). En NBA el tipo útil es camiseta / pantalón
   const TIPOS = activeCat === 'nba' ? ['Camiseta NBA','Pantalón NBA','Retro']
     : ['Fan Version','Player Version','Mujer','Baby Jersey','Cortavientos','Retro'];
   const tiposPresent = TIPOS.filter(ti => catProducts.some(p => matchesTipo(p, ti)));
-  if (tiposPresent.length > 1) {
-    pillRows.appendChild(makeFilterRow(isEs ? 'Tipo' : 'Type', 'tipos', tiposPresent));
-  }
+  if (tiposPresent.length > 1) facets.push({
+    key: 'tipos', multi: true, label: isEs ? 'Tipo' : 'Type', allLabel: isEs ? 'Todos' : 'All',
+    options: tiposPresent.map(v => ({ value: v, label: v })),
+  });
 
-  // ── 3. Equipación — pills → #filter-pill-rows ───────────────────────────
+  // Equipación (multi)
   const EQUIPS_ES = ['Local','Visitante','Tercera','Cuarta','Portero','Entrenamiento','Especial'];
   const EQUIPS_EN = ['Home','Away','Third','Fourth','Goalkeeper','Training','Special'];
-  const equipsPresent = TRACKSET_CATS.includes(activeCat) ? []   // un conjunto no es local/visitante
+  const equipsPresent = TRACKSET_CATS.includes(activeCat) ? []
     : EQUIPS_ES.filter(eq => catProducts.some(p => matchesEquipacion(p, eq)));
-  if (equipsPresent.length > 1) {
-    const rowEl = document.createElement('div');
-    rowEl.className = 'filter-row';
-    const lbl = document.createElement('span');
-    lbl.className = 'filter-label';
-    lbl.textContent = isEs ? 'Equipación' : 'Kit';
-    rowEl.appendChild(lbl);
-    equipsPresent.forEach(esKey => {
-      const pill = document.createElement('button');
-      pill.className = 'filter-pill' + (activeFilters.equipacion.has(esKey) ? ' active' : '');
-      pill.textContent = isEs ? esKey : EQUIPS_EN[EQUIPS_ES.indexOf(esKey)];
-      pill.onclick = () => toggleFilter('equipacion', esKey);
-      rowEl.appendChild(pill);
-    });
-    pillRows.appendChild(rowEl);
-  }
-
-  // ── 4. Temporada — select → #filter-selects ─────────────────────────────
-  {
-    const seasonBase = getProductsForSeasonFilter();
-    const seasonSet  = new Set();
-    for (const p of seasonBase) {
-      const s = extractSeason(p.nameEn);
-      if (s) seasonSet.add(s);
-    }
-    const seasonsSorted = [...seasonSet].sort((a, b) => {
-      const ya = seasonStartYear(a) ?? -Infinity;
-      const yb = seasonStartYear(b) ?? -Infinity;
-      return yb - ya;
-    });
-    if (seasonsSorted.length > 0) {
-      selects.appendChild(makeSelectRow(
-        isEs ? 'Temporada' : 'Season',
-        'temporada',
-        seasonsSorted.map(s => ({ value: s, label: s })),
-        isEs ? 'Todas' : 'All'
-      ));
-    }
-  }
-
-  // ── Clear button → #filter-selects (solo cuando hay filtros activos) ─────
-  if (hasActiveFilters()) {
-    const clearBtn = document.createElement('button');
-    clearBtn.id = 'filter-clear-btn';
-    clearBtn.textContent = isEs ? '✕ Limpiar' : '✕ Clear';
-    clearBtn.onclick = () => { clearActiveFilters(); buildFilterBar(); renderAll(); };
-    selects.appendChild(clearBtn);
-  }
-
-  // ── Sort control → #sort-wrap (siempre visible) ──────────────────────────
-  const sortWrap = document.getElementById('sort-wrap');
-  sortWrap.innerHTML = '';
-  const sortLbl = document.createElement('span');
-  sortLbl.id = 'sort-label';
-  sortLbl.textContent = isEs ? 'Orden' : 'Order';
-  sortWrap.appendChild(sortLbl);
-  const sortSel = document.createElement('select');
-  sortSel.className = 'filter-select';
-  const sortOpts = RELEVANCE_CATS.has(activeCat)
-    ? [
-        { value: 'relevance', label: isEs ? 'Relevante'  : 'Relevant'  },
-        { value: 'desc',      label: isEs ? 'Reciente ↓' : 'Newest ↓'  },
-        { value: 'asc',       label: isEs ? 'Antiguo ↑'  : 'Oldest ↑'  },
-      ]
-    : [
-        { value: 'desc', label: isEs ? 'Reciente ↓' : 'Newest ↓' },
-        { value: 'asc',  label: isEs ? 'Antiguo ↑'  : 'Oldest ↑' },
-      ];
-  sortOpts.forEach(({ value, label }) => {
-    const opt = document.createElement('option');
-    opt.value = value;
-    opt.textContent = label;
-    if (seasonSortDir === value) opt.selected = true;
-    sortSel.appendChild(opt);
+  if (equipsPresent.length > 1) facets.push({
+    key: 'equipacion', multi: true, label: isEs ? 'Equipación' : 'Kit', allLabel: isEs ? 'Todas' : 'All',
+    options: equipsPresent.map(v => ({ value: v, label: isEs ? v : EQUIPS_EN[EQUIPS_ES.indexOf(v)] })),
   });
-  sortSel.onchange = () => { seasonSortDir = sortSel.value; renderAll(); };
-  sortWrap.appendChild(sortSel);
+
+  // Temporada (opciones según el resto de filtros)
+  if (!filterSortHidden) {
+    const seasonSet = new Set();
+    for (const p of getProductsForSeasonFilter()) { const s = extractSeason(p.nameEn); if (s) seasonSet.add(s); }
+    const seasons = [...seasonSet].sort((a, b) => (seasonStartYear(b) ?? -Infinity) - (seasonStartYear(a) ?? -Infinity));
+    if (seasons.length > 0) facets.push({
+      key: 'temporada', label: isEs ? 'Temporada' : 'Season', allLabel: isEs ? 'Todas' : 'All',
+      search: seasons.length > 12, options: seasons.map(s => ({ value: s, label: s })),
+    });
+  }
+  return facets;
+}
+
+function sortFacet() {
+  const isEs = lang === 'es';
+  const options = (RELEVANCE_CATS.has(activeCat) ? [{ value: 'relevance', label: isEs ? 'Relevancia' : 'Relevance' }] : [])
+    .concat([
+      { value: 'desc', label: isEs ? 'Más recientes' : 'Newest' },
+      { value: 'asc',  label: isEs ? 'Más antiguas'  : 'Oldest' },
+    ]);
+  return { key: 'sort', label: isEs ? 'Ordenar' : 'Sort', options, isSort: true };
+}
+
+function facetValues(f) { return f.isSort ? new Set([seasonSortDir]) : activeFilters[f.key]; }
+function facetSummary(f) {
+  const vals = [...facetValues(f)];
+  if (!vals.length) return '';
+  const lab = v => (f.options.find(o => o.value === v) || { label: v }).label;
+  return lab(vals[0]) + (vals.length > 1 ? ` +${vals.length - 1}` : '');
+}
+function setFacetValue(f, value, toggle) {
+  if (f.isSort) { seasonSortDir = value; renderAll(); buildFilterBar(); return; }
+  const set = activeFilters[f.key];
+  if (f.multi && toggle) { set.has(value) ? set.delete(value) : set.add(value); }
+  else { const had = set.has(value); set.clear(); if (value && !(toggle && had)) set.add(value); }
+  buildFilterBar();
+  renderAll();
+}
+function activeFilterCount() {
+  return Object.values(activeFilters).reduce((n, s) => n + s.size, 0);
+}
+
+const UI_ICONS = {
+  sliders: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>',
+  sort: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4M13.5 7.5 17 4l3.5 3.5"/></svg>',
+  chev: '<svg class="fchip-chev" viewBox="0 0 10 6" fill="currentColor"><path d="M0 0l5 6 5-6z"/></svg>',
+  check: '<svg class="sh-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  right: '<svg class="sh-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+};
+
+function buildFilterBar() {
+  const bar = document.getElementById('filter-bar');
+  const row = document.getElementById('filter-chips');
+
+  const isSearchMode = activeCat === 'all' && !!searchQuery;
+  if ((!isSearchMode && activeCat === 'all') ||
+      activeCat === 'favoritos' || activeCat === 'gallery' || allProducts.length === 0) {
+    bar.style.display = 'none'; filterFacets = []; return;
+  }
+  const mundialBase = p => isMundial2026(p) && !(p.cats || []).includes('retro');
+  const catProducts = isSearchMode ? getFiltered()
+    : activeCat === 'mundial2026' ? allProducts.filter(mundialBase)
+    : allProducts.filter(p => inCategory(p, activeCat));
+  if (catProducts.length === 0) { bar.style.display = 'none'; filterFacets = []; return; }
+
+  // En vistas temáticas (Mundial 2026 y Nueva Temp) → sin Temporada ni Ordenar
+  filterSortHidden = activeCat === 'mundial2026' || activeCat === 'nuevatemporada';
+  filterFacets = computeFilterFacets(catProducts, isSearchMode);
+  bar.style.display = '';
+  navScroll.reset();
+
+  const isEs = lang === 'es';
+  const keepScroll = row.scrollLeft;
+  row.innerHTML = '';
+  const openKey = UISheet.isOpen() ? UISheet.key() : null;
+  const chip = (cls, html, key, onclick) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'fchip ' + cls; b.innerHTML = html;
+    if (key) { b.dataset.key = key; if (key === openKey) b.classList.add('open'); }
+    b.onclick = e => { e.stopPropagation(); onclick(b); };
+    row.appendChild(b); return b;
+  };
+
+  const n = activeFilterCount();
+  if (filterFacets.length) {
+    chip('fchip-main' + (n ? ' on' : ''), UI_ICONS.sliders + `<span>${isEs ? 'Filtros' : 'Filters'}</span>` + (n ? `<span class="fchip-badge">${n}</span>` : ''),
+      'all', b => openAllFiltersSheet(b));
+  }
+  if (!filterSortHidden) {
+    const sf = sortFacet();
+    chip('', UI_ICONS.sort + `<span class="fchip-label">${escHtml(facetSummary(sf))}</span>` + UI_ICONS.chev,
+      'sort', b => openFacetSheet('sort', b));
+  }
+  if (filterFacets.length) {
+    const sep = document.createElement('span'); sep.className = 'fchip-sep'; row.appendChild(sep);
+  }
+  for (const f of filterFacets) {
+    const sum = facetSummary(f);
+    chip(sum ? 'on' : '', `<span class="fchip-label">${escHtml(sum || f.label)}</span>` + UI_ICONS.chev,
+      f.key, b => openFacetSheet(f.key, b));
+  }
+  if (n) chip('fchip-clear', isEs ? 'Borrar' : 'Clear', null, () => { clearActiveFilters(); buildFilterBar(); renderAll(); });
+  row.scrollLeft = keepScroll;
+}
+
+function findFacet(key) { return key === 'sort' ? sortFacet() : filterFacets.find(f => f.key === key); }
+
+function resultCountLabel() {
+  const n = getFiltered().length;
+  return lang === 'es' ? `Ver ${n.toLocaleString('es-ES')} producto${n === 1 ? '' : 's'}` : `Show ${n.toLocaleString('en')} item${n === 1 ? '' : 's'}`;
+}
+
+// Lista de selección única (con buscador opcional). onPick tras elegir.
+function renderFacetList(body, f, onPick) {
+  const cur = facetValues(f);
+  if (f.search) {
+    const s = document.createElement('div'); s.className = 'sh-search';
+    s.innerHTML = `<input type="search" placeholder="${lang === 'es' ? 'Buscar' : 'Search'}" autocomplete="off">`;
+    body.appendChild(s);
+  }
+  const list = document.createElement('div'); list.className = 'sh-list';
+  const empty = document.createElement('div'); empty.className = 'sh-empty'; empty.hidden = true;
+  empty.textContent = lang === 'es' ? 'Sin resultados' : 'No results';
+  const opts = f.isSort ? f.options : [{ value: '', label: f.allLabel }].concat(f.options);
+  for (const o of opts) {
+    const r = document.createElement('button');
+    r.type = 'button';
+    r.className = 'sh-row' + ((o.value === '' ? cur.size === 0 : cur.has(o.value)) ? ' sel' : '');
+    r.innerHTML = `<span class="sh-row-label">${escHtml(o.label)}</span>${UI_ICONS.check}`;
+    r.dataset.q = o.label.toLowerCase();
+    r.onclick = () => {
+      list.querySelectorAll('.sh-row').forEach(x => x.classList.toggle('sel', x === r));
+      setFacetValue(f, o.value, false);
+      setTimeout(onPick, 160);   // deja ver el ✓ antes de cerrar
+    };
+    list.appendChild(r);
+  }
+  body.appendChild(list); body.appendChild(empty);
+  const inp = body.querySelector('.sh-search input');
+  if (inp) inp.oninput = () => {
+    const q = inp.value.trim().toLowerCase(); let any = false;
+    list.querySelectorAll('.sh-row').forEach(x => { const ok = !q || x.dataset.q.includes(q); x.hidden = !ok; any = any || ok; });
+    list.hidden = !any; empty.hidden = any;
+  };
+}
+
+// Píldoras (multi o única con pocas opciones)
+function renderFacetPills(body, f, after) {
+  const cur = facetValues(f);
+  const wrap = document.createElement('div'); wrap.className = 'sh-pills';
+  for (const o of f.options) {
+    const p = document.createElement('button');
+    p.type = 'button'; p.className = 'sh-pill' + (cur.has(o.value) ? ' sel' : '');
+    p.textContent = o.label;
+    p.onclick = () => {
+      if (f.isSort) setFacetValue(f, o.value); else setFacetValue(f, o.value, true);
+      if (after) after();
+    };
+    wrap.appendChild(p);
+  }
+  body.appendChild(wrap);
+}
+
+function filterSheetFoot(foot, clearKey) {
+  const isEs = lang === 'es';
+  const has = clearKey ? activeFilters[clearKey].size > 0 : hasActiveFilters();
+  foot.innerHTML = `<button type="button" class="sheet-ghost"${has ? '' : ' disabled'}>${isEs ? 'Borrar' : 'Clear'}</button>`
+    + `<button type="button" class="sheet-cta">${resultCountLabel()}</button>`;
+  foot.firstChild.onclick = () => {
+    if (clearKey) activeFilters[clearKey].clear(); else clearActiveFilters();
+    buildFilterBar(); renderAll(); UISheet.refresh();
+  };
+  foot.lastChild.onclick = () => UISheet.close();
+}
+
+function openFacetSheet(key, anchor) {
+  if (UISheet.isOpen() && UISheet.key() === key) { UISheet.close(); return; }
+  const f0 = findFacet(key); if (!f0) return;
+  UISheet.open({
+    key, anchor, title: f0.isSort ? (lang === 'es' ? 'Ordenar por' : 'Sort by') : f0.label,
+    render(body) {
+      const f = findFacet(key); if (!f) { UISheet.close(); return; }
+      if (f.multi) renderFacetPills(body, f, () => UISheet.refresh());
+      else renderFacetList(body, f, () => UISheet.close());
+    },
+    foot: findFacet(key).multi ? foot => filterSheetFoot(foot, key) : null,
+  });
+}
+
+function openAllFiltersSheet(anchor) {
+  if (UISheet.isOpen() && UISheet.key() === 'all') { UISheet.close(); return; }
+  const isEs = lang === 'es';
+  UISheet.open({
+    key: 'all', anchor, center: true, title: isEs ? 'Filtros' : 'Filters',
+    render(body) {
+      const sec = (title) => {
+        const s = document.createElement('div'); s.className = 'sh-section';
+        if (title) s.innerHTML = `<div class="sh-section-title">${escHtml(title)}</div>`;
+        body.appendChild(s); return s;
+      };
+      if (!filterSortHidden) { const sf = sortFacet(); renderFacetPills(sec(isEs ? 'Ordenar' : 'Sort'), sf, () => UISheet.refresh()); }
+      for (const f of filterFacets) {
+        const pills = f.multi || f.options.length <= 10;
+        const s = sec(pills ? f.label : '');
+        if (pills) {
+          renderFacetPills(s, f, () => UISheet.refresh());
+        } else {
+          const list = document.createElement('div'); list.className = 'sh-list';
+          const r = document.createElement('button'); r.type = 'button'; r.className = 'sh-row';
+          r.innerHTML = `<span class="sh-row-label">${escHtml(f.label)}</span>`
+            + `<span class="sh-row-val">${escHtml(facetSummary(f) || f.allLabel)}</span>${UI_ICONS.right}`;
+          r.onclick = () => UISheet.push({
+            title: f.label,
+            render(b2) { const ff = findFacet(f.key); if (ff) renderFacetList(b2, ff, () => UISheet.back()); },
+          });
+          list.appendChild(r); s.appendChild(list);
+        }
+      }
+    },
+    foot: foot => filterSheetFoot(foot, null),
+  });
+}
+
+// ── Hoja inferior (móvil) / popover o panel centrado (PC) ────────────────
+const UISheet = (() => {
+  let el = null, bd = null, stack = [], anchor = null, curKey = null;
+  const isMobile = () => window.innerWidth <= 768;
+  function ensure() {
+    if (el) return;
+    bd = document.createElement('div'); bd.id = 'ui-sheet-backdrop';
+    bd.addEventListener('click', close);
+    el = document.createElement('div'); el.id = 'ui-sheet';
+    el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
+    el.addEventListener('click', e => e.stopPropagation());
+    document.body.append(bd, el);
+    // Arrastrar hacia abajo para cerrar (móvil)
+    let y0 = null, dy = 0;
+    el.addEventListener('touchstart', e => {
+      if (!isMobile() || !e.target.closest('.sheet-grab, .sheet-head')) return;
+      y0 = e.touches[0].clientY; dy = 0; el.classList.add('dragging');
+    }, { passive: true });
+    el.addEventListener('touchmove', e => {
+      if (y0 === null) return;
+      dy = Math.max(0, e.touches[0].clientY - y0);
+      el.style.transform = `translateY(${dy}px)`;
+    }, { passive: true });
+    el.addEventListener('touchend', () => {
+      if (y0 === null) return;
+      y0 = null; el.classList.remove('dragging'); el.style.transform = '';
+      if (dy > 90) close();
+    });
+    window.addEventListener('scroll', () => { if (isOpen() && el.classList.contains('as-pop')) close(); }, { passive: true });
+    window.addEventListener('resize', () => { if (isOpen()) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) close(); });
+  }
+  function isOpen() { return !!el && el.classList.contains('open'); }
+  function draw(dir) {
+    const o = stack[stack.length - 1];
+    const prevBody = el.querySelector('.sheet-body');
+    const keep = dir === 'same' && prevBody ? prevBody.scrollTop : 0;
+    const searchVal = dir === 'same' && el.querySelector('.sh-search input') ? el.querySelector('.sh-search input').value : '';
+    el.innerHTML = '<div class="sheet-grab"></div><div class="sheet-head"></div><div class="sheet-body"></div><div class="sheet-foot"></div>';
+    const head = el.querySelector('.sheet-head'), body = el.querySelector('.sheet-body'), foot = el.querySelector('.sheet-foot');
+    if (stack.length > 1) {
+      const bk = document.createElement('button'); bk.type = 'button'; bk.className = 'sheet-back';
+      bk.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>' + escHtml(stack[stack.length - 2].title);
+      bk.onclick = back; head.appendChild(bk);
+    }
+    const t = document.createElement('div'); t.className = 'sheet-title'; t.textContent = stack.length > 1 ? '' : o.title;
+    if (stack.length > 1) { t.style.textAlign = 'right'; t.textContent = o.title; }
+    head.appendChild(t);
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'sheet-x'; x.setAttribute('aria-label', 'Cerrar');
+    x.innerHTML = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1l10 10M11 1L1 11"/></svg>';
+    x.onclick = close; head.appendChild(x);
+    o.render(body);
+    if (o.foot) o.foot(foot); else foot.remove();
+    if (dir === 'r' || dir === 'l') body.classList.add('sheet-pane-in-' + dir);
+    if (keep) body.scrollTop = keep;
+    if (searchVal) { const i = body.querySelector('.sh-search input'); if (i) { i.value = searchVal; i.oninput && i.oninput(); } }
+  }
+  function place() {
+    el.classList.remove('as-pop', 'as-center', 'wide'); bd.classList.remove('dim');
+    if (isMobile()) return;
+    const root = stack[0];
+    if (root.center || !anchor) { el.classList.add('as-center'); bd.classList.add('dim'); return; }
+    const r = anchor.getBoundingClientRect();
+    const w = root.wide ? 420 : 340;
+    el.classList.add('as-pop'); if (root.wide) el.classList.add('wide');
+    el.style.setProperty('--pop-x', Math.max(12, Math.min(r.left, window.innerWidth - w - 12)) + 'px');
+    el.style.setProperty('--pop-y', (r.bottom + 8) + 'px');
+  }
+  function open(opts) {
+    ensure();
+    const wasOpen = isOpen();
+    if (anchor) anchor.classList.remove('open');
+    stack = [opts]; anchor = opts.anchor || null; curKey = opts.key || null;
+    if (wasOpen) { el.classList.add('dragging'); el.classList.remove('open'); }
+    place(); draw('none');
+    if (wasOpen) { void el.offsetWidth; el.classList.remove('dragging'); }
+    if (anchor) anchor.classList.add('open');
+    if (isMobile()) { document.body.classList.add('modal-open'); document.documentElement.classList.add('modal-open'); }
+    requestAnimationFrame(() => { el.classList.add('open'); bd.classList.add('open'); });
+  }
+  function push(o) { stack.push(o); draw('r'); }
+  function back() { if (stack.length > 1) { stack.pop(); draw('l'); } }
+  function refresh() { if (isOpen()) draw('same'); }
+  function close() {
+    if (!el) return;
+    el.classList.remove('open'); bd.classList.remove('open');
+    document.querySelectorAll('.fchip.open, .cat-btn.open').forEach(b => b.classList.remove('open'));
+    anchor = null; curKey = null;
+    if (!document.querySelector('#modal-overlay.open, #cart-drawer.open, #checkout-overlay.open, #account-overlay.open, #mobile-sidebar.sidebar-open')) {
+      document.body.classList.remove('modal-open'); document.documentElement.classList.remove('modal-open');
+    }
+  }
+  return { open, push, back, refresh, close, isOpen, key: () => curKey };
+})();
+
+// ═══════════════════════════════════════════════════════════════════════════
+// BARRA DE CATEGORÍAS SEGMENTADA ("nav-v2"): carril gris + tinta blanca que se
+// desliza hasta la categoría activa. En móvil siempre; en PC solo si
+// CATBAR_V2_PC = true (o con ?navv2 en la URL para probarla).
+// ═══════════════════════════════════════════════════════════════════════════
+const CATBAR_V2_PC = false;
+function isNavV2() { return document.documentElement.classList.contains('nav-v2'); }
+function applyNavV2() {
+  const on = CATBAR_V2_PC || window.innerWidth <= 768 || /[?&]navv2\b/.test(location.search);
+  document.documentElement.classList.toggle('nav-v2', on);
+}
+applyNavV2();
+let catInkPrev = null;     // { cat, x, w } de la última activa
+function catInkSync(animate) {
+  const bar = document.getElementById('cat-bar');
+  if (!bar || !isNavV2()) return;
+  const btns = bar.querySelectorAll('.cat-btn');
+  if (!btns.length) return;
+  let rail = bar.querySelector('.cat-rail'), ink = bar.querySelector('.cat-ink');
+  if (!rail) { rail = document.createElement('span'); rail.className = 'cat-rail'; bar.prepend(rail); }
+  if (!ink)  { ink  = document.createElement('span'); ink.className  = 'cat-ink';  bar.prepend(ink); }
+  const first = btns[0], last = btns[btns.length - 1];
+  rail.style.left  = first.offsetLeft + 'px';
+  rail.style.width = (last.offsetLeft + last.offsetWidth - first.offsetLeft) + 'px';
+  const act = bar.querySelector('.cat-btn.active');
+  if (!act) { ink.style.opacity = '0'; catInkPrev = null; return; }
+  const x = act.offsetLeft, w = act.offsetWidth;
+  const move = (to) => { ink.style.transform = `translateX(${to.x}px)`; ink.style.width = to.w + 'px'; };
+  ink.style.opacity = '1';
+  if (animate && catInkPrev && catInkPrev.cat !== activeCat) {
+    ink.classList.add('no-anim'); move(catInkPrev); void ink.offsetWidth; ink.classList.remove('no-anim');
+    requestAnimationFrame(() => move({ x, w }));
+  } else { ink.classList.add('no-anim'); move({ x, w }); void ink.offsetWidth; ink.classList.remove('no-anim'); }
+  catInkPrev = { cat: activeCat, x, w };
+  // Centrar la activa en el carril (solo si hay scroll)
+  if (bar.scrollWidth > bar.clientWidth + 4) {
+    bar.scrollTo({ left: Math.max(0, x - (bar.clientWidth - w) / 2), behavior: animate ? 'smooth' : 'auto' });
+  }
+}
+window.addEventListener('resize', () => { applyNavV2(); catInkSync(false); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => catInkSync(false));
+
+// Grupos (Tipo / Otros) en móvil: hoja inferior con la lista
+function openCatGroupSheet(btn, label, items) {
+  if (UISheet.isOpen() && UISheet.key() === 'cat:' + label) { UISheet.close(); return; }
+  btn.classList.add('open');
+  UISheet.open({
+    key: 'cat:' + label, anchor: btn, title: label,
+    render(body) {
+      const list = document.createElement('div'); list.className = 'sh-list';
+      for (const cat of items) {
+        const r = document.createElement('button'); r.type = 'button';
+        r.className = 'sh-row' + (cat === activeCat ? ' sel' : '');
+        r.innerHTML = catIconHtml(cat) + `<span class="sh-row-label">${escHtml(t().cat_labels[cat] || t().cats[cat])}</span>` + UI_ICONS.check;
+        r.onclick = () => { list.querySelectorAll('.sh-row').forEach(x => x.classList.toggle('sel', x === r)); setTimeout(() => { UISheet.close(); setCategory(cat); }, 160); };
+        list.appendChild(r);
+      }
+      body.appendChild(list);
+    },
+  });
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -9664,8 +10330,60 @@ function acctShow(view) {
   ['email', 'code', 'main'].forEach(v => { const el = document.getElementById('account-view-' + v); delete el.dataset.hid; el.style.display = v === view ? 'block' : 'none'; });
   acctSyncCode();
   acctMsg('');
+  acctAnimate(document.getElementById('account-view-' + view), 'u');
+  acctSegSyncAll(false);
 }
-function acctOutTab(t) { acctPanel = t; acctSyncCode(); acctMsg(''); }
+function acctOutTab(t) {
+  if (t === acctPanel) return;
+  const dir = t === 'code' ? 'r' : 'l';
+  acctPanel = t; acctSyncCode(); acctMsg('');
+  acctAnimate(t === 'code' ? document.getElementById('account-code-section')
+    : ['email', 'code'].map(v => document.getElementById('account-view-' + v)).find(el => el.style.display === 'block'), dir);
+  acctSegSync(document.getElementById('account-out-tabs'), true);
+}
+// ── Animaciones del panel "Mi cuenta" ────────────────────────────────────
+function acctAnimate(el, dir) {
+  if (!el) return;
+  el.classList.remove('acct-in-r', 'acct-in-l', 'acct-in-u');
+  void el.offsetWidth;
+  el.classList.add('acct-in-' + dir);
+}
+/** Coloca la "tinta" del control segmentado bajo la pestaña activa. */
+function acctSegSync(tabs, animate) {
+  if (!tabs || tabs.offsetParent === null) return;
+  let ink = tabs.querySelector('.acct-seg-ink');
+  if (!ink) { ink = document.createElement('span'); ink.className = 'acct-seg-ink'; tabs.prepend(ink); animate = false; }
+  const act = tabs.querySelector('.account-tab.active');
+  if (!act) return;
+  if (!animate) ink.classList.add('no-anim');
+  ink.style.width = act.offsetWidth + 'px';
+  ink.style.transform = `translateX(${act.offsetLeft - 3}px)`;
+  if (!animate) { void ink.offsetWidth; ink.classList.remove('no-anim'); }
+}
+function acctSegSyncAll(animate) {
+  document.querySelectorAll('#account-modal .account-tabs').forEach(t => acctSegSync(t, animate));
+}
+// Arrastrar hacia abajo la hoja de cuenta para cerrarla (móvil)
+(function () {
+  const modal = document.getElementById('account-modal');
+  if (!modal) return;
+  let y0 = null, dy = 0;
+  modal.addEventListener('touchstart', e => {
+    if (window.innerWidth > 768 || !e.target.closest('.acct-grab, .account-head, #account-out-tabs')) return;
+    y0 = e.touches[0].clientY; dy = 0; modal.classList.add('dragging');
+  }, { passive: true });
+  modal.addEventListener('touchmove', e => {
+    if (y0 === null) return;
+    dy = Math.max(0, e.touches[0].clientY - y0);
+    modal.style.transform = `translateY(${dy}px)`;
+  }, { passive: true });
+  modal.addEventListener('touchend', () => {
+    if (y0 === null) return;
+    y0 = null; modal.classList.remove('dragging'); modal.style.transform = '';
+    if (dy > 110) closeAccount();
+  });
+})();
+
 /** Un único bloque "Código de acceso" que sirve de pestaña con y sin sesión. */
 function acctSyncCode() {
   const logged = document.getElementById('account-view-main').style.display === 'block';
@@ -9685,6 +10403,7 @@ function openAccount() {
   updateUserMenuState();
   document.getElementById('account-overlay').classList.add('open');
   document.body.style.overflow = 'hidden'; document.body.classList.add('modal-open'); document.documentElement.classList.add('modal-open');
+  const sc = document.querySelector('#account-modal .acct-scroll'); if (sc) sc.scrollTop = 0;
   if (acctSession && acctSession.token) {
     acctShow('main');
     document.getElementById('account-email-label').textContent = acctSession.email || '';
@@ -9749,7 +10468,10 @@ async function acctLogout() {
   if (token) { try { await acctApi({ action: 'logout', token }); } catch (e) {} }
 }
 
+const ACCT_TABS = ['orders', 'data', 'code'];
 function acctTab(tab) {
+  const dir = ACCT_TABS.indexOf(tab) >= ACCT_TABS.indexOf(acctMainTab) ? 'r' : 'l';
+  const changed = tab !== acctMainTab;
   acctMainTab = tab;
   document.getElementById('account-code-section').style.display = tab === 'code' ? 'block' : 'none';
   document.querySelectorAll('.account-tab[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
@@ -9757,6 +10479,8 @@ function acctTab(tab) {
   document.getElementById('account-refresh').style.display = tab === 'orders' ? 'block' : 'none';
   document.getElementById('account-tab-data').style.display = tab === 'data' ? 'block' : 'none';
   acctMsg('');
+  if (changed) acctAnimate(document.getElementById(tab === 'code' ? 'account-code-section' : 'account-tab-' + tab), dir);
+  acctSegSync(document.querySelector('#account-view-main .account-tabs'), changed);
 }
 
 const ACCT_PROFILE_FIELDS = ['nombre', 'telefono', 'pais', 'region', 'ciudad', 'camino', 'cp'];
@@ -10843,10 +11567,11 @@ function toggleMobUserMenu() {
   if (dropdown.classList.contains('open')) {
     closeMobUserMenu();
   } else {
-    // Posicionar debajo del sticky-wrapper completo (header + cat-bar)
-    const sticky = document.getElementById('sticky-wrapper');
-    const rect   = sticky.getBoundingClientRect();
-    dropdown.style.top = (rect.bottom + 4) + 'px';
+    // Anclado al icono de usuario: sale "de" él con efecto muelle
+    const rect = document.getElementById('mob-user-btn').getBoundingClientRect();
+    dropdown.style.top   = (rect.bottom + 6) + 'px';
+    dropdown.style.right = Math.max(8, window.innerWidth - rect.right) + 'px';
+    document.getElementById('mob-user-btn').classList.add('menu-open');
     // Resetear formulario y sincronizar estado
     const inp = document.getElementById('mob-code-input');
     if (inp) { inp.value = ''; }
@@ -10860,7 +11585,12 @@ function toggleMobUserMenu() {
 function closeMobUserMenu() {
   const dropdown = document.getElementById('mob-user-dropdown');
   if (dropdown) dropdown.classList.remove('open');
+  const b = document.getElementById('mob-user-btn'); if (b) b.classList.remove('menu-open');
 }
+window.addEventListener('scroll', () => {
+  const d = document.getElementById('mob-user-dropdown');
+  if (d && d.classList.contains('open')) closeMobUserMenu();
+}, { passive: true });
 
 // Cerrar dropdown al hacer clic fuera
 document.addEventListener('click', (e) => {
@@ -11010,7 +11740,7 @@ const navScroll = (function () {
     if (f) f.classList.toggle('visible', y > FAB_THR);
 
     // Filtros — solo en PC (en móvil el wrapper es static, no hay sticky)
-    if (fb && window.innerWidth >= 768) {
+    if (false && fb && window.innerWidth >= 768) {   // fila de chips compacta: siempre visible
       if (y > HIDE_AT) {
         fb.classList.add('filters-hidden');
       } else if (y < SHOW_BELOW) {
