@@ -7930,6 +7930,7 @@ const NORMAL_PRICES = {
   nba:         25,
 };
 const NORMAL_JERSEY        = 15;
+const NBA_SHORTS_PRICE_NORMAL = 20; // € finales de los pantalones NBA (modo normal; socio sigue con el precio NBA)
 const NORMAL_RETRO         = 22;
 
 // ── Conjuntos con pantalón: chándals, chaquetas, chaquetas con capucha y
@@ -8052,6 +8053,9 @@ function computeBasePrice(p) {
   // ①ª Chándal → precio fijo. getBasePrice() suma +2€ (normal) o +1€ (socio, en $)
   // encima, así que se descuentan aquí para que el precio final sea el pactado.
   if (isTrackSet(p)) return socioMode ? (CHANDAL_PRICE_SOCIO - 1) / EUR_RATE : (isChaqueta(p) ? CHAQUETA_PRICE_NORMAL : CHANDAL_PRICE_NORMAL) - 2;
+
+  // ⓪b Pantalón NBA → 20€ finales en modo normal (getBasePrice suma +2€)
+  if (!socioMode && isNbaShort(p)) return NBA_SHORTS_PRICE_NORMAL - 2;
 
   // ① Pantalón corto → precio fijo según versión (sin recargo manga larga)
   if (isShortProduct(p)) {
@@ -9827,6 +9831,7 @@ const COST_USD_CUSTOM      = 3;    // $ extra nombre/dorsal
 const COST_USD_PATCH       = 1;    // $ extra parche
 const COST_USD_NBA         = 18;   // $ NBA
 const COST_USD_SHORTS      = 7;    // $ pantalón corto
+const COST_USD_NBA_SHORTS  = 15;   // $ pantalón NBA
 // Solo para mostrar el coste en € en Modo Superadmin (aproximado). El coste
 // que llega al Sheet usa el cambio real de Apps Script (obtenerCambioUsdEur).
 const COST_FX_REF = 0.86;
@@ -9841,6 +9846,7 @@ function computeSupplierCostUsd(name, cats) {
   if (isChaqueta({ cats })) return CHAQUETA_COST_USD;           // Chaquetas (dongshan)
   if (cats.includes('chandals')) return CHANDAL_COST_USD;       // Chándals (dongshan)
   if (isTrackSet({ cats })) return TRACKSET_COST_USD;           // Resto de conjuntos (dongshan)
+  if (isNbaShort({ nameEn: name, cats })) return COST_USD_NBA_SHORTS;
   if (cats.includes('nba')) return COST_USD_NBA;
   if (isShortProduct({ nameEn: name, cats })) return COST_USD_SHORTS;
   const isRetro = cats.includes('retro') || /\bretro\b/i.test(name);
