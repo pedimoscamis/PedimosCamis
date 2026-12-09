@@ -5821,270 +5821,455 @@ function markFavTeamChip(team) {
 // FILTER SYSTEM
 // ═══════════════════════════════════════════════════════════════════════════
 
-// Teams: { d: displayName, k: [keywords in lowercase] }
+// Equipos del desplegable "Equipo" y de las fichas de equipo.
+// Cada grupo lleva su liga (la categoría de products.json donde vive): al
+// detectar el equipo de un producto se prefieren los equipos de SU liga, así
+// "Celtics" en NBA es Boston y no el Celtic, "Spurs" en NBA es San Antonio, etc.
+// Las palabras clave se comparan como palabras enteras, sin acentos ni
+// puntuación ("M-U" → "m u", "Köln" → "koln"); si varias coinciden gana la más
+// larga ("inter milan" frente a "milan"). d: null = club que solo está para
+// ganar a un alias más corto de otro equipo y no sale en el filtro.
+const tagTeams = (l, list) => list.map(t => ({ ...t, l }));
 const KNOWN_TEAMS = [
-  // ── LaLiga ──
-  { d: 'Real Madrid',      k: ['real madrid'] },
-  { d: 'Barcelona',        k: ['barcelona', ' barca '] },
-  { d: 'Atlético Madrid',  k: ['atletico madrid', 'atlético madrid', 'atletico de madrid'] },
-  { d: 'Sevilla',          k: ['sevilla'] },
-  { d: 'Valencia',         k: ['valencia'] },
-  { d: 'Real Betis',       k: ['real betis', 'betis'] },
-  { d: 'Athletic Bilbao',  k: ['athletic bilbao', 'athletic club'] },
-  { d: 'Villarreal',       k: ['villarreal'] },
-  { d: 'Real Sociedad',    k: ['real sociedad'] },
-  { d: 'Celta Vigo',       k: ['celta vigo', 'celta de vigo'] },
-  { d: 'Osasuna',          k: ['osasuna'] },
-  { d: 'Getafe',           k: ['getafe'] },
-  { d: 'Girona',           k: ['girona'] },
-  { d: 'Rayo Vallecano',   k: ['rayo vallecano'] },
-  { d: 'Mallorca',         k: ['mallorca'] },
-  { d: 'Alavés',           k: ['alaves', 'alavés'] },
-  { d: 'Espanyol',         k: ['espanyol'] },
-  { d: 'Las Palmas',       k: ['las palmas'] },
-  { d: 'Leganés',          k: ['leganes', 'leganés'] },
-  { d: 'Valladolid',       k: ['valladolid'] },
-  { d: 'Cádiz',            k: ['cadiz', 'cádiz'] },
-  { d: 'Córdoba',          k: ['cordoba', 'córdoba'] },
-  // ── Ligue 1 ──
-  { d: 'PSG',              k: ['psg', 'paris saint', 'paris sg'] },
-  { d: 'Monaco',           k: ['monaco', 'as monaco'] },
-  { d: 'Lyon',             k: ['lyon', 'olympique lyonnais'] },
-  { d: 'Marseille',        k: ['marseille', 'olympique marseille'] },
-  // ── Premier League ──
-  { d: 'Manchester United',k: ['manchester united', 'man united', 'man utd', 'man. united'] },
-  { d: 'Manchester City',  k: ['manchester city', 'man city', 'man. city'] },
-  { d: 'Liverpool',        k: ['liverpool'] },
-  { d: 'Arsenal',          k: ['arsenal'] },
-  { d: 'Chelsea',          k: ['chelsea'] },
-  { d: 'Tottenham',        k: ['tottenham', 'spurs'] },
-  { d: 'Newcastle',        k: ['newcastle'] },
-  { d: 'West Ham',         k: ['west ham'] },
-  { d: 'Aston Villa',      k: ['aston villa'] },
-  { d: 'Everton',          k: ['everton'] },
-  { d: 'Brighton',         k: ['brighton'] },
-  { d: 'Wolves',           k: ['wolves', 'wolverhampton'] },
-  { d: 'Leicester',        k: ['leicester'] },
-  { d: 'Leeds',            k: ['leeds'] },
-  { d: 'Sunderland',       k: ['sunderland'] },
-  { d: 'Crystal Palace',   k: ['crystal palace'] },
-  { d: 'Brentford',        k: ['brentford'] },
-  { d: 'Nottm Forest',     k: ['nottingham', 'nottm forest'] },
-  { d: 'Fulham',           k: ['fulham'] },
-  { d: 'Southampton',      k: ['southampton'] },
-  { d: 'Bournemouth',      k: ['bournemouth'] },
-  { d: 'Burnley',          k: ['burnley'] },
-  // ── Serie A ──
-  { d: 'Juventus',         k: ['juventus', 'juve'] },
-  { d: 'Inter Milan',      k: ['inter milan', 'inter '] },
-  { d: 'AC Milan',         k: ['ac milan', ' milan '] },
-  { d: 'Roma',             k: ['as roma', ' roma '] },
-  { d: 'Napoli',           k: ['napoli'] },
-  { d: 'Lazio',            k: ['lazio'] },
-  { d: 'Atalanta',         k: ['atalanta'] },
-  { d: 'Fiorentina',       k: ['fiorentina'] },
-  { d: 'Torino',           k: ['torino'] },
-  { d: 'Bologna',          k: ['bologna'] },
-  { d: 'Sampdoria',        k: ['sampdoria'] },
-  { d: 'Genoa',            k: ['genoa'] },
-  { d: 'Udinese',          k: ['udinese'] },
-  { d: 'Parma',            k: ['parma'] },
-  { d: 'Cagliari',         k: ['cagliari'] },
-  { d: 'Monza',            k: ['monza'] },
-  { d: 'Como',             k: [' como '] },
-  { d: 'Venezia',          k: ['venezia'] },
-  // ── Bundesliga ──
-  { d: 'Bayern Munich',    k: ['bayern munich', 'bayern'] },
-  { d: 'Borussia Dortmund',k: ['borussia dortmund', 'dortmund', 'bvb'] },
-  { d: 'Bayer Leverkusen', k: ['leverkusen'] },
-  { d: 'RB Leipzig',       k: ['rb leipzig', 'leipzig'] },
-  { d: 'Eintracht Frankfurt',k:['eintracht frankfurt', 'frankfurt'] },
-  { d: 'Wolfsburg',        k: ['wolfsburg'] },
-  { d: 'Schalke',          k: ['schalke'] },
-  { d: 'Gladbach',         k: ['gladbach', 'monchengladbach', 'mönchengladbach'] },
-  { d: 'Stuttgart',        k: ['stuttgart'] },
-  { d: 'Union Berlin',     k: ['union berlin'] },
-  { d: 'Werder Bremen',    k: ['werder bremen', 'werder'] },
-  { d: 'Hoffenheim',       k: ['hoffenheim'] },
-  { d: 'Freiburg',         k: ['freiburg'] },
-  { d: 'Augsburg',         k: ['augsburg'] },
-  { d: 'Mainz',            k: ['mainz'] },
-  // ── Ligue 1 ──
-  { d: 'PSG',              k: ['psg', 'paris saint', 'paris sg'] },
-  { d: 'Lyon',             k: ['lyon', 'olympique lyon'] },
-  { d: 'Monaco',           k: ['monaco', 'as monaco'] },
-  { d: 'Lille',            k: ['lille', 'losc'] },
-  { d: 'Nice',             k: ['nice', 'ogc nice'] },
-  { d: 'Rennes',           k: ['rennes'] },
-  { d: 'Lens',             k: ['lens', 'rc lens'] },
-  { d: 'Nantes',           k: ['nantes'] },
-  { d: 'Saint-Étienne',    k: ['saint-etienne', 'st etienne', 'saint etienne'] },
-  { d: 'Strasbourg',       k: ['strasbourg'] },
-  // ── Europa ──
-  { d: 'Benfica',          k: ['benfica'] },
-  { d: 'Porto',            k: ['porto', ' fc porto'] },
-  { d: 'Sporting CP',      k: ['sporting cp', 'sporting lisbon', 'sporting portugal'] },
-  { d: 'Ajax',             k: ['ajax'] },
-  { d: 'PSV',              k: ['psv'] },
-  { d: 'Feyenoord',        k: ['feyenoord'] },
-  { d: 'Celtic',           k: ['celtic'] },
-  { d: 'Rangers',          k: ['rangers'] },
-  { d: 'Red Star Belgrade',k: ['red star', 'red star belgrade', 'crvena zvezda'] },
-  { d: 'Galatasaray',      k: ['galatasaray'] },
-  { d: 'Fenerbahçe',       k: ['fenerbahce', 'fenerbahçe'] },
-  { d: 'Besiktas',         k: ['besiktas', 'beşiktaş'] },
-  // ── Sudamérica ──
-  { d: 'Flamengo',         k: ['flamengo'] },
-  { d: 'Corinthians',      k: ['corinthians'] },
-  { d: 'Palmeiras',        k: ['palmeiras'] },
-  { d: 'São Paulo',        k: ['sao paulo', 'são paulo'] },
-  { d: 'Santos',           k: ['santos'] },
-  { d: 'Grêmio',           k: ['gremio', 'grêmio'] },
-  { d: 'Internacional',    k: ['internacional sc', 'sc internacional'] },
-  { d: 'Fluminense',       k: ['fluminense'] },
-  { d: 'Vasco',            k: ['vasco da gama', 'vasco'] },
-  { d: 'Atlético Mineiro', k: ['atletico mineiro', 'atlético mineiro'] },
-  { d: 'River Plate',      k: ['river plate'] },
-  { d: 'Boca Juniors',     k: ['boca juniors', 'boca'] },
-  { d: 'Racing Club',      k: ['racing club'] },
-  { d: 'Independiente',    k: ['independiente'] },
-  { d: 'San Lorenzo',      k: ['san lorenzo'] },
-  { d: 'Club América',     k: ['club america', 'club américa', 'america fc'] },
-  { d: 'Cruz Azul',        k: ['cruz azul'] },
-  { d: 'Chivas',           k: ['chivas', 'guadalajara'] },
-  { d: 'Tigres',           k: ['tigres uanl', 'tigres'] },
-  { d: 'Monterrey',        k: ['monterrey', 'rayados'] },
-  { d: 'Colo-Colo',        k: ['colo colo', 'colo-colo'] },
-  // ── Selecciones ──
-  { d: 'España',           k: ['spain', 'españa'] },
-  { d: 'Francia',          k: ['france', 'francia'] },
-  { d: 'Alemania',         k: ['germany', 'alemania', 'deutschland'] },
-  { d: 'Inglaterra',       k: ['england', 'inglaterra'] },
-  { d: 'Italia',           k: ['italy', 'italia'] },
-  { d: 'Brasil',           k: ['brazil', 'brasil'] },
-  { d: 'Argentina',        k: ['argentina'] },
-  { d: 'Portugal',         k: ['portugal'] },
-  { d: 'Países Bajos',     k: ['netherlands', 'holland', 'países bajos', 'paises bajos'] },
-  { d: 'Bélgica',          k: ['belgium', 'bélgica', 'belgica'] },
-  { d: 'Uruguay',          k: ['uruguay'] },
-  { d: 'Colombia',         k: ['colombia'] },
-  { d: 'México',           k: ['mexico', 'méxico'] },
-  { d: 'USA',              k: ['usa', 'united states', 'usmnt'] },
-  { d: 'Japón',            k: ['japan', 'japón', 'japon'] },
-  { d: 'Corea del Sur',    k: ['south korea', 'corea del sur', 'korea'] },
-  { d: 'Australia',        k: ['australia'] },
-  { d: 'Marruecos',        k: ['morocco', 'marruecos'] },
-  { d: 'Senegal',          k: ['senegal'] },
-  { d: 'Costa de Marfil',  k: ['ivory coast', 'cote d\'ivoire', 'costa de marfil'] },
-  { d: 'Ghana',            k: ['ghana'] },
-  { d: 'Nigeria',          k: ['nigeria'] },
-  { d: 'Egipto',           k: ['egypt', 'egipto'] },
-  { d: 'Croacia',          k: ['croatia', 'croacia'] },
-  { d: 'Serbia',           k: ['serbia'] },
-  { d: 'Suiza',            k: ['switzerland', 'suiza'] },
-  { d: 'Escocia',          k: ['scotland', 'escocia'] },
-  { d: 'Gales',            k: ['wales', 'gales'] },
-  { d: 'Polonia',          k: ['poland', 'polonia'] },
-  { d: 'Suecia',           k: ['sweden', 'suecia'] },
-  { d: 'Dinamarca',        k: ['denmark', 'dinamarca'] },
-  { d: 'Austria',          k: ['austria'] },
-  { d: 'Turquía',          k: ['turkey', 'turkiye', 'türkiye', 'turquía', 'turquia'] },
-  { d: 'Hungría',          k: ['hungary', 'hungría', 'hungria'] },
-  { d: 'Rumanía',          k: ['romania', 'rumania', 'rumanía'] },
-  { d: 'Rep. Checa',       k: ['czech republic', 'czechia', 'czech'] },
-  { d: 'Canadá',           k: ['canada', 'canadá'] },
-  { d: 'Congo',            k: ['congo', 'rdc'] },
-  { d: 'Argelia',          k: ['algeria', 'argelia'] },
-  { d: 'Túnez',            k: ['tunisia', 'tunez', 'túnez'] },
-  { d: 'Camerún',          k: ['cameroon', 'camerún', 'camerun'] },
-  { d: 'Arabia Saudí',     k: ['saudi arabia', 'saudi araba', 'arabia saudi', 'arabia saudí'] },
-  { d: 'Noruega',          k: ['norway', 'noruega'] },
-  { d: 'Albania',          k: ['albania'] },
-  { d: 'Irlanda del Norte',k: ['northern ireland'] },
-  { d: 'Irlanda',          k: ['republic of ireland', 'ireland'] },
-  { d: 'Grecia',           k: ['greece', 'grecia'] },
-  { d: 'Jamaica',          k: ['jamaica'] },
-  { d: 'Perú',             k: ['peru', 'perú'] },
-  { d: 'Chile',            k: ['chile'] },
-  { d: 'Haití',            k: ['haiti', 'haití', 'republic of haiti'] },
-  { d: 'Ecuador',          k: ['ecuador'] },
-  { d: 'Ucrania',          k: ['ukraine', 'ucrania'] },
-  { d: 'Paraguay',         k: ['paraguay'] },
-  { d: 'Bosnia',           k: ['bosnia'] },
-  { d: 'Sudáfrica',        k: ['south africa', 'sudafrica', 'sudáfrica'] },
-  { d: 'Curazao',          k: ['curacao', 'curaçao', 'curaao'] },
-  { d: 'Venezuela',        k: ['venezuela'] },
-  { d: 'Guinea Ecuatorial',k: ['equatorial guinea', 'guinea ecuatorial'] },
-  { d: 'Cabo Verde',       k: ['cape verde', 'cabo verde'] },
-  { d: 'Jordania',         k: ['jordan national team', 'jordania'] },
-  { d: 'Mali',             k: ['mali', 'malienne'] },
-  { d: 'Filipinas',        k: ['philippines', 'filipinas'] },
-  { d: 'Malasia',          k: ['malaysia', 'malasia'] },
-  { d: 'Islandia',         k: ['iceland', 'islandia'] },
-  { d: 'Costa Rica',       k: ['costa rica'] },
-  { d: 'Catar',            k: ['qatar', 'catar'] },
-  { d: 'Emiratos Árabes Unidos', k: ['united arab emirates', 'emiratos arabes', 'emiratos árabes'] },
-  { d: 'Nueva Zelanda',    k: ['new zealand', 'nueva zelanda'] },
-  { d: 'El Salvador',      k: ['el salvador'] },
-  { d: 'Finlandia',        k: ['finland', 'finlandia'] },
-  { d: 'Panamá',           k: ['panama', 'panamá'] },
-  { d: 'Uzbekistán',       k: ['uzbekistan', 'uzbekistán'] },
-  { d: 'Bolivia',          k: ['bolivia'] },
-  { d: 'Guatemala',        k: ['guatemala'] },
-  { d: 'Bulgaria',         k: ['bulgaria'] },
-  { d: 'Israel',           k: ['israel'] },
-  { d: 'Yemen',            k: ['yemen'] },
-  { d: 'Eslovaquia',       k: ['slovakia', 'eslovaquia'] },
-  { d: 'Eslovenia',        k: ['slovenia', 'eslovenia'] },
-  { d: 'Georgia',          k: ['georgia'] },
-  { d: 'Irak',             k: ['iraq', 'irak'] },
-  { d: 'Irán',             k: ['iran', 'irán'] },
-  { d: 'Honduras',         k: ['honduras'] },
-  // ── NBA ──
-  { d: 'LA Lakers',        k: ['lakers', 'los angeles lakers', 'la lakers'] },
-  { d: 'Chicago Bulls',    k: ['bulls', 'chicago bulls'] },
-  { d: 'Golden State Warriors', k: ['warriors', 'golden state'] },
-  { d: 'Boston Celtics',   k: ['celtics', 'boston celtics'] },
-  { d: 'New York Knicks',  k: ['knicks', 'new york knicks', 'ny knicks'] },
-  { d: 'Miami Heat',       k: ['heat', 'miami heat'] },
-  { d: 'Brooklyn Nets',    k: ['nets', 'brooklyn nets'] },
-  { d: 'LA Clippers',      k: ['clippers', 'la clippers'] },
-  { d: 'San Antonio Spurs',k: ['spurs', 'san antonio spurs'] },
-  { d: 'Houston Rockets',  k: ['rockets', 'houston rockets'] },
-  { d: 'Detroit Pistons',  k: ['pistons', 'detroit pistons'] },
-  { d: 'Philadelphia 76ers',k:['76ers', 'sixers', 'philadelphia 76'] },
-  { d: 'Toronto Raptors',  k: ['raptors', 'toronto raptors'] },
-  { d: 'Milwaukee Bucks',  k: ['bucks', 'milwaukee bucks'] },
-  { d: 'Dallas Mavericks', k: ['mavericks', 'mavs', 'dallas mavericks'] },
-  { d: 'Phoenix Suns',     k: ['suns', 'phoenix suns'] },
-  { d: 'Denver Nuggets',   k: ['nuggets', 'denver nuggets'] },
-  { d: 'Utah Jazz',        k: ['jazz', 'utah jazz'] },
-  { d: 'OKC Thunder',      k: ['thunder', 'oklahoma city', 'okc'] },
-  { d: 'Portland Trail Blazers', k: ['blazers', 'trail blazers', 'portland'] },
-  { d: 'Sacramento Kings', k: ['sacramento kings', 'sacramento', 'scaramento'] },
-  { d: 'Charlotte Hornets',k: ['hornets', 'charlotte hornets'] },
-  { d: 'Indiana Pacers',   k: ['pacers', 'indiana pacers'] },
-  { d: 'Atlanta Hawks',    k: ['hawks', 'atlanta hawks'] },
-  { d: 'Memphis Grizzlies',k: ['grizzlies', 'memphis grizzlies'] },
-  { d: 'New Orleans Pelicans',k:['pelicans', 'new orleans pelicans'] },
-  { d: 'Orlando Magic',    k: ['magic', 'orlando magic'] },
-  { d: 'Washington Wizards',k:['wizards', 'washington wizards'] },
-  { d: 'Cleveland Cavaliers',k:['cavaliers', 'cavs', 'cleveland cavaliers'] },
-  { d: 'Minnesota Timberwolves',k:['timberwolves', 'minnesota timberwolves'] },
-  // Nota: se coloca tras Indiana Pacers para que un producto de esos
-  // Pacers no acabe cayendo aquí por contener "indiana" (que empieza
-  // por "india").
-  { d: 'India',            k: ['india'] },
+  ...tagTeams('laliga', [
+    { d: 'Real Madrid',      k: ['real madrid', 'real madird', 'r madrid'] },
+    { d: 'Barcelona',        k: ['barcelona', 'barca', 'barça', 'fc barcelona', 'bacelona', 'barlona'] },
+    { d: 'Atlético Madrid',  k: ['atletico madrid', 'atlético madrid', 'atletico de madrid', 'atl madrid'] },
+    { d: 'Sevilla',          k: ['sevilla'] },
+    { d: 'Valencia',         k: ['valencia'] },
+    { d: 'Real Betis',       k: ['real betis', 'betis'] },
+    { d: 'Athletic Bilbao',  k: ['athletic bilbao', 'athletic club', 'bilbao'] },
+    { d: 'Villarreal',       k: ['villarreal'] },
+    { d: 'Real Sociedad',    k: ['real sociedad'] },
+    { d: 'Celta Vigo',       k: ['celta vigo', 'celta de vigo', 'celta'] },
+    { d: 'Osasuna',          k: ['osasuna'] },
+    { d: 'Getafe',           k: ['getafe'] },
+    { d: 'Girona',           k: ['girona'] },
+    { d: 'Rayo Vallecano',   k: ['rayo vallecano'] },
+    { d: 'Mallorca',         k: ['mallorca'] },
+    { d: 'Alavés',           k: ['alaves'] },
+    { d: 'Espanyol',         k: ['espanyol'] },
+    { d: 'Las Palmas',       k: ['las palmas'] },
+    { d: 'Leganés',          k: ['leganes'] },
+    { d: 'Valladolid',       k: ['valladolid'] },
+    { d: 'Cádiz',            k: ['cadiz'] },
+    { d: 'Córdoba',          k: ['cordoba'] },
+    { d: 'Levante',          k: ['levante'] },
+    { d: 'Elche',            k: ['elche'] },
+    { d: 'Real Oviedo',      k: ['real oviedo', 'oviedo'] },
+    { d: 'Deportivo',        k: ['deportivo la coruna', 'deportivo de la coruna', 'la coruna'] },
+    { d: 'Racing Santander', k: ['racing santander', 'racing de santander', 'santander'] },
+    { d: 'Sporting Gijón',   k: ['sporting gijon', 'sporting de gijon'] },
+    { d: 'Zaragoza',         k: ['real zaragoza', 'zaragoza'] },
+    { d: 'Málaga',           k: ['malaga'] },
+    { d: 'Granada',          k: ['granada'] },
+    { d: 'Tenerife',         k: ['tenerife'] },
+    { d: 'Albacete',         k: ['albacete'] },
+    { d: 'Almería',          k: ['almeria'] },
+    { d: 'Burgos',           k: ['burgos'] },
+    { d: 'Huesca',           k: ['huesca'] },
+    { d: 'Hércules',         k: ['hercules'] },
+    { d: 'Real Murcia',      k: ['real murcia', 'murcia'] },
+    { d: 'Castellón',        k: ['castellon'] },
+    { d: 'Ceuta',            k: ['ceuta'] },
+    { d: 'Compostela',       k: ['compostela'] },
+    { d: null,               k: ['malaga baloncesto'] },   // baloncesto, no el Málaga CF
+  ]),
+  ...tagTeams('premier', [
+    { d: 'Manchester United',k: ['manchester united', 'man united', 'man utd', 'man u', 'm u', 'mnachester united'] },
+    { d: 'Manchester City',  k: ['manchester city', 'man city'] },
+    { d: 'Liverpool',        k: ['liverpool', 'lfc'] },
+    { d: 'Arsenal',          k: ['arsenal', 'asenal'] },
+    { d: 'Chelsea',          k: ['chelsea'] },
+    { d: 'Tottenham',        k: ['tottenham', 'spurs'] },
+    { d: 'Newcastle',        k: ['newcastle', 'newcastale'] },
+    { d: 'West Ham',         k: ['west ham'] },
+    { d: 'Aston Villa',      k: ['aston villa'] },
+    { d: 'Everton',          k: ['everton'] },
+    { d: 'Brighton',         k: ['brighton'] },
+    { d: 'Wolves',           k: ['wolves', 'wolverhampton'] },
+    { d: 'Leicester',        k: ['leicester'] },
+    { d: 'Leeds',            k: ['leeds'] },
+    { d: 'Sunderland',       k: ['sunderland', 'sunderlandl'] },
+    { d: 'Crystal Palace',   k: ['crystal palace'] },
+    { d: 'Brentford',        k: ['brentford'] },
+    { d: 'Nottm Forest',     k: ['nottingham', 'nottm forest'] },
+    { d: 'Fulham',           k: ['fulham'] },
+    { d: 'Southampton',      k: ['southampton'] },
+    { d: 'Bournemouth',      k: ['bournemouth'] },
+    { d: 'Burnley',          k: ['burnley'] },
+    { d: 'Coventry',         k: ['coventry'] },
+    { d: 'Ipswich',          k: ['ipswich'] },
+    { d: 'Wrexham',          k: ['wrexham'] },
+    { d: 'Sheffield Wednesday', k: ['sheffield wednesday'] },
+    { d: 'Sheffield United', k: ['sheffield united'] },
+    { d: 'Birmingham City',  k: ['birmingham'] },
+    { d: 'Hull City',        k: ['hull city', 'hull cuity'] },
+    { d: 'Derby County',     k: ['derby county', 'derby country'] },
+    { d: 'Preston',          k: ['preston north end', 'preston'] },
+    { d: 'Middlesbrough',    k: ['middlesbrough'] },
+    { d: 'QPR',              k: ['qpr', 'queens park rangers'] },
+    { d: 'Blackburn Rovers', k: ['blackburn'] },
+    { d: 'Norwich City',     k: ['norwich'] },
+    { d: 'Cardiff City',     k: ['cardiff'] },
+    { d: 'Stoke City',       k: ['stoke city'] },
+    { d: 'Plymouth Argyle',  k: ['plymouth'] },
+    { d: 'Luton Town',       k: ['luton'] },
+    { d: 'Watford',          k: ['watford'] },
+    { d: 'Bolton',           k: ['bolton'] },
+    { d: 'Millwall',         k: ['millwall'] },
+    { d: 'Portsmouth',       k: ['portsmouth'] },
+    { d: 'Bradford City',    k: ['bradford'] },
+    { d: 'Lincoln City',     k: ['lincoln city'] },
+    { d: 'Wimbledon',        k: ['wimbledon'] },
+    { d: 'Port Vale',        k: ['port vale'] },
+  ]),
+  ...tagTeams('seriea', [
+    { d: 'Juventus',         k: ['juventus', 'juve', 'juv'] },
+    { d: 'Inter Milan',      k: ['inter milan', 'internazionale', 'inter'] },
+    { d: 'AC Milan',         k: ['ac milan', 'milan', 'ac mlian'] },
+    { d: 'Roma',             k: ['as roma', 'roma', 'rome'] },
+    { d: 'Napoli',           k: ['napoli', 'ssc napoli', 'ssc napol', 'naples'] },
+    { d: 'Lazio',            k: ['lazio'] },
+    { d: 'Atalanta',         k: ['atalanta'] },
+    { d: 'Fiorentina',       k: ['fiorentina', 'florence'] },
+    { d: 'Torino',           k: ['torino'] },
+    { d: 'Bologna',          k: ['bologna', 'bolonga'] },
+    { d: 'Sampdoria',        k: ['sampdoria'] },
+    { d: 'Genoa',            k: ['genoa'] },
+    { d: 'Udinese',          k: ['udinese'] },
+    { d: 'Parma',            k: ['parma'] },
+    { d: 'Cagliari',         k: ['cagliari'] },
+    { d: 'Monza',            k: ['monza'] },
+    { d: 'Como',             k: ['como'] },
+    { d: 'Venezia',          k: ['venezia', 'venice'] },
+    { d: 'Palermo',          k: ['palermo'] },
+    { d: 'Bari',             k: ['ssc bari', 'bari'] },
+    { d: 'Sassuolo',         k: ['sassuolo'] },
+    { d: 'Pisa',             k: ['pisa'] },
+    { d: 'Hellas Verona',    k: ['hellas verona', 'verona'] },
+    { d: 'Cremonese',        k: ['cremonese'] },
+    { d: 'Lecce',            k: ['lecce'] },
+    { d: 'Padova',           k: ['padova'] },
+    { d: 'Empoli',           k: ['empoli'] },
+    { d: 'Perugia',          k: ['perugia'] },
+  ]),
+  ...tagTeams('bundesliga', [
+    { d: 'Bayern Munich',    k: ['bayern munich', 'bayern'] },
+    { d: 'Borussia Dortmund',k: ['borussia dortmund', 'dortmund', 'bvb'] },
+    { d: 'Bayer Leverkusen', k: ['leverkusen'] },
+    { d: 'RB Leipzig',       k: ['rb leipzig', 'leipzig'] },
+    { d: 'Eintracht Frankfurt',k:['eintracht frankfurt', 'frankfurt'] },
+    { d: 'Wolfsburg',        k: ['wolfsburg'] },
+    { d: 'Schalke',          k: ['schalke'] },
+    { d: 'Gladbach',         k: ['gladbach', 'monchengladbach'] },
+    { d: 'Stuttgart',        k: ['stuttgart', 'stuttgarts'] },
+    { d: 'Union Berlin',     k: ['union berlin'] },
+    { d: 'Werder Bremen',    k: ['werder bremen', 'werder'] },
+    { d: 'Hoffenheim',       k: ['hoffenheim'] },
+    { d: 'Freiburg',         k: ['freiburg'] },
+    { d: 'Augsburg',         k: ['augsburg'] },
+    { d: 'Mainz',            k: ['mainz'] },
+    { d: 'Hamburger SV',     k: ['hamburger sv', 'hamburger', 'hamburg'] },
+    { d: 'FC Köln',          k: ['koln', 'cologne'] },
+    { d: 'St. Pauli',        k: ['st pauli', 'sankt pauli'] },
+    { d: 'Fortuna Düsseldorf', k: ['fortuna dusseldorf', 'dusseldorf'] },
+    { d: 'Heidenheim',       k: ['heidenheim'] },
+    { d: 'Hertha BSC',       k: ['hertha'] },
+    { d: 'Hannover 96',      k: ['hannover'] },
+    { d: 'Kaiserslautern',   k: ['kaiserslautern', 'kaiserslartern'] },
+    { d: 'Núremberg',        k: ['nurnberg', 'nuremberg'] },
+    { d: 'Hansa Rostock',    k: ['hansa rostock'] },
+    { d: 'Bochum',           k: ['bochum'] },
+    { d: 'Holstein Kiel',    k: ['holstein kiel'] },
+    { d: 'Magdeburg',        k: ['magdeburg'] },
+    { d: 'Arminia Bielefeld',k: ['bielefeld'] },
+    { d: 'Karlsruher SC',    k: ['karlsruher', 'karlsruhe'] },
+    { d: 'Greuther Fürth',   k: ['greuther furth'] },
+  ]),
+  ...tagTeams('ligue1', [
+    { d: 'PSG',              k: ['psg', 'paris saint germain', 'paris saint', 'paris sg'] },
+    { d: 'Paris FC',         k: ['paris fc'] },
+    { d: 'Monaco',           k: ['monaco', 'as monaco'] },
+    { d: 'Lyon',             k: ['lyon', 'olympique lyonnais', 'olympique lyon'] },
+    { d: 'Marseille',        k: ['marseille', 'olympique marseille', 'olympique de marseille'] },
+    { d: 'Lille',            k: ['lille', 'losc'] },
+    { d: 'Nice',             k: ['nice', 'ogc nice'] },
+    { d: 'Rennes',           k: ['rennes', 'stade rennais', 'rennais'] },
+    { d: 'Lens',             k: ['lens', 'rc lens'] },
+    { d: 'Nantes',           k: ['nantes'] },
+    { d: 'Saint-Étienne',    k: ['saint etienne', 'st etienne'] },
+    { d: 'Strasbourg',       k: ['strasbourg'] },
+    { d: 'Metz',             k: ['metz'] },
+    { d: 'Burdeos',          k: ['bordeaux', 'girondins'] },
+    { d: 'Angers',           k: ['angers'] },
+    { d: 'Toulouse',         k: ['toulouse'] },
+    { d: 'Brest',            k: ['stade brestois', 'brest'] },
+    { d: 'Reims',            k: ['stade de reims', 'reims'] },
+    { d: 'Versailles',       k: ['versailles'] },
+  ]),
+  ...tagTeams('europa', [
+    // Clubes españoles de categorías inferiores que se decidió llevar a Europa (como el agente)
+    { d: 'Cartagena',        k: ['cartagena'] },
+    { d: 'Cultural Leonesa', k: ['cultural leonesa'] },
+    { d: 'Recreativo',       k: ['recreativo huelva', 'recreativo de huelva', 'recreativo'] },
+    { d: 'Benfica',          k: ['benfica'] },
+    { d: 'Porto',            k: ['porto', 'fc porto'] },
+    { d: 'Sporting CP',      k: ['sporting cp', 'sporting lisbon', 'sporting portugal', 'sporting lisboa', 'sporting', 'lisbon'] },
+    { d: 'Famalicão',        k: ['famalicao'] },
+    { d: 'Estoril',          k: ['estoril'] },
+    { d: 'Alverca',          k: ['alverca'] },
+    { d: 'PEC Zwolle',       k: ['pec zwolle', 'zwolle'] },
+    { d: 'Braga',            k: ['braga', 'sporting braga'] },
+    { d: 'Vitória Guimarães',k: ['vitoria guimaraes', 'guimaraes'] },
+    { d: 'Ajax',             k: ['ajax'] },
+    { d: 'PSV',              k: ['psv'] },
+    { d: 'Feyenoord',        k: ['feyenoord'] },
+    { d: 'AZ Alkmaar',       k: ['az alkmaar', 'az aikmaar'] },
+    { d: 'Twente',           k: ['twente'] },
+    { d: 'Celtic',           k: ['celtic', 'celtics'] },
+    { d: 'Rangers',          k: ['rangers', 'glasgow rangers'] },
+    { d: 'Aberdeen',         k: ['aberdeen'] },
+    { d: 'Hearts',           k: ['heart of midlothian', 'heart midlothian', 'hearts'] },
+    { d: 'Red Star Belgrade',k: ['red star', 'red star belgrade', 'crvena zvezda'] },
+    { d: 'Galatasaray',      k: ['galatasaray', 'galatasarays'] },
+    { d: 'Fenerbahçe',       k: ['fenerbahce'] },
+    { d: 'Besiktas',         k: ['besiktas'] },
+    { d: 'Olympiacos',       k: ['olympiacos'] },
+    { d: 'Panathinaikos',    k: ['panathinaikos'] },
+    { d: 'Anderlecht',       k: ['anderlecht'] },
+    { d: 'Club Brugge',      k: ['club brugge', 'brugge', 'bruges'] },
+    { d: 'Rosenborg',        k: ['rosenborg'] },
+    { d: 'Bodø/Glimt',       k: ['bodo glimt', 'bodoglimt', 'bodøglimt'] },
+    { d: 'AIK',              k: ['aik'] },
+    { d: 'RB Salzburg',      k: ['salzburg'] },
+    { d: 'Dinamo Zagreb',    k: ['dinamo zagreb'] },
+    { d: 'Zenit',            k: ['zenit'] },
+    { d: 'Legia Varsovia',   k: ['legia'] },
+    { d: null,               k: ['al ahly sporting'] },   // Al Ahly (Egipto), no el Sporting CP
+  ]),
+  ...tagTeams('sudamerica', [
+    { d: 'Flamengo',         k: ['flamengo', 'flamenco'] },
+    { d: 'Corinthians',      k: ['corinthians', 'corinthian'] },
+    { d: 'Palmeiras',        k: ['palmeiras'] },
+    { d: 'São Paulo',        k: ['sao paulo'] },
+    { d: 'Santos',           k: ['santos'] },
+    { d: 'Grêmio',           k: ['gremio'] },
+    { d: 'Internacional',    k: ['internacional', 'sc internacional', 's c internacional', 'brazil internacional'] },
+    { d: 'Fluminense',       k: ['fluminense'] },
+    { d: 'Vasco',            k: ['vasco da gama', 'vasco'] },
+    { d: 'Atlético Mineiro', k: ['atletico mineiro'] },
+    { d: 'Botafogo',         k: ['botafogo'] },
+    { d: 'Cruzeiro',         k: ['cruzeiro'] },
+    { d: 'Bahia',            k: ['bahia'] },
+    { d: 'Fortaleza',        k: ['fortaleza'] },
+    { d: 'Sport Recife',     k: ['sport recife', 'sporting recife'] },
+    { d: 'Athletico Paranaense', k: ['athletico paranaense', 'atletico paranaense'] },
+    { d: 'Coritiba',         k: ['coritiba'] },
+    { d: 'Paraná',           k: ['parana'] },
+    { d: 'Bragantino',       k: ['bragantino'] },
+    { d: 'Santa Cruz',       k: ['santa cruz'] },
+    { d: 'Vitória',          k: ['vitoria', 'victoria'] },
+    { d: 'Remo',             k: ['remo'] },
+    { d: 'Paysandu',         k: ['paysandu'] },
+    { d: 'Náutico',          k: ['nautico'] },
+    { d: 'Ceará',            k: ['ceara'] },
+    { d: 'Cuiabá',           k: ['cuiaba'] },
+    { d: 'Volta Redonda',    k: ['volta redonda'] },
+    { d: 'Argentinos Juniors', k: ['argentinos juniors'] },
+    { d: 'Newell\'s',        k: ['newell s old boys', 'newells'] },
+    { d: 'Tigre',            k: ['club atletico tigre'] },
+    { d: 'Club León',        k: ['club leon'] },
+    { d: 'Pachuca',          k: ['pachuca'] },
+    { d: 'Necaxa',           k: ['necaxa'] },
+    { d: 'Santiago Wanderers', k: ['santiago wanderers'] },
+    { d: 'River Plate',      k: ['river plate'] },
+    { d: 'Boca Juniors',     k: ['boca juniors', 'boca'] },
+    { d: 'Racing Club',      k: ['racing club'] },
+    { d: 'Independiente',    k: ['independiente'] },
+    { d: 'San Lorenzo',      k: ['san lorenzo'] },
+    { d: 'Rosario Central',  k: ['rosario central'] },
+    { d: 'Peñarol',          k: ['penarol'] },
+    { d: 'Club América',     k: ['club america', 'america fc'] },
+    { d: 'Cruz Azul',        k: ['cruz azul'] },
+    { d: 'Chivas',           k: ['chivas', 'guadalajara'] },
+    { d: 'Tigres',           k: ['tigres uanl', 'tigres'] },
+    { d: 'Monterrey',        k: ['monterrey', 'rayados'] },
+    { d: 'Pumas',            k: ['pumas'] },
+    { d: 'Toluca',           k: ['toluca'] },
+    { d: 'Colo-Colo',        k: ['colo colo'] },
+    { d: 'Palestino',        k: ['palestino'] },
+    { d: 'Universidad de Chile', k: ['university of chile', 'universidad de chile'] },
+    { d: 'Universidad Católica', k: ['universidad catolica'] },
+    { d: 'Atlético Nacional',k: ['atletico nacional'] },
+    { d: 'Millonarios',      k: ['millonarios'] },
+    { d: 'Inter Miami',      k: ['inter miami'] },
+    { d: 'LA Galaxy',        k: ['la galaxy', 'los angeles galaxy', 'galaxy'] },
+    { d: 'LAFC',             k: ['lafc', 'los angeles fc'] },
+    { d: 'NY Red Bulls',     k: ['red bulls', 'new york red bull', 'new york bull'] },
+    { d: 'NYCFC',            k: ['new york city', 'nycfc'] },
+    { d: 'Portland Timbers', k: ['portland timbers'] },
+    { d: 'Vancouver Whitecaps', k: ['vancouver', 'whitecaps'] },
+    { d: 'CF Montréal',      k: ['montreal'] },
+    { d: 'Atlanta United',   k: ['atlanta united'] },
+    { d: 'San Diego FC',     k: ['san diego'] },
+    { d: 'New England Revolution', k: ['new england'] },
+    { d: null,               k: ['juventude', 'portuguesa'] },
+  ]),
+  ...tagTeams('selecciones', [
+    { d: 'España',           k: ['spain', 'espana'] },
+    { d: 'Francia',          k: ['france', 'francia'] },
+    { d: 'Alemania',         k: ['germany', 'alemania', 'deutschland'] },
+    { d: 'Inglaterra',       k: ['england', 'inglaterra'] },
+    { d: 'Italia',           k: ['italy', 'italia', 'ltaly'] },
+    { d: 'Brasil',           k: ['brazil', 'brasil'] },
+    { d: 'Argentina',        k: ['argentina', 'argentinian'] },
+    { d: 'Portugal',         k: ['portugal'] },
+    { d: 'Países Bajos',     k: ['netherlands', 'holland', 'paises bajos'] },
+    { d: 'Bélgica',          k: ['belgium', 'belgica'] },
+    { d: 'Uruguay',          k: ['uruguay'] },
+    { d: 'Colombia',         k: ['colombia'] },
+    { d: 'México',           k: ['mexico'] },
+    { d: 'USA',              k: ['usa', 'united states', 'usmnt'] },
+    { d: 'Japón',            k: ['japan', 'japon', 'japao'] },
+    { d: 'Corea del Sur',    k: ['south korea', 'corea del sur', 'korea'] },
+    { d: 'Australia',        k: ['australia'] },
+    { d: 'Marruecos',        k: ['morocco', 'marruecos'] },
+    { d: 'Senegal',          k: ['senegal'] },
+    { d: 'Costa de Marfil',  k: ['ivory coast', 'cote d ivoire', 'costa de marfil'] },
+    { d: 'Ghana',            k: ['ghana'] },
+    { d: 'Nigeria',          k: ['nigeria'] },
+    { d: 'Egipto',           k: ['egypt', 'egipto'] },
+    { d: 'Croacia',          k: ['croatia', 'croacia'] },
+    { d: 'Serbia',           k: ['serbia'] },
+    { d: 'Suiza',            k: ['switzerland', 'suiza'] },
+    { d: 'Escocia',          k: ['scotland', 'escocia'] },
+    { d: 'Gales',            k: ['wales', 'gales'] },
+    { d: 'Polonia',          k: ['poland', 'polonia'] },
+    { d: 'Suecia',           k: ['sweden', 'suecia'] },
+    { d: 'Dinamarca',        k: ['denmark', 'dinamarca'] },
+    { d: 'Austria',          k: ['austria'] },
+    { d: 'Turquía',          k: ['turkey', 'turkiye', 'turquia'] },
+    { d: 'Hungría',          k: ['hungary', 'hungria'] },
+    { d: 'Rumanía',          k: ['romania', 'rumania'] },
+    { d: 'Rep. Checa',       k: ['czech republic', 'czechia', 'czech'] },
+    { d: 'Canadá',           k: ['canada'] },
+    { d: 'Congo',            k: ['congo', 'rdc'] },
+    { d: 'Argelia',          k: ['algeria', 'argelia'] },
+    { d: 'Túnez',            k: ['tunisia', 'tunez'] },
+    { d: 'Camerún',          k: ['cameroon', 'camerun'] },
+    { d: 'Arabia Saudí',     k: ['saudi arabia', 'saudi araba', 'arabia saudi'] },
+    { d: 'Noruega',          k: ['norway', 'noruega'] },
+    { d: 'Albania',          k: ['albania'] },
+    { d: 'Irlanda del Norte',k: ['northern ireland'] },
+    { d: 'Irlanda',          k: ['republic of ireland', 'ireland'] },
+    { d: 'Grecia',           k: ['greece', 'grecia'] },
+    { d: 'Jamaica',          k: ['jamaica'] },
+    { d: 'Perú',             k: ['peru'] },
+    { d: 'Chile',            k: ['chile'] },
+    { d: 'Haití',            k: ['haiti', 'republic of haiti'] },
+    { d: 'Ecuador',          k: ['ecuador'] },
+    { d: 'Ucrania',          k: ['ukraine', 'ucrania'] },
+    { d: 'Paraguay',         k: ['paraguay'] },
+    { d: 'Bosnia',           k: ['bosnia'] },
+    { d: 'Sudáfrica',        k: ['south africa', 'sudafrica'] },
+    { d: 'Curazao',          k: ['curacao', 'curaao'] },
+    { d: 'Venezuela',        k: ['venezuela'] },
+    { d: 'Guinea Ecuatorial',k: ['equatorial guinea', 'guinea ecuatorial'] },
+    { d: 'Cabo Verde',       k: ['cape verde', 'cabo verde'] },
+    { d: 'Jordania',         k: ['jordan national team', 'jordan world cup', 'jordania'] },
+    { d: 'Mali',             k: ['mali', 'malienne'] },
+    { d: 'Filipinas',        k: ['philippines', 'filipinas'] },
+    { d: 'Malasia',          k: ['malaysia', 'malasia'] },
+    { d: 'Indonesia',        k: ['indonesia'] },
+    { d: 'Islandia',         k: ['iceland', 'islandia'] },
+    { d: 'Costa Rica',       k: ['costa rica'] },
+    { d: 'Catar',            k: ['qatar', 'catar'] },
+    { d: 'Emiratos Árabes Unidos', k: ['united arab emirates', 'emiratos arabes'] },
+    { d: 'Nueva Zelanda',    k: ['new zealand', 'nueva zelanda'] },
+    { d: 'El Salvador',      k: ['el salvador'] },
+    { d: 'Finlandia',        k: ['finland', 'finlandia'] },
+    { d: 'Panamá',           k: ['panama'] },
+    { d: 'Uzbekistán',       k: ['uzbekistan'] },
+    { d: 'Bolivia',          k: ['bolivia'] },
+    { d: 'Guatemala',        k: ['guatemala'] },
+    { d: 'Honduras',         k: ['honduras'] },
+    { d: 'Bulgaria',         k: ['bulgaria'] },
+    { d: 'Israel',           k: ['israel'] },
+    { d: 'Yemen',            k: ['yemen'] },
+    { d: 'Eslovaquia',       k: ['slovakia', 'eslovaquia'] },
+    { d: 'Eslovenia',        k: ['slovenia', 'eslovenia'] },
+    { d: 'Georgia',          k: ['georgia'] },
+    { d: 'Irak',             k: ['iraq', 'irak'] },
+    { d: 'Irán',             k: ['iran'] },
+    { d: 'India',            k: ['india'] },
+  ]),
+  ...tagTeams('nba', [
+    { d: 'LA Lakers',        k: ['lakers', 'los angeles lakers', 'la lakers'] },
+    { d: 'Chicago Bulls',    k: ['bulls', 'chicago bulls'] },
+    { d: 'Golden State Warriors', k: ['warriors', 'golden state'] },
+    { d: 'Boston Celtics',   k: ['celtics', 'boston celtics'] },
+    { d: 'New York Knicks',  k: ['knicks', 'new york knicks', 'ny knicks'] },
+    { d: 'Miami Heat',       k: ['heat', 'miami heat', 'miami hearts'] },
+    { d: 'Brooklyn Nets',    k: ['nets', 'brooklyn nets'] },
+    { d: 'LA Clippers',      k: ['clippers', 'la clippers'] },
+    { d: 'San Antonio Spurs',k: ['spurs', 'san antonio spurs'] },
+    { d: 'Houston Rockets',  k: ['rockets', 'houston rockets'] },
+    { d: 'Detroit Pistons',  k: ['pistons', 'detroit pistons'] },
+    { d: 'Philadelphia 76ers',k:['76ers', 'sixers', 'philadelphia 76'] },
+    { d: 'Toronto Raptors',  k: ['raptors', 'toronto raptors'] },
+    { d: 'Milwaukee Bucks',  k: ['bucks', 'milwaukee bucks'] },
+    { d: 'Dallas Mavericks', k: ['mavericks', 'mavs', 'dallas mavericks'] },
+    { d: 'Phoenix Suns',     k: ['suns', 'phoenix suns'] },
+    { d: 'Denver Nuggets',   k: ['nuggets', 'denver nuggets'] },
+    { d: 'Utah Jazz',        k: ['jazz', 'utah jazz'] },
+    { d: 'OKC Thunder',      k: ['thunder', 'oklahoma city', 'okc'] },
+    { d: 'Portland Trail Blazers', k: ['blazers', 'trail blazers', 'portland'] },
+    { d: 'Sacramento Kings', k: ['sacramento kings', 'sacramento', 'scaramento'] },
+    { d: 'Charlotte Hornets',k: ['hornets', 'charlotte hornets'] },
+    { d: 'Indiana Pacers',   k: ['pacers', 'indiana pacers'] },
+    { d: 'Atlanta Hawks',    k: ['hawks', 'atlanta hawks'] },
+    { d: 'Memphis Grizzlies',k: ['grizzlies', 'memphis grizzlies'] },
+    { d: 'New Orleans Pelicans',k:['pelicans', 'new orleans pelicans'] },
+    { d: 'Orlando Magic',    k: ['magic', 'orlando magic'] },
+    { d: 'Washington Wizards',k:['wizards', 'washington wizards'] },
+    { d: 'Cleveland Cavaliers',k:['cavaliers', 'cavs', 'cleveland cavaliers'] },
+    { d: 'Minnesota Timberwolves',k:['timberwolves', 'minnesota timberwolves'] },
+  ]),
 ];
 
-function detectTeam(name) {
-  const n = name.toLowerCase();
-  for (const tm of KNOWN_TEAMS) {
-    for (const kw of tm.k) {
-      if (n.includes(kw)) return tm.d;
-    }
+// Texto normalizado para comparar palabras: minúsculas, sin acentos y con la
+// puntuación como espacio, rodeado de espacios (" m u ", " koln ").
+const normTeamText = s => ' ' + String(s || '').toLowerCase()
+  .normalize('NFD').replace(/[̀-ͯ]/g, '')
+  .replace(/ø/g, 'o').replace(/ß/g, 'ss')
+  .replace(/([a-z])(\d)|(\d)([a-z])/g, '$1$3 $2$4')   // "Roma14/15" → "roma 14 15"
+  .replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
+const TEAM_KEYWORDS = KNOWN_TEAMS
+  .flatMap(tm => tm.k.map(kw => ({ tm, kw: normTeamText(kw) })))
+  .filter(x => x.kw.trim())
+  .sort((a, b) => b.kw.length - a.kw.length);
+
+/**
+ * Equipo de un producto por su nombre. `ligas` (opcional) son las categorías
+ * del producto: un equipo de esa misma liga gana a cualquier otro, y si no,
+ * gana la palabra clave más larga. Devuelve el nombre visible o null.
+ */
+function detectTeam(name, ligas) {
+  const n = normTeamText(name);
+  const inLiga = new Set(ligas || []);
+  let best = null;
+  for (const x of TEAM_KEYWORDS) {
+    if (!n.includes(x.kw)) continue;
+    if (inLiga.has(x.tm.l)) return x.tm.d;   // lista ordenada por longitud: el primero de su liga es el mejor
+    if (!best) best = x.tm;
   }
-  return null;
+  return best ? best.d : null;
+}
+// Equipo de un producto teniendo en cuenta su liga (los conjuntos no llevan
+// la liga en cats, sino en yupooCategory).
+function teamOf(p) {
+  return detectTeam(p.nameEn || '', p.yupooCategory ? [...(p.cats || []), p.yupooCategory] : p.cats);
 }
 
 /**
@@ -6179,7 +6364,7 @@ function matchesTalla(p) {
 function matchesFilter(p) {
   const f = activeFilters;
   if (f.teams.size > 0) {
-    const team = detectTeam(p.nameEn);
+    const team = teamOf(p);
     if (!team || !f.teams.has(team)) return false;
   }
   if (f.tipos.size > 0) {
@@ -6282,7 +6467,7 @@ function getProductsForSeasonFilter() {
     if (!matchesTalla(p)) return false;
     const f = activeFilters;
     if (f.teams.size > 0) {
-      const team = detectTeam(p.nameEn);
+      const team = teamOf(p);
       if (!team || !f.teams.has(team)) return false;
     }
     if (f.tipos.size > 0) {
@@ -6364,7 +6549,7 @@ function buildFilterBar() {
   if (!NO_TEAM_CATS.has(activeCat)) {
     const teamCount = new Map();
     for (const p of catProducts) {
-      const tm = detectTeam(p.nameEn);
+      const tm = teamOf(p);
       if (tm) teamCount.set(tm, (teamCount.get(tm) || 0) + 1);
     }
     if (teamCount.size > 0) {
@@ -6748,8 +6933,8 @@ function makeRelevanceComparator(useCountries = false) {
     const seasonB = relevanceSeasonYear(b);
     if (seasonA !== seasonB) return seasonB - seasonA; // temporada más reciente primero
 
-    const teamA = detectTeam(a.nameEn) || '';
-    const teamB = detectTeam(b.nameEn) || '';
+    const teamA = teamOf(a) || '';
+    const teamB = teamOf(b) || '';
     const popA = useCountries ? countryPopularityRank(teamA) : popularityRank(teamA);
     const popB = useCountries ? countryPopularityRank(teamB) : popularityRank(teamB);
     if (popA !== popB) return popA - popB;
@@ -6772,8 +6957,8 @@ const countriesFirstComparator = makeRelevanceComparator(true);
 function getRetroRelevanceItems(filtered) {
   const homePool = filtered.filter(p => homeAwayVariantTier(p.nameEn) === 0);
   const sortedHomes = [...homePool].sort((a, b) => {
-    const teamA = detectTeam(a.nameEn) || '';
-    const teamB = detectTeam(b.nameEn) || '';
+    const teamA = teamOf(a) || '';
+    const teamB = teamOf(b) || '';
     const popA = popularityRank(teamA);
     const popB = popularityRank(teamB);
     if (popA !== popB) return popA - popB;
@@ -6783,7 +6968,7 @@ function getRetroRelevanceItems(filtered) {
   const seenTeams = new Set();
   const picked = [];
   for (const p of sortedHomes) {
-    const team = detectTeam(p.nameEn) || p.id;
+    const team = teamOf(p) || p.id;
     if (seenTeams.has(team)) continue;
     seenTeams.add(team);
     picked.push(p);
@@ -7939,6 +8124,7 @@ const NORMAL_PRICES = {
   nba:         25,
 };
 const NORMAL_JERSEY        = 15;
+const NBA_SHORTS_PRICE_NORMAL = 20; // € finales de los pantalones NBA (modo normal; socio sigue con el precio NBA)
 const NORMAL_RETRO         = 22;
 
 // ── Conjuntos con pantalón: chándals, chaquetas, chaquetas con capucha y
@@ -8062,6 +8248,9 @@ function computeBasePrice(p) {
   // encima, así que se descuentan aquí para que el precio final sea el pactado.
   if (isTrackSet(p)) return socioMode ? (CHANDAL_PRICE_SOCIO - 1) / EUR_RATE : (isChaqueta(p) ? CHAQUETA_PRICE_NORMAL : CHANDAL_PRICE_NORMAL) - 2;
 
+  // ⓪b Pantalón NBA → 20€ finales en modo normal (getBasePrice suma +2€)
+  if (!socioMode && isNbaShort(p)) return NBA_SHORTS_PRICE_NORMAL - 2;
+
   // ① Pantalón corto → precio fijo según versión (sin recargo manga larga)
   if (isShortProduct(p)) {
     if (PLAYER_RE.test(p.nameEn)) return socioMode ? SOCIO_SHORTS_PLAYER : NORMAL_SHORTS_PLAYER;
@@ -8126,7 +8315,7 @@ const PLAYER_VERSION_OVERRIDES = {
 function findPlayerVersionCounterpart(p) {
   const forced = PLAYER_VERSION_OVERRIDES[p.id] && allProducts.find(x => x.id === PLAYER_VERSION_OVERRIDES[p.id]);
   if (forced) return forced;
-  const team = detectTeam(p.nameEn);
+  const team = teamOf(p);
   if (!team) return null;
   const isHome = isMundialHome(p.nameEn);
   const isAway = isMundialAway(p.nameEn);
@@ -8142,7 +8331,7 @@ function findPlayerVersionCounterpart(p) {
   const candidates = allProducts.filter(x =>
     x.id !== p.id &&
     isPlayerVersion(x) &&
-    detectTeam(x.nameEn) === team &&
+    teamOf(x) === team &&
     extractSeason(x.nameEn) === season &&
     (isHome ? isMundialHome(x.nameEn) : isMundialAway(x.nameEn)) &&
     isSpainTwoStar(x) === twoStar &&
@@ -8535,7 +8724,7 @@ function setModalTeamChip(p) {
   if (!chip) return;
   chip.style.display = 'none';
   document.getElementById('modal-content-col').classList.remove('has-team-chip');
-  const team = detectTeam(p.nameEn || '');
+  const team = teamOf(p);
   const theme = team && TEAM_THEMES[team];
   if (!theme) return;
   const cats = p.cats || [];
@@ -9836,6 +10025,7 @@ const COST_USD_CUSTOM      = 3;    // $ extra nombre/dorsal
 const COST_USD_PATCH       = 1;    // $ extra parche
 const COST_USD_NBA         = 18;   // $ NBA
 const COST_USD_SHORTS      = 7;    // $ pantalón corto
+const COST_USD_NBA_SHORTS  = 15;   // $ pantalón NBA
 // Solo para mostrar el coste en € en Modo Superadmin (aproximado). El coste
 // que llega al Sheet usa el cambio real de Apps Script (obtenerCambioUsdEur).
 const COST_FX_REF = 0.86;
@@ -9850,6 +10040,7 @@ function computeSupplierCostUsd(name, cats) {
   if (isChaqueta({ cats })) return CHAQUETA_COST_USD;           // Chaquetas (dongshan)
   if (cats.includes('chandals')) return CHANDAL_COST_USD;       // Chándals (dongshan)
   if (isTrackSet({ cats })) return TRACKSET_COST_USD;           // Resto de conjuntos (dongshan)
+  if (isNbaShort({ nameEn: name, cats })) return COST_USD_NBA_SHORTS;
   if (cats.includes('nba')) return COST_USD_NBA;
   if (isShortProduct({ nameEn: name, cats })) return COST_USD_SHORTS;
   const isRetro = cats.includes('retro') || /\bretro\b/i.test(name);
@@ -10431,7 +10622,10 @@ function memoizeByName(fn) {
     return v;
   };
 }
-detectTeam           = memoizeByName(detectTeam);
+teamOf               = (fn => {               // caché por producto (la liga cuenta)
+  const cache = new WeakMap();
+  return p => { if (!cache.has(p)) cache.set(p, fn(p)); return cache.get(p); };
+})(teamOf);
 homeAwayVariantTier  = memoizeByName(homeAwayVariantTier);
 extractSeason        = memoizeByName(extractSeason);
 

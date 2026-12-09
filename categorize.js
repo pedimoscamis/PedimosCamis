@@ -30,14 +30,15 @@ const CATEGORY_RULES = [
       'manchester united', 'man united', 'man city', 'tottenham', 'spurs',
       'newcastle', 'west ham', 'wolves', 'wolverhampton', 'leicester',
       'fulham', 'aston villa', 'leeds', 'everton', 'brighton',
-      'crystal palace', 'bournemouth', 'nottingham', 'celtic', 'rangers',
+      'crystal palace', 'bournemouth', 'nottingham',
       'sunderland',
     ],
   },
   {
     cat: 'seriea',
     keywords: [
-      'inter milan', 'inter', 'ac milan', 'napoli', 'roma', 'lazio',
+      // Sin 'inter' ni 'roma' sueltos: casaban con "Internacional" y "Romania".
+      'inter milan', 'internazionale', 'ac milan', 'napoli', 'as roma', 'roma ', 'lazio',
       'juventus', 'atalanta', 'fiorentina', 'venezia', 'parma',
     ],
   },
@@ -80,6 +81,7 @@ const CATEGORY_RULES = [
     // Clubes europeos sin liga propia — va ANTES de sudamerica para tener prioridad
     cat: 'europa',
     keywords: [
+      'celtic', 'rangers', 'aberdeen', 'heart of midlothian',   // escoceses: no son Premier
       'aik', 'rosenborg', 'bodøglimt', 'bodo/glimt', 'bodo glimt',
       'red star belgrade', 'red star', 'crvena zvezda',
       'olympiacos', 'galatasaray', 'besiktas', 'fenerbahce',

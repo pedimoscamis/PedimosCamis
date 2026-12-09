@@ -1375,7 +1375,8 @@
     "nameEs": "2026 Guatemala Home Jersey S-4XL",
     "nameEn": "2026 Guatemala Home Jersey S-4XL",
     "cats": [
-      "sudamerica"
+      "sudamerica",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -1403,7 +1404,8 @@
     "nameEs": "2026 Guatemala Away Jersey S-4XL",
     "nameEn": "2026 Guatemala Away Jersey S-4XL",
     "cats": [
-      "sudamerica"
+      "sudamerica",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -2095,7 +2097,7 @@
     "nameEs": "2026 Celtic Travel Black Jersey S-4XL",
     "nameEn": "2026 Celtic Travel Black Jersey S-4XL",
     "cats": [
-      "premier"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -2122,7 +2124,7 @@
     "nameEs": "2026 Celtic Travel Black Jersey Long Sleeve S-4XL",
     "nameEn": "2026 Celtic Travel Black Jersey Long Sleeve S-4XL",
     "cats": [
-      "premier"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -5221,7 +5223,7 @@
     "nameEs": "2026/27 S.C Internacional Home Kid Kits 16-28",
     "nameEn": "2026/27 S.C Internacional Home Kid Kits 16-28",
     "cats": [
-      "seriea",
+      "sudamerica",
       "nuevatemporada",
       "kids"
     ],
@@ -5650,7 +5652,7 @@
     "nameEs": "2025_26 Coritiba Away Jersey S-4XL",
     "nameEn": "2025_26 Coritiba Away Jersey S-4XL",
     "cats": [
-      "laliga"
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -5679,7 +5681,7 @@
     "nameEs": "2025/26 Coritiba Homey Jersey S-4XL",
     "nameEn": "2025/26 Coritiba Homey Jersey S-4XL",
     "cats": [
-      "laliga"
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -7123,9 +7125,9 @@
     "nameEs": "2026/27 Remo Home Womens Jersey S-XXL",
     "nameEn": "2026/27 Remo Home Womens Jersey S-XXL",
     "cats": [
-      "otros",
       "nuevatemporada",
-      "kids"
+      "kids",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -7152,7 +7154,7 @@
     "nameEs": "2026/27 S.C Internacional Home Women's jersey S-XXL",
     "nameEn": "2026/27 S.C Internacional Home Women's jersey S-XXL",
     "cats": [
-      "seriea",
+      "sudamerica",
       "nuevatemporada",
       "women"
     ],
@@ -8250,7 +8252,8 @@
     "nameEs": "Retro 2013/14 FC St. Pauli Away Jersey S-XXL",
     "nameEn": "Retro 2013/14 FC St. Pauli Away Jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "bundesliga"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -8332,7 +8335,8 @@
     "nameEs": "Retro 2005/06 Tigres UANL Second Away Jersey S-XXL",
     "nameEn": "Retro 2005/06 Tigres UANL Second Away Jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -8359,7 +8363,8 @@
     "nameEs": "Retro 2005/06 Tigres UANL Home Jersey S-XXL",
     "nameEn": "Retro 2005/06 Tigres UANL Home Jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -8386,7 +8391,8 @@
     "nameEs": "Retro 2006 Tigres UANL Away Jersey S-XXL",
     "nameEn": "Retro 2006 Tigres UANL Away Jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -8413,7 +8419,8 @@
     "nameEs": "Retro 2001/02 Tigres UANL Away Jersey S-XXL",
     "nameEn": "Retro 2001/02 Tigres UANL Away Jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -8440,7 +8447,8 @@
     "nameEs": "Retro 2006 Tigres UANL Home Jersey S-XXL",
     "nameEn": "Retro 2006 Tigres UANL Home Jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -10549,7 +10557,7 @@
     "nameEs": "2026 Celtic Terrace Icons jersey S-XXL",
     "nameEn": "2026 Celtic Terrace Icons jersey S-XXL",
     "cats": [
-      "premier"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -11528,7 +11536,8 @@
     "nameEs": "Retro 2016/17 Sampdoria home jersey S-XXL",
     "nameEn": "Retro 2016/17 Sampdoria home jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -11555,7 +11564,8 @@
     "nameEs": "Retro 2015/16 Sampdoria home jersey S-XXL",
     "nameEn": "Retro 2015/16 Sampdoria home jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -11582,7 +11592,8 @@
     "nameEs": "Retro 2000/01 Sampdoria home jersey S-XXL",
     "nameEn": "Retro 2000/01 Sampdoria home jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -11637,7 +11648,8 @@
     "nameEs": "Retro OGC Nice 1993/94 Home jersey S-XXL",
     "nameEn": "Retro OGC Nice 1993/94 Home jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "ligue1"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -12029,7 +12041,8 @@
     "nameEs": "Retro 1997/98 Bologna Home jersey S-XXL",
     "nameEn": "Retro 1997/98 Bologna Home jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -12480,7 +12493,8 @@
     "nameEs": "Retro 1995/97 Rosario Central Home Jersey S-XXL",
     "nameEn": "Retro 1995/97 Rosario Central Home Jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -12649,7 +12663,8 @@
     "nameEs": "Retro 1999/2000 Toluca Home Jersey S-XXL",
     "nameEn": "Retro 1999/2000 Toluca Home Jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -13831,9 +13846,9 @@
     "nameEs": "2026/27 Paysandu Home Womens Jersey S-XXL",
     "nameEn": "2026/27 Paysandu Home Womens Jersey S-XXL",
     "cats": [
-      "otros",
       "nuevatemporada",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -13945,7 +13960,8 @@
     "nameEs": "Retro 1998/99 Rosario Central Home Jersey S-XXL",
     "nameEn": "Retro 1998/99 Rosario Central Home Jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -14866,7 +14882,8 @@
     "nameEs": "Retro Cameroon 2002 Away jersey S-XXL",
     "nameEn": "Retro Cameroon 2002 Away jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "selecciones"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -15757,7 +15774,8 @@
     "nameEs": "Retro 1997/98 FC St. Pauli Away Jersey S-XXL",
     "nameEn": "Retro 1997/98 FC St. Pauli Away Jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "bundesliga"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -15867,7 +15885,7 @@
     "nameEs": "2025/26 Dinamo Zagreb Away Jersey S-4XL",
     "nameEn": "2025/26 Dinamo Zagreb Away Jersey S-4XL",
     "cats": [
-      "otros"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -15894,7 +15912,7 @@
     "nameEs": "2025/26 Dinamo Zagreb Home Jersey S-4XL",
     "nameEn": "2025/26 Dinamo Zagreb Home Jersey S-4XL",
     "cats": [
-      "otros"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -16937,9 +16955,9 @@
     "nameEs": "2026/27 Women's Atlético Mineiro Home jersey S-XXL",
     "nameEn": "2026/27 Women's Atlético Mineiro Home jersey S-XXL",
     "cats": [
-      "otros",
       "nuevatemporada",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -21209,7 +21227,7 @@
     "nameEs": "2025/26 Women's Internacional Special Edition Pink Jersey S-XXL",
     "nameEn": "2025/26 Women's Internacional Special Edition Pink Jersey S-XXL",
     "cats": [
-      "seriea",
+      "sudamerica",
       "women"
     ],
     "type": "normal",
@@ -22814,7 +22832,7 @@
     "nameEs": "2025/26 Cultural Leonesa White Jersey S-XXL",
     "nameEn": "2025/26 Cultural Leonesa White Jersey S-XXL",
     "cats": [
-      "laliga"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -22841,7 +22859,7 @@
     "nameEs": "2025/26 Cultural Leonesa Black Jersey S-XXL",
     "nameEn": "2025/26 Cultural Leonesa Black Jersey S-XXL",
     "cats": [
-      "laliga"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -23609,7 +23627,7 @@
     "nameEs": "Women's Football Vest 25/26 Real Madrid Second Away Jersey S-XL",
     "nameEn": "Women's Football Vest 25/26 Real Madrid Second Away Jersey S-XL",
     "cats": [
-      "premier",
+      "laliga",
       "women"
     ],
     "type": "normal",
@@ -25077,7 +25095,8 @@
     "nameEs": "Retro 2011/12 Sassuolo Home jersey S-XXL",
     "nameEn": "Retro 2011/12 Sassuolo Home jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -25104,7 +25123,8 @@
     "nameEs": "Retro 1977/78 OGC Nice Home Jersey Long Sleeve S-XXL",
     "nameEn": "Retro 1977/78 OGC Nice Home Jersey Long Sleeve S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "ligue1"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -25131,7 +25151,8 @@
     "nameEs": "Retro 1977/78 OGC Nice Home Jersey S-XXL",
     "nameEn": "Retro 1977/78 OGC Nice Home Jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "ligue1"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -25458,7 +25479,8 @@
     "nameEs": "Retro 1996/97 Bologna Home jersey S-XXL",
     "nameEn": "Retro 1996/97 Bologna Home jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -26758,8 +26780,8 @@
     "nameEs": "Tunisia 2026 World Cup Second Away Kid Kits 16-28",
     "nameEn": "Tunisia 2026 World Cup Second Away Kid Kits 16-28",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -26788,8 +26810,8 @@
     "nameEs": "Switzerland 2026 World Cup Home Kids Kit 16-28",
     "nameEn": "Switzerland 2026 World Cup Home Kids Kit 16-28",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -27637,8 +27659,8 @@
     "nameEs": "Tunisia 2026 World Cup Away Kid Kits 16-28",
     "nameEn": "Tunisia 2026 World Cup Away Kid Kits 16-28",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -27697,8 +27719,8 @@
     "nameEs": "Saudi Araba 2026 World Cup Home Kids Kit 16-28",
     "nameEn": "Saudi Araba 2026 World Cup Home Kids Kit 16-28",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -27728,7 +27750,8 @@
     "nameEn": "2026 Costa Rica Home Kids Kit 16-28",
     "cats": [
       "sudamerica",
-      "kids"
+      "kids",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -27757,8 +27780,8 @@
     "nameEs": "Austria 2026 World Cup Home Kids Kit 16-28",
     "nameEn": "Austria 2026 World Cup Home Kids Kit 16-28",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -30832,7 +30855,8 @@
     "nameEs": "Retro 1997/98 Wolfsburg Home Jersey S-XXL",
     "nameEn": "Retro 1997/98 Wolfsburg Home Jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "bundesliga"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -30973,7 +30997,8 @@
     "nameEs": "Retro 1993/94 Sampdoria Home Jersey S-XXL",
     "nameEn": "Retro 1993/94 Sampdoria Home Jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -31499,7 +31524,8 @@
     "nameEs": "Retro 1995/96 Borussia Mönchengladbach Away Jersey S-XXL",
     "nameEn": "Retro 1995/96 Borussia Mönchengladbach Away Jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "bundesliga"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -32310,8 +32336,8 @@
     "nameEs": "Tunisia 2026 World Cup Home Kid Kits 16-28",
     "nameEn": "Tunisia 2026 World Cup Home Kid Kits 16-28",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -34054,7 +34080,8 @@
     "nameEs": "Retro 1999/00 FC St. Pauli Home Jersey Long Sleeve S-XXL",
     "nameEn": "Retro 1999/00 FC St. Pauli Home Jersey Long Sleeve S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "bundesliga"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -34081,7 +34108,8 @@
     "nameEs": "Retro 1999/00 FC St. Pauli Home Jersey S-XXL",
     "nameEn": "Retro 1999/00 FC St. Pauli Home Jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "bundesliga"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -35514,7 +35542,8 @@
     "nameEs": "2025/26 Guatemala Second Away Jersey S-XXL",
     "nameEn": "2025/26 Guatemala Second Away Jersey S-XXL",
     "cats": [
-      "sudamerica"
+      "sudamerica",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -35799,7 +35828,8 @@
     "nameEs": "2026 Costa Rica Home Jersey S-XXL",
     "nameEn": "2026 Costa Rica Home Jersey S-XXL",
     "cats": [
-      "sudamerica"
+      "sudamerica",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -36102,7 +36132,7 @@
     "nameEs": "2025/26 Brugge Away Jersey S-4XL",
     "nameEn": "2025/26 Brugge Away Jersey S-4XL",
     "cats": [
-      "otros"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -36131,7 +36161,7 @@
     "nameEs": "2025/26 Brugge Second Away Jersey S-4XL",
     "nameEn": "2025/26 Brugge Second Away Jersey S-4XL",
     "cats": [
-      "otros"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -36218,8 +36248,8 @@
     "nameEs": "Women's 2025/26 Nautico Home Jersey S-XXL",
     "nameEn": "Women's 2025/26 Nautico Home Jersey S-XXL",
     "cats": [
-      "otros",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -36526,7 +36556,8 @@
     "nameEs": "Retro 2008/09 Borussia Mönchengladbach Home Jersey S-XXL",
     "nameEn": "Retro 2008/09 Borussia Mönchengladbach Home Jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "bundesliga"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -36553,7 +36584,8 @@
     "nameEs": "Retro 1995/96 Borussia Mönchengladbach Home Jersey Long Sleeve S-XXL",
     "nameEn": "Retro 1995/96 Borussia Mönchengladbach Home Jersey Long Sleeve S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "bundesliga"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -36580,7 +36612,8 @@
     "nameEs": "Retro 1995/96 Borussia Mönchengladbach Home Jersey S-XXL",
     "nameEn": "Retro 1995/96 Borussia Mönchengladbach Home Jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "bundesliga"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -36859,7 +36892,8 @@
     "nameEs": "Retro 1997/98 FC St. Pauli Home Jersey S-XXL",
     "nameEn": "Retro 1997/98 FC St. Pauli Home Jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "bundesliga"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -36886,7 +36920,8 @@
     "nameEs": "Retro 1997 Poland Home jersey S-XXL",
     "nameEn": "Retro 1997 Poland Home jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "selecciones"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -37355,7 +37390,7 @@
     "nameEs": "25/26 Celtics Special Edition Green jersey player version S-XXL",
     "nameEn": "25/26 Celtics Special Edition Green jersey player version S-XXL",
     "cats": [
-      "premier"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -37767,8 +37802,8 @@
     "nameEs": "Algeria 2026 World Cup Home Kid Kits 16-28",
     "nameEn": "Algeria 2026 World Cup Home Kid Kits 16-28",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -41116,7 +41151,8 @@
     "nameEs": "Retro 1996/97 Borussia Mönchengladbach Home Jersey S-XXL",
     "nameEn": "Retro 1996/97 Borussia Mönchengladbach Home Jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "bundesliga"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -41255,7 +41291,8 @@
     "nameEs": "Retro 1991/92 Sampdoria Home Jersey S-XXL",
     "nameEn": "Retro 1991/92 Sampdoria Home Jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -41282,7 +41319,8 @@
     "nameEs": "Retro 1984/88 Sampdoria Home Jersey S-XXL",
     "nameEn": "Retro 1984/88 Sampdoria Home Jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -42577,7 +42615,7 @@
     "nameEs": "2025/26 Cartagena Home Jersey S-4XL",
     "nameEn": "2025/26 Cartagena Home Jersey S-4XL",
     "cats": [
-      "laliga"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -43228,7 +43266,8 @@
     "nameEn": "Retro 1980/82 Honduras Away Jersey S-XXL",
     "cats": [
       "retro",
-      "sudamerica"
+      "sudamerica",
+      "selecciones"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -43619,7 +43658,8 @@
     "nameEs": "Retro 01/02 Rome home Jersey Long Sleeve S-XXL",
     "nameEn": "Retro 01/02 Rome home Jersey Long Sleeve S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -44679,7 +44719,8 @@
     "nameEs": "Retro 1994/95 Sampdoria Home Jersey S-XXL",
     "nameEn": "Retro 1994/95 Sampdoria Home Jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -44763,7 +44804,7 @@
     "nameEn": "Retro 1984/87 Rangers Home Jersey S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -44930,7 +44971,8 @@
     "nameEs": "Retro Denmark 1986 away jersey S-XXL",
     "nameEn": "Retro Denmark 1986 away jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "selecciones"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -45516,7 +45558,8 @@
     "nameEs": "Retro 1982/83 Aberdeen Home Jersey S-XXL",
     "nameEn": "Retro 1982/83 Aberdeen Home Jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -46187,7 +46230,8 @@
     "nameEs": "Retro 1992/93 Florence home jersey long sleeve S-XXL",
     "nameEn": "Retro 1992/93 Florence home jersey long sleeve S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -47234,8 +47278,8 @@
     "nameEs": "Womens 2025/26 Sporting Recife Away Jersey S-XXL",
     "nameEn": "Womens 2025/26 Sporting Recife Away Jersey S-XXL",
     "cats": [
-      "otros",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -47318,8 +47362,8 @@
     "nameEs": "Womens 2025/26 Sporting Recife Pink Jersey S-XXL",
     "nameEn": "Womens 2025/26 Sporting Recife Pink Jersey S-XXL",
     "cats": [
-      "otros",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -47374,8 +47418,8 @@
     "nameEs": "25/26 Womens Bahia Second Away jersey S-XXL",
     "nameEn": "25/26 Womens Bahia Second Away jersey S-XXL",
     "cats": [
-      "otros",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -47654,7 +47698,8 @@
     "nameEs": "Retro 2012 Poland Home jersey S-XXL",
     "nameEn": "Retro 2012 Poland Home jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "selecciones"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -47681,7 +47726,8 @@
     "nameEs": "Retro 1982 Poland Home jersey S-XXL",
     "nameEn": "Retro 1982 Poland Home jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "selecciones"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -47793,7 +47839,7 @@
     "nameEn": "Retro 1984/86 Celtic away jersey S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -48212,7 +48258,8 @@
     "nameEs": "Retro 95/96 Florence home Jersey S-XXL",
     "nameEn": "Retro 95/96 Florence home Jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -48239,7 +48286,8 @@
     "nameEs": "Retro 92/93 Florence away jersey Long Sleeve S-XXL",
     "nameEn": "Retro 92/93 Florence away jersey Long Sleeve S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -48432,7 +48480,8 @@
     "nameEs": "Retro 1997/98 Pumas UNAM Away Jersey S-XXL",
     "nameEn": "Retro 1997/98 Pumas UNAM Away Jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -48935,7 +48984,8 @@
     "nameEs": "Retro 1998 Florence home jersey Long Sleeve S-XXL",
     "nameEn": "Retro 1998 Florence home jersey Long Sleeve S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -50247,7 +50297,8 @@
     "nameEs": "Retro 1990 Cameroon home jeryey S-XXL",
     "nameEn": "Retro 1990 Cameroon home jeryey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "selecciones"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -50359,7 +50410,7 @@
     "nameEn": "Retro 2006/07 Celtic home Jersey S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -52396,8 +52447,8 @@
     "nameEs": "25/26 Women's Atlético Mineiro Second Away jersey S-XXL",
     "nameEn": "25/26 Women's Atlético Mineiro Second Away jersey S-XXL",
     "cats": [
-      "otros",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -52424,8 +52475,8 @@
     "nameEs": "25/26 Bahia Superman Edition kids kits 16-28",
     "nameEn": "25/26 Bahia Superman Edition kids kits 16-28",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -52540,8 +52591,8 @@
     "nameEs": "Women's 2025/26 Paysandu Second away jersey S-XXL",
     "nameEn": "Women's 2025/26 Paysandu Second away jersey S-XXL",
     "cats": [
-      "otros",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -52597,8 +52648,8 @@
     "nameEs": "Womens 2025/26 Sporting Recife Second Away Jersey S-XXL",
     "nameEn": "Womens 2025/26 Sporting Recife Second Away Jersey S-XXL",
     "cats": [
-      "otros",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -53648,7 +53699,7 @@
     "nameEs": "2025/26 Legia Warszawa Second Away Jersey S-XXL",
     "nameEn": "2025/26 Legia Warszawa Second Away Jersey S-XXL",
     "cats": [
-      "otros"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -54829,7 +54880,8 @@
     "nameEs": "Retro 1989/90 Naples home jersey S-XXL",
     "nameEn": "Retro 1989/90 Naples home jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -56045,7 +56097,7 @@
     "nameEs": "2025/26 Women's Internacional Second Away Jersey S-XXL",
     "nameEn": "2025/26 Women's Internacional Second Away Jersey S-XXL",
     "cats": [
-      "seriea",
+      "sudamerica",
       "women"
     ],
     "type": "normal",
@@ -59608,7 +59660,7 @@
     "nameEs": "2025/26 Algeria Special Edition Black Dragon Jersey Player Version S-XXL",
     "nameEn": "2025/26 Algeria Special Edition Black Dragon Jersey Player Version S-XXL",
     "cats": [
-      "otros"
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -60468,8 +60520,8 @@
     "nameEs": "2025/26 Braga home Kids Kits 16-28",
     "nameEn": "2025/26 Braga home Kids Kits 16-28",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -60528,8 +60580,8 @@
     "nameEs": "2025/26 Vitoria Guimaraes Away Kids kit 16-28",
     "nameEn": "2025/26 Vitoria Guimaraes Away Kids kit 16-28",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -60558,8 +60610,8 @@
     "nameEs": "2025/26 Vitoria Guimaraes Home Kids kit 16-28",
     "nameEn": "2025/26 Vitoria Guimaraes Home Kids kit 16-28",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -61035,7 +61087,7 @@
     "nameEn": "Retro 2002/03 Rangers Home Jersey S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -62090,7 +62142,7 @@
     "nameEn": "Retro 1997/99 Rangers Home Jersey S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -63249,7 +63301,8 @@
     "nameEs": "Retro 1999/2000 Florence away jersey S-XXL",
     "nameEn": "Retro 1999/2000 Florence away jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -63827,9 +63880,9 @@
     "nameEs": "25/26 Women's Atlético Mineiro Limited Edition Black jersey S-XXL",
     "nameEn": "25/26 Women's Atlético Mineiro Limited Edition Black jersey S-XXL",
     "cats": [
-      "otros",
       "women",
-      "kids"
+      "kids",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -63967,8 +64020,8 @@
     "nameEs": "25/26 CD Palestino Special Edition Red Kids Kits 16-28",
     "nameEn": "25/26 CD Palestino Special Edition Red Kids Kits 16-28",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -63992,8 +64045,8 @@
     "nameEs": "25/26 CD Palestino Special Edition Yellow Kids Kits 16-28",
     "nameEn": "25/26 CD Palestino Special Edition Yellow Kids Kits 16-28",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -64017,8 +64070,8 @@
     "nameEs": "25/26 CD Palestino Special Edition Green Kids Kits 16-28",
     "nameEn": "25/26 CD Palestino Special Edition Green Kids Kits 16-28",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -66200,7 +66253,7 @@
     "nameEs": "2025/26 Rangers Away White Jersey S-XXL",
     "nameEn": "2025/26 Rangers Away White Jersey S-XXL",
     "cats": [
-      "premier"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -66227,7 +66280,7 @@
     "nameEs": "2025/26 Rangers Second Away Red Jersey S-XXL",
     "nameEn": "2025/26 Rangers Second Away Red Jersey S-XXL",
     "cats": [
-      "premier"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -66795,7 +66848,7 @@
     "nameEs": "2025/26 Celtic US Pack Full-Button Baseball White jersey S-4XL",
     "nameEn": "2025/26 Celtic US Pack Full-Button Baseball White jersey S-4XL",
     "cats": [
-      "premier"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -66877,8 +66930,8 @@
     "nameEs": "Women's 2025/26 Bahia Superman Blue Jersey S-XXL",
     "nameEn": "Women's 2025/26 Bahia Superman Blue Jersey S-XXL",
     "cats": [
-      "otros",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -69291,7 +69344,7 @@
     "nameEs": "25/26 Celtics Away jersey player version S-XXL",
     "nameEn": "25/26 Celtics Away jersey player version S-XXL",
     "cats": [
-      "premier"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -71003,7 +71056,7 @@
     "nameEs": "25/26 Celtics Second Away jersey player version S-XXL",
     "nameEn": "25/26 Celtics Second Away jersey player version S-XXL",
     "cats": [
-      "premier"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -74397,7 +74450,8 @@
     "nameEs": "Retro 87/88 Naples home jersey Long Sleeve S-XXL",
     "nameEn": "Retro 87/88 Naples home jersey Long Sleeve S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -74571,7 +74625,7 @@
     "nameEs": "2025/26 Women's Internacional Away Jersey S-XXL",
     "nameEn": "2025/26 Women's Internacional Away Jersey S-XXL",
     "cats": [
-      "seriea",
+      "sudamerica",
       "women"
     ],
     "type": "normal",
@@ -74622,8 +74676,8 @@
     "nameEs": "25/26 Women's Atlético Mineiro Away jersey S-XXL",
     "nameEn": "25/26 Women's Atlético Mineiro Away jersey S-XXL",
     "cats": [
-      "otros",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -74646,7 +74700,7 @@
     "nameEn": "Retro 2006 Internacional Away Jersey S-XXL",
     "cats": [
       "retro",
-      "seriea"
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -74674,7 +74728,7 @@
     "nameEn": "Retro 2006 Internacional Home Jersey S-XXL",
     "cats": [
       "retro",
-      "seriea"
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -74701,7 +74755,8 @@
     "nameEs": "Retro 1999/00 Remo Home Jersey S-XXL",
     "nameEn": "Retro 1999/00 Remo Home Jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -74747,7 +74802,7 @@
     "nameEn": "Retro 2006 Internacional Away Jersey Long Sleeve S-XXL",
     "cats": [
       "retro",
-      "seriea"
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -74775,7 +74830,7 @@
     "nameEn": "Retro 2006 Internacional Home Jersey Long Sleeve S-XXL",
     "cats": [
       "retro",
-      "seriea"
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -76399,7 +76454,7 @@
     "nameEs": "25/26 Celtics Goalkeeper yellow jersey S-4XL",
     "nameEn": "25/26 Celtics Goalkeeper yellow jersey S-4XL",
     "cats": [
-      "premier"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -78217,7 +78272,7 @@
     "nameEs": "25/26 Celtics Home jersey player version S-XXL",
     "nameEn": "25/26 Celtics Home jersey player version S-XXL",
     "cats": [
-      "premier"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -78271,8 +78326,8 @@
     "nameEs": "2025/26 Santa Cruz Away Kids Kits 16-28",
     "nameEn": "2025/26 Santa Cruz Away Kids Kits 16-28",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -78421,8 +78476,8 @@
     "nameEs": "Women's 2025/26 Bahia Goalkeeper Black Jersey S-XXL",
     "nameEn": "Women's 2025/26 Bahia Goalkeeper Black Jersey S-XXL",
     "cats": [
-      "otros",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -78444,8 +78499,8 @@
     "nameEs": "Women's 2025/26 Bahia Away Jersey S-XXL",
     "nameEn": "Women's 2025/26 Bahia Away Jersey S-XXL",
     "cats": [
-      "otros",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -79207,8 +79262,8 @@
     "nameEs": "2025/26 Feyenoord Rotterdam Home Kids Kit 16-28",
     "nameEn": "2025/26 Feyenoord Rotterdam Home Kids Kit 16-28",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -79310,8 +79365,8 @@
     "nameEs": "2025/26 Borussia Mönchengladbach Home Kids Kit 16-28",
     "nameEn": "2025/26 Borussia Mönchengladbach Home Kids Kit 16-28",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "bundesliga"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -79419,8 +79474,8 @@
     "nameEs": "2025/26 1. FC Nurnberg 125th Anniversary Kids Kit 16-28",
     "nameEn": "2025/26 1. FC Nurnberg 125th Anniversary Kids Kit 16-28",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "bundesliga"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -82017,7 +82072,8 @@
     "nameEs": "Retro 2008/09 Wolfsburg Home Jersey S-XXL",
     "nameEn": "Retro 2008/09 Wolfsburg Home Jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "bundesliga"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -82039,7 +82095,8 @@
     "nameEs": "Retro 2006/07 Stuttgart Home Jersey S-XXL",
     "nameEn": "Retro 2006/07 Stuttgart Home Jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "bundesliga"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -82061,7 +82118,8 @@
     "nameEs": "Retro 2006/07 Stuttgart Away Jersey S-XXL",
     "nameEn": "Retro 2006/07 Stuttgart Away Jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "bundesliga"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -82196,7 +82254,8 @@
     "nameEs": "Retro 1994 Nigeria home jersey S-XXL",
     "nameEn": "Retro 1994 Nigeria home jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "selecciones"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -82219,7 +82278,7 @@
     "nameEn": "Retro 2000 Romania Home Jersey S-XXL",
     "cats": [
       "retro",
-      "seriea"
+      "selecciones"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -82402,7 +82461,7 @@
     "nameEs": "2025/26 Rangers Home Kids Kit 16-28",
     "nameEn": "2025/26 Rangers Home Kids Kit 16-28",
     "cats": [
-      "premier",
+      "europa",
       "kids"
     ],
     "type": "normal",
@@ -82534,7 +82593,7 @@
     "nameEs": "2025/26 Celtic Home Shorts S-XXL",
     "nameEn": "2025/26 Celtic Home Shorts S-XXL",
     "cats": [
-      "premier"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -83707,7 +83766,8 @@
     "nameEs": "Retro 2020/21 Borussia Mönchengladbach 125th Anniversary Jersey S-XXL",
     "nameEn": "Retro 2020/21 Borussia Mönchengladbach 125th Anniversary Jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "bundesliga"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -84025,7 +84085,7 @@
     "nameEs": "2025/26 Rangers Home Jersey S-XXL",
     "nameEn": "2025/26 Rangers Home Jersey S-XXL",
     "cats": [
-      "premier"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -85047,7 +85107,7 @@
     "nameEs": "2025/26 Celtic Home Kids Kit 16-28",
     "nameEn": "2025/26 Celtic Home Kids Kit 16-28",
     "cats": [
-      "premier",
+      "europa",
       "kids"
     ],
     "type": "normal",
@@ -85298,7 +85358,7 @@
     "nameEs": "2025/26 Aberdeen F.C. Away Jersey S-XXL",
     "nameEn": "2025/26 Aberdeen F.C. Away Jersey S-XXL",
     "cats": [
-      "premier"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -85325,7 +85385,8 @@
     "nameEs": "Retro 1995/96  FC Köln Home Jersey S-XXL",
     "nameEn": "Retro 1995/96  FC Köln Home Jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "bundesliga"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -85398,7 +85459,7 @@
     "nameEs": "2025/26 Club de Cuervos Kings Home Jersey S-XXL",
     "nameEn": "2025/26 Club de Cuervos Kings Home Jersey S-XXL",
     "cats": [
-      "laliga"
+      "otros"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -85425,7 +85486,7 @@
     "nameEs": "2025/26 Olimpo United Kings Home Jersey S-XXL",
     "nameEn": "2025/26 Olimpo United Kings Home Jersey S-XXL",
     "cats": [
-      "laliga"
+      "otros"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -85503,7 +85564,7 @@
     "nameEs": "2025/26 Persas FC Americas Kings Home Jersey S-XXL",
     "nameEn": "2025/26 Persas FC Americas Kings Home Jersey S-XXL",
     "cats": [
-      "laliga"
+      "otros"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -85530,7 +85591,7 @@
     "nameEs": "2025/26 Real Titan Kings Home Jersey S-4XL",
     "nameEn": "2025/26 Real Titan Kings Home Jersey S-4XL",
     "cats": [
-      "laliga"
+      "otros"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -86304,7 +86365,7 @@
     "nameEs": "25/26 Celtics Home jersey S-4XL",
     "nameEn": "25/26 Celtics Home jersey S-4XL",
     "cats": [
-      "premier"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -86380,8 +86441,8 @@
     "nameEs": "25/26 Bahia Away kids kits 16-28",
     "nameEn": "25/26 Bahia Away kids kits 16-28",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -86405,8 +86466,8 @@
     "nameEs": "25/26 Bahia Home kids kits 16-28",
     "nameEn": "25/26 Bahia Home kids kits 16-28",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -86527,7 +86588,8 @@
     "nameEs": "Retro 2002 Senegal Home jersey S-XXL",
     "nameEn": "Retro 2002 Senegal Home jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "selecciones"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -86549,7 +86611,8 @@
     "nameEs": "Retro 2002 Senegal Away jersey S-XXL",
     "nameEn": "Retro 2002 Senegal Away jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "selecciones"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -86571,7 +86634,8 @@
     "nameEs": "Retro 1998 Cameroon home jeryey S-XXL",
     "nameEn": "Retro 1998 Cameroon home jeryey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "selecciones"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -87196,7 +87260,7 @@
     "nameEs": "2025/26 Celtic Special Edition Jersey S-XXL",
     "nameEn": "2025/26 Celtic Special Edition Jersey S-XXL",
     "cats": [
-      "premier"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -87279,7 +87343,7 @@
     "nameEs": "2025/26 Ayr United F.C. Home Jersey S-XXL",
     "nameEn": "2025/26 Ayr United F.C. Home Jersey S-XXL",
     "cats": [
-      "premier"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -89795,8 +89859,8 @@
     "nameEs": "2025/26 Pumas UNAM Home Kids Kit 16-28",
     "nameEn": "2025/26 Pumas UNAM Home Kids Kit 16-28",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -90047,7 +90111,8 @@
     "nameEs": "Retro 83/84 Florence away jersey S-XXL",
     "nameEn": "Retro 83/84 Florence away jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -90147,7 +90212,8 @@
     "nameEs": "Retro 83/84 Florence home jersey S-XXL",
     "nameEn": "Retro 83/84 Florence home jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -91166,7 +91232,7 @@
     "nameEs": "2024/25 Rangers Second Away Jersey S-XXL",
     "nameEn": "2024/25 Rangers Second Away Jersey S-XXL",
     "cats": [
-      "premier"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -91193,7 +91259,7 @@
     "nameEs": "2024/25 Rangers Home Jersey S-4XL",
     "nameEn": "2024/25 Rangers Home Jersey S-4XL",
     "cats": [
-      "premier"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -91222,7 +91288,7 @@
     "nameEs": "2024/25 Rangers 125th Anniversary Edition Jersey S-XXL",
     "nameEn": "2024/25 Rangers 125th Anniversary Edition Jersey S-XXL",
     "cats": [
-      "premier"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -91249,7 +91315,7 @@
     "nameEs": "2025/26 Celtic Away Jersey S-4XL",
     "nameEn": "2025/26 Celtic Away Jersey S-4XL",
     "cats": [
-      "premier"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -91279,7 +91345,7 @@
     "nameEn": "Retro 2006/07 Celtic UEFA Champions League 40th Anniversary Edition Jersey S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -92085,7 +92151,8 @@
     "nameEs": "Retro 90/91 Naples away jersey S-XXL",
     "nameEn": "Retro 90/91 Naples away jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -92505,8 +92572,8 @@
     "nameEs": "2025/26 Tigres UANL Home Kids Kit 16-28",
     "nameEn": "2025/26 Tigres UANL Home Kids Kit 16-28",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -92530,8 +92597,8 @@
     "nameEs": "2025/26 Tigres UANL Away Kids Kit 16-28",
     "nameEn": "2025/26 Tigres UANL Away Kids Kit 16-28",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -92897,7 +92964,7 @@
     "nameEs": "2025/26 Romania Home Jersey S-4XL",
     "nameEn": "2025/26 Romania Home Jersey S-4XL",
     "cats": [
-      "seriea"
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -92978,7 +93045,7 @@
     "nameEn": "Retro 2015/16 Rangers home jersey S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -93176,7 +93243,8 @@
     "nameEs": "2025/26 Guatemala Special Edition White Jersey S-XXL",
     "nameEn": "2025/26 Guatemala Special Edition White Jersey S-XXL",
     "cats": [
-      "sudamerica"
+      "sudamerica",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -94605,7 +94673,8 @@
     "nameEs": "2025/26 Guatemala Home Jersey S-XXL",
     "nameEn": "2025/26 Guatemala Home Jersey S-XXL",
     "cats": [
-      "sudamerica"
+      "sudamerica",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -94627,7 +94696,8 @@
     "nameEs": "2025/26 Guatemala Away Jersey S-XXL",
     "nameEn": "2025/26 Guatemala Away Jersey S-XXL",
     "cats": [
-      "sudamerica"
+      "sudamerica",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -94806,8 +94876,8 @@
     "nameEs": "Womens 2025/26 Sporting Recife Home Jersey S-XXL",
     "nameEn": "Womens 2025/26 Sporting Recife Home Jersey S-XXL",
     "cats": [
-      "otros",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -95486,7 +95556,8 @@
     "nameEs": "25/26 Guatemala Training Blue Jersey S-XXL",
     "nameEn": "25/26 Guatemala Training Blue Jersey S-XXL",
     "cats": [
-      "sudamerica"
+      "sudamerica",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -95508,7 +95579,7 @@
     "nameEs": "25/26 Red Bull Salzburg Beige Jersey S-XXL",
     "nameEn": "25/26 Red Bull Salzburg Beige Jersey S-XXL",
     "cats": [
-      "otros"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -95579,8 +95650,8 @@
     "nameEs": "25/26 Womens Bahia Home Shirt S-XXL",
     "nameEn": "25/26 Womens Bahia Home Shirt S-XXL",
     "cats": [
-      "otros",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -95703,7 +95774,7 @@
     "nameEs": "2025 Ultimate Móstoles Home jersey S-XXL",
     "nameEn": "2025 Ultimate Móstoles Home jersey S-XXL",
     "cats": [
-      "laliga"
+      "otros"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -97150,7 +97221,7 @@
     "nameEs": "25/26 kids Internacional home kits size: 16-28",
     "nameEn": "25/26 kids Internacional home kits size: 16-28",
     "cats": [
-      "seriea",
+      "sudamerica",
       "kids"
     ],
     "type": "normal",
@@ -98252,8 +98323,8 @@
     "nameEs": "Women's 2025/26 Paysandu home jersey S-XXL",
     "nameEn": "Women's 2025/26 Paysandu home jersey S-XXL",
     "cats": [
-      "otros",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -98363,8 +98434,8 @@
     "nameEs": "Womens 2025/26 Bahia Beige Jersey S-XXL",
     "nameEn": "Womens 2025/26 Bahia Beige Jersey S-XXL",
     "cats": [
-      "otros",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -102373,7 +102444,7 @@
     "nameEs": "2025/26 Celtic St. Patrick’s Day Green Jersey S-XXL",
     "nameEn": "2025/26 Celtic St. Patrick’s Day Green Jersey S-XXL",
     "cats": [
-      "premier"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -103361,8 +103432,8 @@
     "nameEs": "Kids 2025/26 Paysandu home jersey 16-28",
     "nameEn": "Kids 2025/26 Paysandu home jersey 16-28",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -104266,8 +104337,8 @@
     "nameEs": "25/26 Women's Atlético Mineiro Home jersey S-XXL",
     "nameEn": "25/26 Women's Atlético Mineiro Home jersey S-XXL",
     "cats": [
-      "otros",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -105015,7 +105086,7 @@
     "nameEs": "25/26 Women's Internacional Home jersey S-XXL",
     "nameEn": "25/26 Women's Internacional Home jersey S-XXL",
     "cats": [
-      "seriea",
+      "sudamerica",
       "women"
     ],
     "type": "normal",
@@ -105909,7 +105980,7 @@
     "nameEs": "2025/26 Ultimate Mostoles Home Jersey S-XXL",
     "nameEn": "2025/26 Ultimate Mostoles Home Jersey S-XXL",
     "cats": [
-      "laliga"
+      "otros"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -106138,7 +106209,7 @@
     "nameEs": "2025/26 Pio FC Especial Jersey S-XXL",
     "nameEn": "2025/26 Pio FC Especial Jersey S-XXL",
     "cats": [
-      "laliga"
+      "otros"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -106190,8 +106261,8 @@
     "nameEs": "2025/26 LA Galaxy Away Kids Kit 16-28",
     "nameEn": "2025/26 LA Galaxy Away Kids Kit 16-28",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -106366,7 +106437,7 @@
     "nameEs": "25/26 Red Bull Salzburg Home Jersey S-XXL",
     "nameEn": "25/26 Red Bull Salzburg Home Jersey S-XXL",
     "cats": [
-      "otros"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -106919,7 +106990,7 @@
     "nameEs": "2025/26 Manchester United Training Jersey Player Version S-XXL",
     "nameEn": "2025/26 Manchester United Training Jersey Player Version S-XXL",
     "cats": [
-      "sudamerica"
+      "premier"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -108442,8 +108513,8 @@
     "nameEs": "2024/25 Club León F.C. Home Kids Kit 16-28",
     "nameEn": "2024/25 Club León F.C. Home Kids Kit 16-28",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -108467,8 +108538,8 @@
     "nameEs": "2024/25 Club León F.C. Away Kids Kit 16-28",
     "nameEn": "2024/25 Club León F.C. Away Kids Kit 16-28",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -110060,7 +110131,8 @@
     "nameEs": "Retro 2003 Paysandu Home Jersey S-4XL",
     "nameEn": "Retro 2003 Paysandu Home Jersey S-4XL",
     "cats": [
-      "retro"
+      "retro",
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -111270,7 +111342,8 @@
     "nameEs": "Retro 1998 Nigeria Away jersey S-XXL",
     "nameEn": "Retro 1998 Nigeria Away jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "selecciones"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -112629,7 +112702,7 @@
     "nameEn": "Retro 1994 Romania Home jersey S-XXL",
     "cats": [
       "retro",
-      "seriea"
+      "selecciones"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -112725,7 +112798,8 @@
     "nameEs": "Retro 94/95 Nigeria home jersey S-XXL",
     "nameEn": "Retro 94/95 Nigeria home jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "selecciones"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -113837,7 +113911,7 @@
     "nameEs": "25/26 Player France goalkeeper jersey S-XXL",
     "nameEn": "25/26 Player France goalkeeper jersey S-XXL",
     "cats": [
-      "laliga"
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -115512,7 +115586,8 @@
     "nameEs": "Retro LA Galaxy 2011/12 Away jersey Long Sleeve S-XXL",
     "nameEn": "Retro LA Galaxy 2011/12 Away jersey Long Sleeve S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -115534,7 +115609,8 @@
     "nameEs": "Retro LA Galaxy 2011/12 Away jersey S-XXL",
     "nameEn": "Retro LA Galaxy 2011/12 Away jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -115967,7 +116043,7 @@
     "nameEs": "2024/25 Malaga Baloncesto Home basketball Jersey S-XXL",
     "nameEn": "2024/25 Malaga Baloncesto Home basketball Jersey S-XXL",
     "cats": [
-      "laliga"
+      "otros"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -115994,8 +116070,8 @@
     "nameEs": "2024/25 Lille OSC Home Jersey Kids Kit Size:16-28",
     "nameEn": "2024/25 Lille OSC Home Jersey Kids Kit Size:16-28",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "ligue1"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -116019,8 +116095,8 @@
     "nameEs": "2024/25 Lille OSC Away Jersey Kids Kit Size:16-28",
     "nameEn": "2024/25 Lille OSC Away Jersey Kids Kit Size:16-28",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "ligue1"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -117264,7 +117340,8 @@
     "nameEs": "Retro 01/02 Tigres UANL Home jersey S-XXL",
     "nameEn": "Retro 01/02 Tigres UANL Home jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -117480,7 +117557,7 @@
     "nameEs": "24/25 Legia Warszawa Home jersey S-XXL",
     "nameEn": "24/25 Legia Warszawa Home jersey S-XXL",
     "cats": [
-      "otros"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -117502,7 +117579,7 @@
     "nameEs": "24/25 Legia Warszawa 3 away S-XXL",
     "nameEn": "24/25 Legia Warszawa 3 away S-XXL",
     "cats": [
-      "otros"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -117637,8 +117714,8 @@
     "nameEs": "24/25 Women Bahia IIII Jersey S-XXL",
     "nameEn": "24/25 Women Bahia IIII Jersey S-XXL",
     "cats": [
-      "otros",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -117869,8 +117946,8 @@
     "nameEs": "2024/25 Women's Bahia II Jersey S-XXL",
     "nameEn": "2024/25 Women's Bahia II Jersey S-XXL",
     "cats": [
-      "otros",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -118042,7 +118119,8 @@
     "nameEs": "Retro 1998 Bahia away jersey S-XXL",
     "nameEn": "Retro 1998 Bahia away jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -118064,7 +118142,8 @@
     "nameEs": "Retro 1996 Bahia home jersey S-XXL",
     "nameEn": "Retro 1996 Bahia home jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -118710,8 +118789,8 @@
     "nameEs": "Women's 2024/25 Paysandu away S-XXL",
     "nameEn": "Women's 2024/25 Paysandu away S-XXL",
     "cats": [
-      "otros",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -118733,8 +118812,8 @@
     "nameEs": "Women's 2024/25 Paysandu home S-XXL",
     "nameEn": "Women's 2024/25 Paysandu home S-XXL",
     "cats": [
-      "otros",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -122632,7 +122711,7 @@
     "nameEn": "Retro 10/12 Celtics Home S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -123279,7 +123358,8 @@
     "nameEs": "Retro 13/14 Bahia Home S-4XL",
     "nameEn": "Retro 13/14 Bahia Home S-4XL",
     "cats": [
-      "retro"
+      "retro",
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -127174,7 +127254,7 @@
     "nameEn": "Retro 98/99 Perugia Home Jersey S-XXL",
     "cats": [
       "retro",
-      "selecciones"
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -127370,8 +127450,8 @@
     "nameEs": "24/25 Kids kit Vitoria Guimaraes Home 16-28",
     "nameEn": "24/25 Kids kit Vitoria Guimaraes Home 16-28",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -127395,8 +127475,8 @@
     "nameEs": "24/25 Kids kit Vitoria Guimaraes Away 16-28",
     "nameEn": "24/25 Kids kit Vitoria Guimaraes Away 16-28",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -132826,8 +132906,8 @@
     "nameEs": "24/25 Sporting Pink October kid kits 16-28",
     "nameEn": "24/25 Sporting Pink October kid kits 16-28",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -133211,7 +133291,7 @@
     "nameEn": "Retro 24/25 Celtic Special Edition Long Sleeves Jersey S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -133238,7 +133318,7 @@
     "nameEs": "24/25 Celtic Special Edition Jersey S-XXL",
     "nameEn": "24/25 Celtic Special Edition Jersey S-XXL",
     "cats": [
-      "premier"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -133477,7 +133557,7 @@
     "nameEs": "24/25 player Celtic third jersey S-XXL",
     "nameEn": "24/25 player Celtic third jersey S-XXL",
     "cats": [
-      "premier"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -136075,8 +136155,8 @@
     "nameEs": "24/25 Womens Flamenco Special Edition Red S-XXL",
     "nameEn": "24/25 Womens Flamenco Special Edition Red S-XXL",
     "cats": [
-      "otros",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -142766,7 +142846,7 @@
     "nameEs": "24/25 Pio FC Kings League Especial Jersey S-XXL",
     "nameEn": "24/25 Pio FC Kings League Especial Jersey S-XXL",
     "cats": [
-      "laliga"
+      "otros"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -143624,8 +143704,8 @@
     "nameEs": "Women's 2024/25 Sporting Recife III Jersey S-XXL",
     "nameEn": "Women's 2024/25 Sporting Recife III Jersey S-XXL",
     "cats": [
-      "otros",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -144269,7 +144349,7 @@
     "nameEs": "2024/25 Saiyans FC Home Jersey S-XXL",
     "nameEn": "2024/25 Saiyans FC Home Jersey S-XXL",
     "cats": [
-      "laliga"
+      "otros"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -144296,7 +144376,7 @@
     "nameEs": "2024/25 Porcinos FC Home Jersey S-XXL",
     "nameEn": "2024/25 Porcinos FC Home Jersey S-XXL",
     "cats": [
-      "laliga"
+      "otros"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -144323,7 +144403,7 @@
     "nameEs": "2024/25 El Barrio Home Jersey S-XXL",
     "nameEn": "2024/25 El Barrio Home Jersey S-XXL",
     "cats": [
-      "laliga"
+      "otros"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -145546,8 +145626,8 @@
     "nameEs": "Kids 2024/25 Bahia III Shirt Sizes 16-28",
     "nameEn": "Kids 2024/25 Bahia III Shirt Sizes 16-28",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -146058,7 +146138,7 @@
     "nameEn": "Retro 93/94 Rangers Away jersey S-2XL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -146180,7 +146260,8 @@
     "nameEs": "Retro 07/08 LA Galaxy Home S-XXL",
     "nameEn": "Retro 07/08 LA Galaxy Home S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -147784,7 +147865,7 @@
     "nameEs": "24/25 Ultimate Mostoles Team Black S-XXL",
     "nameEn": "24/25 Ultimate Mostoles Team Black S-XXL",
     "cats": [
-      "laliga"
+      "otros"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -148060,7 +148141,8 @@
     "nameEs": "Retro 2014 Flamenco Black S-XXXXL",
     "nameEn": "Retro 2014 Flamenco Black S-XXXXL",
     "cats": [
-      "retro"
+      "retro",
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -148556,8 +148638,8 @@
     "nameEs": "24/25 women Santa Cruz Home S-XXL",
     "nameEn": "24/25 women Santa Cruz Home S-XXL",
     "cats": [
-      "otros",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -148625,7 +148707,8 @@
     "nameEs": "Retro 16/17 Paraná commemorative edition black S-XXXXL",
     "nameEn": "Retro 16/17 Paraná commemorative edition black S-XXXXL",
     "cats": [
-      "retro"
+      "retro",
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -148647,7 +148730,8 @@
     "nameEs": "Retro 2018 Athletico Paranaense Home S-XXL",
     "nameEn": "Retro 2018 Athletico Paranaense Home S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -149822,7 +149906,8 @@
     "nameEs": "Retro 2009/10 Flamenco Home S-XXL",
     "nameEn": "Retro 2009/10 Flamenco Home S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -149845,7 +149930,7 @@
     "nameEn": "Retro 2006/07 Celtic away S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -149873,7 +149958,7 @@
     "nameEn": "Retro 1984/86 Celtic Home S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -151078,7 +151163,7 @@
     "nameEs": "24/25 kids Deportivo Universidad Católica Home size：16-28",
     "nameEn": "24/25 kids Deportivo Universidad Católica Home size：16-28",
     "cats": [
-      "laliga",
+      "sudamerica",
       "kids"
     ],
     "type": "normal",
@@ -151108,7 +151193,7 @@
     "nameEs": "24/25 kids Deportivo Universidad Católica away size: 16-28",
     "nameEn": "24/25 kids Deportivo Universidad Católica away size: 16-28",
     "cats": [
-      "laliga",
+      "sudamerica",
       "kids"
     ],
     "type": "normal",
@@ -151255,8 +151340,8 @@
     "nameEs": "24/25 Women Atlético Mineiro third Jersey S-XXL",
     "nameEn": "24/25 Women Atlético Mineiro third Jersey S-XXL",
     "cats": [
-      "otros",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -152164,7 +152249,8 @@
     "nameEs": "Retro 95/96 Florence 2 away size S-XXL",
     "nameEn": "Retro 95/96 Florence 2 away size S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -155712,7 +155798,7 @@
     "nameEs": "FC Zenit Saint Petersburg 2024/25 Away Jersey S-XXL",
     "nameEn": "FC Zenit Saint Petersburg 2024/25 Away Jersey S-XXL",
     "cats": [
-      "otros"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -155778,7 +155864,7 @@
     "nameEs": "FC Zenit Saint Petersburg 2024/25 Home Jersey S-XXL",
     "nameEn": "FC Zenit Saint Petersburg 2024/25 Home Jersey S-XXL",
     "cats": [
-      "otros"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -156249,8 +156335,8 @@
     "nameEs": "24/25 Women Remo Home S-XXL",
     "nameEn": "24/25 Women Remo Home S-XXL",
     "cats": [
-      "otros",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -156731,8 +156817,8 @@
     "nameEs": "24/25 women Vitória Home S-XXL",
     "nameEn": "24/25 women Vitória Home S-XXL",
     "cats": [
-      "otros",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -156800,8 +156886,8 @@
     "nameEs": "23/24 Women Bahia II Away S-XL",
     "nameEn": "23/24 Women Bahia II Away S-XL",
     "cats": [
-      "otros",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -157090,8 +157176,8 @@
     "nameEs": "24/25 women Santa Cruz Away S-XXL",
     "nameEn": "24/25 women Santa Cruz Away S-XXL",
     "cats": [
-      "otros",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -157390,7 +157476,7 @@
     "nameEn": "retro 125th Anniversary  2012/13 Celtic Away Retro S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -157418,7 +157504,7 @@
     "nameEn": "Retro 1987/88 celtics home Long sleeve jersey",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -157445,7 +157531,7 @@
     "nameEs": "Player Edition 2024/25 Celtic Home Jersey S-XXL",
     "nameEn": "Player Edition 2024/25 Celtic Home Jersey S-XXL",
     "cats": [
-      "premier"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -157472,7 +157558,7 @@
     "nameEs": "24/25 Celtics Special Edition Jersey S-XXXXL",
     "nameEn": "24/25 Celtics Special Edition Jersey S-XXXXL",
     "cats": [
-      "premier"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -158254,8 +158340,8 @@
     "nameEs": "24/25 Womens Bahia third Jersey S-XXL",
     "nameEn": "24/25 Womens Bahia third Jersey S-XXL",
     "cats": [
-      "otros",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -158533,8 +158619,8 @@
     "nameEs": "24/25 Women Fortaleza Away Jersey S-XXL",
     "nameEn": "24/25 Women Fortaleza Away Jersey S-XXL",
     "cats": [
-      "otros",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -165337,7 +165423,7 @@
     "nameEs": "24/25 Player Celtic F.C. 2 away S-XXL",
     "nameEn": "24/25 Player Celtic F.C. 2 away S-XXL",
     "cats": [
-      "premier"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -165960,7 +166046,8 @@
     "nameEs": "Retro 16/17 Sport Recife Gold S-4XL",
     "nameEn": "Retro 16/17 Sport Recife Gold S-4XL",
     "cats": [
-      "retro"
+      "retro",
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -166955,7 +167042,8 @@
     "nameEs": "Retro 1996 Bahia away size S-XXL",
     "nameEn": "Retro 1996 Bahia away size S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -167159,7 +167247,8 @@
     "nameEs": "Retro 2011 Corinthian Home Size S-XXL",
     "nameEn": "Retro 2011 Corinthian Home Size S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -168827,8 +168916,8 @@
     "nameEs": "24/25 Women Sporting Recife Home Shirt S-XXL",
     "nameEn": "24/25 Women Sporting Recife Home Shirt S-XXL",
     "cats": [
-      "otros",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -168850,8 +168939,8 @@
     "nameEs": "24/25 Women Sporting Recife Away S-XXL",
     "nameEn": "24/25 Women Sporting Recife Away S-XXL",
     "cats": [
-      "otros",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -168896,8 +168985,8 @@
     "nameEs": "24/25 Women Athlético Paranaense Home S-XXL",
     "nameEn": "24/25 Women Athlético Paranaense Home S-XXL",
     "cats": [
-      "otros",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -168919,8 +169008,8 @@
     "nameEs": "24/25 Women Athletico Paranaense Away S-XXL",
     "nameEn": "24/25 Women Athletico Paranaense Away S-XXL",
     "cats": [
-      "otros",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -169129,7 +169218,7 @@
     "nameEs": "24/25 Scottish League Aladdin away S-XXL",
     "nameEn": "24/25 Scottish League Aladdin away S-XXL",
     "cats": [
-      "premier"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -169432,7 +169521,8 @@
     "nameEs": "Retro 99/00 Tigres UANL Home S-XXL",
     "nameEn": "Retro 99/00 Tigres UANL Home S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -169454,7 +169544,8 @@
     "nameEs": "Retro 99/00 Tigres UANL Away S-XXL",
     "nameEn": "Retro 99/00 Tigres UANL Away S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -169476,7 +169567,8 @@
     "nameEs": "Retro 1997/98 Tigres UANL 2 away S-XXL",
     "nameEn": "Retro 1997/98 Tigres UANL 2 away S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -171881,7 +171973,7 @@
     "nameEs": "Rangers 2024/25 Goalkeeper Kids Kit",
     "nameEn": "Rangers 2024/25 Goalkeeper Kids Kit",
     "cats": [
-      "premier",
+      "europa",
       "kids"
     ],
     "type": "normal",
@@ -171909,8 +172001,8 @@
     "nameEs": "Sport Recife 2024/25 Away Kids Kit",
     "nameEn": "Sport Recife 2024/25 Away Kids Kit",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -172808,8 +172900,8 @@
     "nameEs": "Aberdeen F.C 2024/25 Home Kids Kit",
     "nameEn": "Aberdeen F.C 2024/25 Home Kids Kit",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -173881,7 +173973,7 @@
     "nameEs": "Aberdeen F.C. 2024/25 Home Shorts",
     "nameEn": "Aberdeen F.C. 2024/25 Home Shorts",
     "cats": [
-      "premier"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -173908,7 +174000,7 @@
     "nameEs": "Aberdeen F.C. 2024/25 Home Jersey",
     "nameEn": "Aberdeen F.C. 2024/25 Home Jersey",
     "cats": [
-      "premier"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -174013,8 +174105,8 @@
     "nameEs": "2024/25 Bahia Away Kids Kit 16-28",
     "nameEn": "2024/25 Bahia Away Kids Kit 16-28",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -174038,8 +174130,8 @@
     "nameEs": "Bahia 2024/25 Home Kids Kit",
     "nameEn": "Bahia 2024/25 Home Kids Kit",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -174452,7 +174544,7 @@
     "nameEs": "Rangers 2024/25 Home Kids Kit",
     "nameEn": "Rangers 2024/25 Home Kids Kit",
     "cats": [
-      "premier",
+      "europa",
       "kids"
     ],
     "type": "normal",
@@ -174978,7 +175070,7 @@
     "nameEs": "2024/25 Peluche Caligari Home Jersey SA-XXL",
     "nameEn": "2024/25 Peluche Caligari Home Jersey SA-XXL",
     "cats": [
-      "laliga"
+      "otros"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -175028,7 +175120,8 @@
     "nameEs": "Tigres UANL 1997/98 Home Retro Jersey",
     "nameEn": "Tigres UANL 1997/98 Home Retro Jersey",
     "cats": [
-      "retro"
+      "retro",
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -175245,7 +175338,7 @@
     "nameEs": "Celtic 2024/25 Goalkeeper Kids Kit 16-28",
     "nameEn": "Celtic 2024/25 Goalkeeper Kids Kit 16-28",
     "cats": [
-      "premier",
+      "europa",
       "kids"
     ],
     "type": "normal",
@@ -175751,7 +175844,7 @@
     "nameEn": "Retro 2005/06 Celtic Home Jersey S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -175779,7 +175872,7 @@
     "nameEn": "Retro 2003/04 Celtic Home Jersey S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -175807,7 +175900,7 @@
     "nameEn": "Retro 2001/03 Celtic Home Jersey S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -175835,7 +175928,7 @@
     "nameEn": "Retro 1999/00 Celtic Home Jersey S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -175863,7 +175956,7 @@
     "nameEn": "Retro 98/99 Celtic Away Jersey S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -175891,7 +175984,7 @@
     "nameEn": "Retro 1996/97 Celtic Away Jersey S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -175919,7 +176012,7 @@
     "nameEn": "Retro 1992/93 Celtic AwayJersey S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -175947,7 +176040,7 @@
     "nameEn": "Retro 1987/88 Celtic Home Jersey S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -175975,7 +176068,7 @@
     "nameEn": "Retro 1985/87 Celtic Home Jersey S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -176239,7 +176332,7 @@
     "nameEn": "Retro 1987/90 Rangers Home Jersey S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -176267,7 +176360,7 @@
     "nameEn": "Retro 1990/92 Rangers Away Jersey S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -176295,7 +176388,7 @@
     "nameEn": "Retro 1990/92 Rangers Home Jersey S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -176323,7 +176416,7 @@
     "nameEn": "Retro 1992/94 Rangers Home Jersey S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -176351,7 +176444,7 @@
     "nameEn": "Rangers 1994/95 European Third Retro Jersey",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -176379,7 +176472,7 @@
     "nameEn": "Retro 1997/99 Rangers Away Jersey S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -176407,7 +176500,7 @@
     "nameEn": "Retro 1999/00 Rangers Away Jersey S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -176435,7 +176528,7 @@
     "nameEn": "Retro 1999/01 Rangers Home Jersey S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -177483,7 +177576,7 @@
     "nameEs": "Celtics 2024/25 Pre-match training Jersey S-XXL",
     "nameEn": "Celtics 2024/25 Pre-match training Jersey S-XXL",
     "cats": [
-      "premier"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -179089,7 +179182,8 @@
     "nameEs": "Costa Rica 2024/25 Away Jersey",
     "nameEn": "Costa Rica 2024/25 Away Jersey",
     "cats": [
-      "sudamerica"
+      "sudamerica",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -179332,7 +179426,7 @@
     "nameEn": "Romania 1994 Away Retro Jersey",
     "cats": [
       "retro",
-      "seriea"
+      "selecciones"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -179624,7 +179718,7 @@
     "nameEs": "Rangers 2024/25 Away Jersey S-XXL",
     "nameEn": "Rangers 2024/25 Away Jersey S-XXL",
     "cats": [
-      "premier"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -179775,7 +179869,7 @@
     "nameEn": "Retro 1994/96 Rangers Home Jersey S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -179874,7 +179968,8 @@
     "nameEs": "Retro 1969/70 Cagliari Championship Edition Jersey S-XL",
     "nameEn": "Retro 1969/70 Cagliari Championship Edition Jersey S-XL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -180122,8 +180217,8 @@
     "nameEs": "Atlanta United 2024/25 Away Kids Kit Size:16-28",
     "nameEn": "Atlanta United 2024/25 Away Kids Kit Size:16-28",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -180218,7 +180313,7 @@
     "nameEs": "Celtic 2024/25 Home Kids Kit",
     "nameEn": "Celtic 2024/25 Home Kids Kit",
     "cats": [
-      "premier",
+      "europa",
       "kids"
     ],
     "type": "normal",
@@ -183072,7 +183167,7 @@
     "nameEs": "Celtic 2024/25 Away Jersey S-XXXXL",
     "nameEn": "Celtic 2024/25 Away Jersey S-XXXXL",
     "cats": [
-      "premier"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -183099,7 +183194,7 @@
     "nameEs": "Aberdeen F.C. 2024/25 Away Jersey S-XXL",
     "nameEn": "Aberdeen F.C. 2024/25 Away Jersey S-XXL",
     "cats": [
-      "premier"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -183262,7 +183357,7 @@
     "nameEs": "Celtic 2024/25 Away Kids Kit",
     "nameEn": "Celtic 2024/25 Away Kids Kit",
     "cats": [
-      "premier",
+      "europa",
       "kids"
     ],
     "type": "normal",
@@ -183412,7 +183507,7 @@
     "nameEs": "GNK Dinamo Zagreb 2024/25 Home Jersey S-XXL",
     "nameEn": "GNK Dinamo Zagreb 2024/25 Home Jersey S-XXL",
     "cats": [
-      "otros"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -184863,7 +184958,7 @@
     "nameEs": "XBuyer Team 2024/25 Jersey S-XXL",
     "nameEn": "XBuyer Team 2024/25 Jersey S-XXL",
     "cats": [
-      "laliga"
+      "otros"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -185699,7 +185794,7 @@
     "nameEs": "Portsmouth F.C. 2024/25 Home Jersey S-XXL",
     "nameEn": "Portsmouth F.C. 2024/25 Home Jersey S-XXL",
     "cats": [
-      "otros"
+      "premier"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -185721,7 +185816,7 @@
     "nameEs": "Portsmouth F.C. 2024/25 Away Jersey S-XXL",
     "nameEn": "Portsmouth F.C. 2024/25 Away Jersey S-XXL",
     "cats": [
-      "otros"
+      "premier"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -185924,7 +186019,7 @@
     "nameEs": "Real Club Recreativo de Huelva 2024/25 Home Jersey S-XXL",
     "nameEn": "Real Club Recreativo de Huelva 2024/25 Home Jersey S-XXL",
     "cats": [
-      "laliga"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -186971,8 +187066,8 @@
     "nameEs": "24/25 Bahia Home S-XXL",
     "nameEn": "24/25 Bahia Home S-XXL",
     "cats": [
-      "otros",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -187148,7 +187243,7 @@
     "nameEs": "24/25 Women's Internacional Home S-XXL",
     "nameEn": "24/25 Women's Internacional Home S-XXL",
     "cats": [
-      "seriea",
+      "sudamerica",
       "women"
     ],
     "type": "normal",
@@ -187176,7 +187271,7 @@
     "nameEs": "24/25 kids Internacional home size: 16-28",
     "nameEn": "24/25 kids Internacional home size: 16-28",
     "cats": [
-      "seriea",
+      "sudamerica",
       "kids"
     ],
     "type": "normal",
@@ -187322,7 +187417,7 @@
     "nameEs": "23/24 Women's Internacional Home S-XXL",
     "nameEn": "23/24 Women's Internacional Home S-XXL",
     "cats": [
-      "seriea",
+      "sudamerica",
       "women"
     ],
     "type": "normal",
@@ -188086,7 +188181,7 @@
     "nameEs": "Romania 2024/25 Euro Home Jersey",
     "nameEn": "Romania 2024/25 Euro Home Jersey",
     "cats": [
-      "seriea"
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -189348,8 +189443,8 @@
     "nameEs": "Switzerland 2024/25 Euro Home Kids Kit",
     "nameEn": "Switzerland 2024/25 Euro Home Kids Kit",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -189463,8 +189558,8 @@
     "nameEs": "Denmark 2024/25 Euro Home Kids Kit",
     "nameEn": "Denmark 2024/25 Euro Home Kids Kit",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -189486,8 +189581,8 @@
     "nameEs": "Denmark 2024/25 Euro Away Kids Kit",
     "nameEn": "Denmark 2024/25 Euro Away Kids Kit",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -190253,8 +190348,8 @@
     "nameEs": "Poland 2024/25 Euro Away Kids Kit",
     "nameEn": "Poland 2024/25 Euro Away Kids Kit",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -190276,8 +190371,8 @@
     "nameEs": "Poland 2024/25 Euro Home Kids Kit",
     "nameEn": "Poland 2024/25 Euro Home Kids Kit",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -193088,8 +193183,8 @@
     "nameEs": "23/24 Kids Florence home size: 16-28",
     "nameEn": "23/24 Kids Florence home size: 16-28",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "seriea"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -194048,7 +194143,8 @@
     "nameEs": "Retro 95/96 Florence away S-XXL",
     "nameEn": "Retro 95/96 Florence away S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -194070,7 +194166,8 @@
     "nameEs": "Retro 99/00 Florence home S-XXL",
     "nameEn": "Retro 99/00 Florence home S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -194092,7 +194189,8 @@
     "nameEs": "Retro 1998 Florence away S-XXL",
     "nameEn": "Retro 1998 Florence away S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -194713,7 +194811,8 @@
     "nameEs": "2022 United States World Cup jersey home S-XXXL",
     "nameEn": "2022 United States World Cup jersey home S-XXXL",
     "cats": [
-      "sudamerica"
+      "sudamerica",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -194967,7 +195066,8 @@
     "nameEs": "2023 Long Sleeve Goalkeeper Argentina Black S-XXL",
     "nameEn": "2023 Long Sleeve Goalkeeper Argentina Black S-XXL",
     "cats": [
-      "sudamerica"
+      "sudamerica",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -194989,7 +195089,8 @@
     "nameEs": "2023 Goalkeeper Argentina Black S-XXL",
     "nameEn": "2023 Goalkeeper Argentina Black S-XXL",
     "cats": [
-      "sudamerica"
+      "sudamerica",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -195033,7 +195134,8 @@
     "nameEs": "2023 Vest Argentina Training Wear Blue S-4XL",
     "nameEn": "2023 Vest Argentina Training Wear Blue S-4XL",
     "cats": [
-      "sudamerica"
+      "sudamerica",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -195057,7 +195159,8 @@
     "nameEs": "2023 Argentina training uniform blue S-4XL",
     "nameEn": "2023 Argentina training uniform blue S-4XL",
     "cats": [
-      "sudamerica"
+      "sudamerica",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -195081,7 +195184,8 @@
     "nameEs": "2023 Argentina Special Edition S-4XL",
     "nameEn": "2023 Argentina Special Edition S-4XL",
     "cats": [
-      "sudamerica"
+      "sudamerica",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -195105,7 +195209,8 @@
     "nameEs": "2023 polo Argentina black S-XXL",
     "nameEn": "2023 polo Argentina black S-XXL",
     "cats": [
-      "sudamerica"
+      "sudamerica",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -195127,7 +195232,8 @@
     "nameEs": "2023 Goalkeeper Argentina Red S-XXL",
     "nameEn": "2023 Goalkeeper Argentina Red S-XXL",
     "cats": [
-      "sudamerica"
+      "sudamerica",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -195149,7 +195255,8 @@
     "nameEs": "2023 Argentina 3 Star Goalkeeper Green S-XXL",
     "nameEn": "2023 Argentina 3 Star Goalkeeper Green S-XXL",
     "cats": [
-      "sudamerica"
+      "sudamerica",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -195171,7 +195278,8 @@
     "nameEs": "2022 Argentina 3 Star Shorts Black S-XXL",
     "nameEn": "2022 Argentina 3 Star Shorts Black S-XXL",
     "cats": [
-      "sudamerica"
+      "sudamerica",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -195193,7 +195301,8 @@
     "nameEs": "2022 Argentina 3 Star Shorts White S-XXL",
     "nameEn": "2022 Argentina 3 Star Shorts White S-XXL",
     "cats": [
-      "sudamerica"
+      "sudamerica",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -195215,7 +195324,8 @@
     "nameEs": "2022 Argentina 3-Star Shorts Away S-XXL",
     "nameEn": "2022 Argentina 3-Star Shorts Away S-XXL",
     "cats": [
-      "sudamerica"
+      "sudamerica",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -195237,7 +195347,8 @@
     "nameEs": "2023 Argentina Champion Commemorative Edition S-XXL",
     "nameEn": "2023 Argentina Champion Commemorative Edition S-XXL",
     "cats": [
-      "sudamerica"
+      "sudamerica",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -195259,7 +195370,8 @@
     "nameEs": "Argentina Vest Training Suit Black S-XXL",
     "nameEn": "Argentina Vest Training Suit Black S-XXL",
     "cats": [
-      "sudamerica"
+      "sudamerica",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -195281,7 +195393,8 @@
     "nameEs": "Argentina Training Suit Black S-XXL",
     "nameEn": "Argentina Training Suit Black S-XXL",
     "cats": [
-      "sudamerica"
+      "sudamerica",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -195303,7 +195416,8 @@
     "nameEs": "2021 Argentina Golden X Memorial S-XXL",
     "nameEn": "2021 Argentina Golden X Memorial S-XXL",
     "cats": [
-      "sudamerica"
+      "sudamerica",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -195325,7 +195439,8 @@
     "nameEs": "2021 Argentina Commemorative Edition White Blue S-XXL",
     "nameEn": "2021 Argentina Commemorative Edition White Blue S-XXL",
     "cats": [
-      "sudamerica"
+      "sudamerica",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -195347,7 +195462,8 @@
     "nameEs": "2020 Argentina home S-XXL",
     "nameEn": "2020 Argentina home S-XXL",
     "cats": [
-      "sudamerica"
+      "sudamerica",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -195369,7 +195485,8 @@
     "nameEs": "2020 Argentina away S-XXXL",
     "nameEn": "2020 Argentina away S-XXXL",
     "cats": [
-      "sudamerica"
+      "sudamerica",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -197113,7 +197230,7 @@
     "nameEs": "23/24 Shorts Ajax Away S-XXL",
     "nameEn": "23/24 Shorts Ajax Away S-XXL",
     "cats": [
-      "bundesliga"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -197216,7 +197333,7 @@
     "nameEs": "23/24 RB Salzburg Special Edition S-XXL",
     "nameEn": "23/24 RB Salzburg Special Edition S-XXL",
     "cats": [
-      "bundesliga"
+      "europa"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -197449,7 +197566,7 @@
     "nameEs": "23/24 New York Red Bull away S-4XL",
     "nameEn": "23/24 New York Red Bull away S-4XL",
     "cats": [
-      "bundesliga"
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -198774,7 +198891,7 @@
     "nameEs": "23/24 Shorts Palmeiras Home S-XXL",
     "nameEn": "23/24 Shorts Palmeiras Home S-XXL",
     "cats": [
-      "ligue1"
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -199934,8 +200051,8 @@
     "nameEs": "24/25 kids Atlético Mineiro home size: 16-28",
     "nameEn": "24/25 kids Atlético Mineiro home size: 16-28",
     "cats": [
-      "otros",
-      "kids"
+      "kids",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -199959,8 +200076,8 @@
     "nameEs": "24/25 Women's Atlético Mineiro Home S-XXL",
     "nameEn": "24/25 Women's Atlético Mineiro Home S-XXL",
     "cats": [
-      "otros",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -200074,8 +200191,8 @@
     "nameEs": "23/24 Atlético Mineiro third away S-4XL",
     "nameEn": "23/24 Atlético Mineiro third away S-4XL",
     "cats": [
-      "otros",
-      "women"
+      "women",
+      "sudamerica"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -210334,7 +210451,8 @@
     "nameEs": "Retro Denmark 1988 Away jersey S-XXL",
     "nameEn": "Retro Denmark 1988 Away jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "selecciones"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -210659,7 +210777,8 @@
     "nameEs": "Retro 1988 Denmark Home jersey S-XXL",
     "nameEn": "Retro 1988 Denmark Home jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "selecciones"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -210992,7 +211111,8 @@
     "nameEs": "Retro Türkiye 1996 Away S-XXL",
     "nameEn": "Retro Türkiye 1996 Away S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "selecciones"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -211014,7 +211134,8 @@
     "nameEs": "Retro Türkiye 1996 Home S-XXL",
     "nameEn": "Retro Türkiye 1996 Home S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "selecciones"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -211323,7 +211444,7 @@
     "nameEn": "Retro 95/97 Celtics Home S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -212507,7 +212628,7 @@
     "nameEn": "Retro Deportivo Universidad Católica 1998 home S-XXL",
     "cats": [
       "retro",
-      "laliga"
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -212901,7 +213022,7 @@
     "nameEn": "Retro 89/91 Celtic Home S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -214826,7 +214947,7 @@
     "nameEn": "Retro 88/90 Celtics Homle S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -215164,7 +215285,8 @@
     "nameEs": "Retro Blackburn 94/95 Home S-XXL",
     "nameEn": "Retro Blackburn 94/95 Home S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "premier"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -217170,7 +217292,7 @@
     "nameEn": "Retro Long Sleeve Parana 100th Anniversary Home S-XXL",
     "cats": [
       "retro",
-      "laliga"
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -217750,7 +217872,8 @@
     "nameEs": "Retro1998 Bahia White S-XXL",
     "nameEn": "Retro1998 Bahia White S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -217915,7 +218038,8 @@
     "nameEs": "Retro 05/06 Rome home S-XXL",
     "nameEn": "Retro 05/06 Rome home S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -219282,7 +219406,7 @@
     "nameEn": "Retro 80/81 Celtics home S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -219310,7 +219434,7 @@
     "nameEn": "Retro 1998 Long Sleeve Deportivo Universidad Católica home S-XXL",
     "cats": [
       "retro",
-      "laliga"
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -219338,7 +219462,7 @@
     "nameEn": "Retro 1998 Long Sleeve Deportivo Universidad Católica Third away S-XXL",
     "cats": [
       "retro",
-      "laliga"
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -219412,7 +219536,7 @@
     "nameEn": "Retro 1996 Long Sleeve Deportivo Universidad Católica Third away S-XXL",
     "cats": [
       "retro",
-      "laliga"
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -219523,7 +219647,8 @@
     "nameEs": "Retro 93/95 FC Girondins de Bordeaux home S-XXL",
     "nameEn": "Retro 93/95 FC Girondins de Bordeaux home S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "ligue1"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -219973,7 +220098,7 @@
     "nameEn": "Retro 1984 Deportivo Universidad Católica home S-XXL",
     "cats": [
       "retro",
-      "laliga"
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -220084,7 +220209,8 @@
     "nameEs": "Retro LA Galaxy 2012 HOME S-XXL",
     "nameEn": "Retro LA Galaxy 2012 HOME S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -220394,7 +220520,8 @@
     "nameEs": "Retro 1994 Nigeria away jersey S-XXL",
     "nameEn": "Retro 1994 Nigeria away jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "selecciones"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -220723,7 +220850,7 @@
     "nameEn": "Retro 1996 Deportivo Universidad Católica Third away S-XXL",
     "cats": [
       "retro",
-      "laliga"
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -220751,7 +220878,7 @@
     "nameEn": "Retro 1998 Deportivo Universidad Católica Third away S-XXL",
     "cats": [
       "retro",
-      "laliga"
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -220939,7 +221066,8 @@
     "nameEs": "Retro 97/98 Florence home S-XXL",
     "nameEn": "Retro 97/98 Florence home S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -220961,7 +221089,8 @@
     "nameEs": "Retro 91/93 Naples home jersey S-XXL",
     "nameEn": "Retro 91/93 Naples home jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -221141,7 +221270,8 @@
     "nameEs": "Retro 96/98 Nigeria away jersey S-XXL",
     "nameEn": "Retro 96/98 Nigeria away jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "selecciones"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -223613,7 +223743,7 @@
     "nameEn": "Retro 82/83 Rangers away S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -223715,7 +223845,7 @@
     "nameEn": "Retro 08/09 Rangers home S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -223770,7 +223900,8 @@
     "nameEs": "Retro Tigres UANL 99/00 home S-XXL",
     "nameEn": "Retro Tigres UANL 99/00 home S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "sudamerica"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -223877,7 +224008,7 @@
     "nameEn": "Retro 82/83 Rangers home S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -224053,7 +224184,7 @@
     "nameEn": "Retro 1994 Rangers away S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -224081,7 +224212,7 @@
     "nameEn": "Retro 87/88 Rangers away S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -224205,7 +224336,8 @@
     "nameEs": "Retro 95/96 Florence home S-XXL",
     "nameEn": "Retro 95/96 Florence home S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -224251,7 +224383,7 @@
     "nameEn": "Retro 1980 Celtics home S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -224362,7 +224494,8 @@
     "nameEs": "Retro Denmark 1986 home jersey S-XXL",
     "nameEn": "Retro Denmark 1986 home jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "selecciones"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -225106,7 +225239,8 @@
     "nameEs": "Retro Nigeria 1998 home S-XXL",
     "nameEn": "Retro Nigeria 1998 home S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "selecciones"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -225128,7 +225262,8 @@
     "nameEs": "Retro shorts Florence 98/99 home blue S-XXL",
     "nameEn": "Retro shorts Florence 98/99 home blue S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -225666,7 +225801,7 @@
     "nameEn": "Retro 84/86 Celtic home S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -225800,7 +225935,8 @@
     "nameEs": "Retro 87/88 Naples home jersey S-XXL",
     "nameEn": "Retro 87/88 Naples home jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -225896,7 +226032,8 @@
     "nameEs": "Retro 87/88 Naples away jersey S-XXL",
     "nameEn": "Retro 87/88 Naples away jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -225918,7 +226055,8 @@
     "nameEs": "Retro 88/89 Naples away jersey S-XXL",
     "nameEn": "Retro 88/89 Naples away jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -225940,7 +226078,8 @@
     "nameEs": "Retro 88/89 Naples home jersey S-XXL",
     "nameEn": "Retro 88/89 Naples home jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -225962,7 +226101,8 @@
     "nameEs": "Retro 86/87 Naples home jersey S-XXL",
     "nameEn": "Retro 86/87 Naples home jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -225984,7 +226124,8 @@
     "nameEs": "Retro 90/91 Naples home jersey S-XXL",
     "nameEn": "Retro 90/91 Naples home jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -226113,7 +226254,8 @@
     "nameEs": "Retro 89/90 Florence home S-XXL",
     "nameEn": "Retro 89/90 Florence home S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -226413,7 +226555,7 @@
     "nameEn": "Retro 93-94 Rangers Away S-2XL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -226441,7 +226583,7 @@
     "nameEn": "Retro 94-95 Rangers Away S-2XL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -226665,7 +226807,7 @@
     "nameEn": "Retro 93/95 Celtic home S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -226692,7 +226834,8 @@
     "nameEs": "Retro 1996 Nigeria home jersey S-XXL",
     "nameEn": "Retro 1996 Nigeria home jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "selecciones"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -226738,7 +226881,7 @@
     "nameEn": "Retro 91/92 Celtic home S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -226973,7 +227116,7 @@
     "nameEn": "Retro 94/96 Celtics away S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -227001,7 +227144,7 @@
     "nameEn": "Retro 95/96 Rangers Red and White S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -227205,7 +227348,7 @@
     "nameEn": "Retro 96/97 Rangers home S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -227751,7 +227894,8 @@
     "nameEs": "Retro 92/93 Florence away jersey S-XXL",
     "nameEn": "Retro 92/93 Florence away jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -227773,7 +227917,8 @@
     "nameEs": "Retro 92/93 Florence home jersey S-XXL",
     "nameEn": "Retro 92/93 Florence home jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -228929,7 +229074,7 @@
     "nameEn": "Retro 91/92 Celtics away S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -229013,7 +229158,7 @@
     "nameEn": "Retro 98/99 Celtic home S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -230904,7 +231049,8 @@
     "nameEs": "Retro 01/02 Rome home Jersey S-XXL",
     "nameEn": "Retro 01/02 Rome home Jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -230926,7 +231072,8 @@
     "nameEs": "Retro 1998 Florence home jersey S-XXL",
     "nameEn": "Retro 1998 Florence home jersey S-XXL",
     "cats": [
-      "retro"
+      "retro",
+      "seriea"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -255703,7 +255850,7 @@
     "nameEs": "2026/27 Celtic Home Jersey S-4XL",
     "nameEn": "2026/27 Celtic Home Jersey S-4XL",
     "cats": [
-      "premier",
+      "europa",
       "nuevatemporada"
     ],
     "type": "normal",
@@ -255734,7 +255881,7 @@
     "nameEn": "Retro 1993/94 Aberdeen Away Jersey S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -255762,7 +255909,7 @@
     "nameEn": "Retro 1987/90 Aberdeen Home Jersey S-XXL",
     "cats": [
       "retro",
-      "premier"
+      "europa"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -255789,7 +255936,7 @@
     "nameEs": "2026/27 Rangers Away Kid Kits 16-28",
     "nameEn": "2026/27 Rangers Away Kid Kits 16-28",
     "cats": [
-      "premier",
+      "europa",
       "nuevatemporada",
       "kids"
     ],
@@ -255819,7 +255966,7 @@
     "nameEs": "2026/27 Celtic Home Kids Kits 16-28",
     "nameEn": "2026/27 Celtic Home Kids Kits 16-28",
     "cats": [
-      "premier",
+      "europa",
       "nuevatemporada",
       "kids"
     ],
@@ -255849,7 +255996,7 @@
     "nameEs": "2026/27 Rangers Away Jersey S-4XL",
     "nameEn": "2026/27 Rangers Away Jersey S-4XL",
     "cats": [
-      "premier",
+      "europa",
       "nuevatemporada"
     ],
     "type": "normal",
@@ -255879,7 +256026,7 @@
     "nameEs": "2026/27 Heart of Midlothian Home Jersey S-4XL",
     "nameEn": "2026/27 Heart of Midlothian Home Jersey S-4XL",
     "cats": [
-      "premier",
+      "europa",
       "nuevatemporada"
     ],
     "type": "normal",
@@ -261053,7 +261200,8 @@
     "nameEn": "2026 Costa Rica Away Kid Kits 16-28",
     "cats": [
       "sudamerica",
-      "kids"
+      "kids",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -262616,7 +262764,8 @@
     "nameEs": "2026 Honduras Away Jersey S-XXL",
     "nameEn": "2026 Honduras Away Jersey S-XXL",
     "cats": [
-      "sudamerica"
+      "sudamerica",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -263012,7 +263161,8 @@
     "nameEs": "2026 Costa Rica Away Jersey S-4XL",
     "nameEn": "2026 Costa Rica Away Jersey S-4XL",
     "cats": [
-      "sudamerica"
+      "sudamerica",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -263172,7 +263322,8 @@
     "nameEs": "2026 Guatemala Special Edition Jersey S-XXL",
     "nameEn": "2026 Guatemala Special Edition Jersey S-XXL",
     "cats": [
-      "sudamerica"
+      "sudamerica",
+      "selecciones"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -271337,7 +271488,7 @@
     "nameEs": "2025/26 Malaga Baloncesto Home basketball Jersey S-XXL",
     "nameEn": "2025/26 Malaga Baloncesto Home basketball Jersey S-XXL",
     "cats": [
-      "laliga"
+      "otros"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -273845,7 +273996,7 @@
     "nameEs": "2026/27 Rangers Home Kid Kits 16-28",
     "nameEn": "2026/27 Rangers Home Kid Kits 16-28",
     "cats": [
-      "premier",
+      "europa",
       "nuevatemporada",
       "kids"
     ],
@@ -273871,7 +274022,7 @@
     "nameEs": "2026/27 Celtic Second Away Kids Kits 16-28",
     "nameEn": "2026/27 Celtic Second Away Kids Kits 16-28",
     "cats": [
-      "premier",
+      "europa",
       "nuevatemporada",
       "kids"
     ],
@@ -273897,7 +274048,7 @@
     "nameEs": "2026/27 Rangers Second Away Jersey S-4XL",
     "nameEn": "2026/27 Rangers Second Away Jersey S-4XL",
     "cats": [
-      "premier",
+      "europa",
       "nuevatemporada"
     ],
     "type": "normal",
@@ -273922,7 +274073,7 @@
     "nameEs": "2026/27 Rangers Home Jersey S-4XL",
     "nameEn": "2026/27 Rangers Home Jersey S-4XL",
     "cats": [
-      "premier",
+      "europa",
       "nuevatemporada"
     ],
     "type": "normal",
@@ -273947,7 +274098,7 @@
     "nameEs": "2026/27 Celtic Second Away Jersey S-4XL",
     "nameEn": "2026/27 Celtic Second Away Jersey S-4XL",
     "cats": [
-      "premier",
+      "europa",
       "nuevatemporada"
     ],
     "type": "normal",
@@ -275091,7 +275242,7 @@
     "nameEs": "2026/27 Celtic Away Jersey S-4XL",
     "nameEn": "2026/27 Celtic Away Jersey S-4XL",
     "cats": [
-      "premier",
+      "europa",
       "nuevatemporada"
     ],
     "type": "normal",
@@ -276434,7 +276585,7 @@
     "nameEs": "Internacional Visitante 26/27",
     "nameEn": "Internacional Away 26/27",
     "cats": [
-      "seriea",
+      "sudamerica",
       "nuevatemporada"
     ],
     "type": "normal",
@@ -276462,7 +276613,7 @@
     "nameEs": "Internacional Local 26/27",
     "nameEn": "Internacional Home 26/27",
     "cats": [
-      "seriea",
+      "sudamerica",
       "nuevatemporada"
     ],
     "type": "normal",
