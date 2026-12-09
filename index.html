@@ -373,26 +373,71 @@
       padding: 8px 10px; background: rgba(255,255,255,.04);
       border-radius: 6px; line-height: 1.4;
     }
-    #shipping-upsell {
+    /* ─── Barra de escalones: descuento por cantidad + envío gratis ─── */
+    .tier-box {
       display: none;
-      margin-top: 10px;
-      margin-bottom: 16px;
-      padding: 10px 13px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, rgba(56,189,148,.13), rgba(56,142,189,.10));
-      border: 1px solid rgba(56,189,148,.35);
-      font-size: 12px; line-height: 1.5; color: #a8f0d8;
-      display: none;
+      margin: 10px 0 16px;
+      padding: 13px 14px 12px;
+      border-radius: 12px;
+      background:
+        radial-gradient(120% 140% at 0% 0%, rgba(56,189,148,.20), transparent 55%),
+        linear-gradient(135deg, rgba(56,189,148,.10), rgba(56,142,189,.08));
+      border: 1px solid rgba(56,189,148,.38);
+      color: #c9f5e6; font-size: 13px; line-height: 1.45;
     }
-    #shipping-upsell strong { color: #56e0b0; font-weight: 700; }
-    #shipping-upsell .upsell-bar-wrap {
-      margin-top: 7px; background: rgba(255,255,255,.08);
-      border-radius: 99px; height: 5px; overflow: hidden;
+    .tier-box strong { color: #6ff0c1; font-weight: 800; }
+    .tier-head { font-weight: 600; }
+    .tier-sub { margin-top: 3px; font-size: 12px; color: #9fdcc6; }
+    .tier-track { position: relative; margin: 14px 14px 4px; height: 58px; }
+    .tier-rail {
+      position: absolute; left: 0; right: 0; top: 10px; height: 6px;
+      background: rgba(255,255,255,.10); border-radius: 99px; overflow: hidden;
     }
-    #shipping-upsell .upsell-bar {
+    .tier-fill {
       height: 100%; border-radius: 99px;
-      background: linear-gradient(90deg, #38bd94, #38a8bd);
-      transition: width .4s ease;
+      background: linear-gradient(90deg, #38bd94, #4fd6c2, #ffd166);
+      background-size: 200% 100%;
+      animation: tierShine 2.4s linear infinite;
+      transition: width .5s cubic-bezier(.2,.9,.3,1.2);
+    }
+    @keyframes tierShine { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+    .tier-node {
+      position: absolute; top: 0; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      white-space: nowrap; text-align: center;
+    }
+    .tier-dot {
+      width: 26px; height: 26px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 800; color: #9aa;
+      background: #1b1f1e; border: 2px solid rgba(255,255,255,.18);
+      transition: background .3s, border-color .3s, transform .3s;
+    }
+    .tier-label { font-size: 11px; font-weight: 800; color: #b9c6c2; letter-spacing: .3px; }
+    .tier-qty { font-size: 10px; color: var(--muted); }
+    .tier-node.done .tier-dot { background: #38bd94; border-color: #6ff0c1; color: #06251b; }
+    .tier-node.done .tier-label { color: #6ff0c1; }
+    .tier-node.next .tier-dot { border-color: #6ff0c1; color: #6ff0c1; animation: tierPulse 1.6s ease-in-out infinite; }
+    .tier-node.ship .tier-dot { width: 30px; height: 30px; margin-top: -2px; border-color: rgba(255,209,102,.55); color: #ffd166; }
+    .tier-node.ship .tier-label { color: #ffd166; }
+    .tier-node.ship.done .tier-dot { background: #ffd166; border-color: #ffe39e; color: #3a2a00; }
+    .tier-node.ship.next .tier-dot { animation: tierPulseGold 1.6s ease-in-out infinite; }
+    @keyframes tierPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(111,240,193,.45); } 50% { box-shadow: 0 0 0 7px rgba(111,240,193,0); } }
+    @keyframes tierPulseGold { 0%,100% { box-shadow: 0 0 0 0 rgba(255,209,102,.5); } 50% { box-shadow: 0 0 0 8px rgba(255,209,102,0); } }
+    .tier-cta {
+      display: block; width: 100%; margin-top: 8px; padding: 9px 12px;
+      border-radius: 8px; border: 1px dashed rgba(111,240,193,.6);
+      background: rgba(56,189,148,.12); color: #6ff0c1;
+      font: 700 13px 'Barlow', sans-serif; letter-spacing: .3px; cursor: pointer;
+      transition: background .2s;
+    }
+    .tier-cta:hover { background: rgba(56,189,148,.22); }
+    .tier-box.compact { margin: 0 0 12px; padding: 10px 12px 9px; font-size: 12px; }
+    .tier-box.compact .tier-track { height: 50px; margin-top: 10px; }
+    .tier-box.compact .tier-qty { display: none; }
+    .badge-pack { background: linear-gradient(135deg, #38bd94, #2a9d8f); }
+    @media (prefers-reduced-motion: reduce) {
+      .tier-fill, .tier-node.next .tier-dot { animation: none; }
     }
 
     /* ─── Precio tachado (modo 33%) ─────────────────────────── */
@@ -3902,6 +3947,7 @@
   </div>
   <div id="cart-items"></div>
   <div id="cart-footer">
+    <div id="cart-tiers" class="tier-box compact" aria-live="polite"></div>
     <div id="cart-total-row">
       <span id="cart-total-label" data-i18n="total">Total</span>
       <span id="cart-total-val">0€</span>
@@ -3915,10 +3961,7 @@
   <div id="checkout-modal">
     <h2 id="checkout-title" data-i18n="order_summary">RESUMEN DEL PEDIDO</h2>
     <div id="checkout-items-list"></div>
-    <div id="shipping-upsell" aria-live="polite">
-      <span id="shipping-upsell-text"></span>
-      <div class="upsell-bar-wrap"><div class="upsell-bar" id="upsell-bar"></div></div>
-    </div>
+    <div id="shipping-upsell" class="tier-box" aria-live="polite"></div>
     <div class="checkout-total-block">
       <div class="checkout-row" id="co-subtotal-row" style="display:none">
         <span id="co-subtotal-label">Subtotal</span>
@@ -4324,6 +4367,170 @@ function promoTick() {
 }
 // ═══ /PROMO ══════════════════════════════════════════════════════════
 
+// ═══ DESCUENTO POR CANTIDAD (pack de camisetas) ═════════════════════════════
+// % sobre el precio base de cada artículo según las unidades totales del
+// carrito. NO se descuentan personalización, parches ni envío. Al llegar a
+// SHIPPING_FREE_AT se suma además el envío gratis (el "gran escalón").
+// Solo modo normal: socios, Superadmin, cupones, artículos de oferta flash
+// (discountInfo) y la promo en curso no lo acumulan.
+// Entra en vigor solo al acabar la promo actual (startsAt). PARA RETIRARLO:
+// active: false. Para cambiar escalones edita `tiers` (de menor a mayor).
+const QTY_DISCOUNT = {
+  active:   true,
+  startsAt: PROMO.endsAt,          // fin del Especial Navidad
+  tiers: [
+    { min: 2, pct: 0.05 },
+    { min: 3, pct: 0.07 },         // se mantiene en 4, 5 y más
+  ],
+};
+
+const QTY_TEXT = {
+  es: {
+    head_next:  (n, reward) => `Añade <strong>${n} camiseta${n === 1 ? '' : 's'} más</strong> y ${reward}`,
+    reward_pct: (pct) => `llévate un <strong>${pct}</strong> en todo el pedido`,
+    reward_ship: (eur) => `el envío te sale <strong>GRATIS</strong> (te ahorras ${eur})`,
+    reward_both: (pct, eur) => `consigue <strong>${pct}</strong> y envío <strong>GRATIS</strong>`,
+    unlocked:   (what, eur) => `Tienes ${what}: ahorras <strong>${eur}</strong>`,
+    all_done:   (eur) => `¡Nivel máximo desbloqueado! Ahorras <strong>${eur}</strong>`,
+    ship_done:  '¡Envío <strong>GRATIS</strong> desbloqueado!',
+    ship_free:  'envío gratis',
+    node_ship:  'GRATIS',
+    node_sub:   (n) => `${n} camis`,
+    cta:        '+ Añadir otra camiseta',
+    pack:       (n) => `Pack ${n} camisetas`,
+    ticker:     (a, b, n) => `${a} llevándote 2 camisetas, ${b} con 3 y envío gratis desde ${n}`,
+  },
+  en: {
+    head_next:  (n, reward) => `Add <strong>${n} more shirt${n === 1 ? '' : 's'}</strong> and ${reward}`,
+    reward_pct: (pct) => `get <strong>${pct}</strong> off your whole order`,
+    reward_ship: (eur) => `shipping is <strong>FREE</strong> (you save ${eur})`,
+    reward_both: (pct, eur) => `get <strong>${pct}</strong> and <strong>FREE</strong> shipping`,
+    unlocked:   (what, eur) => `You've got ${what}: you save <strong>${eur}</strong>`,
+    all_done:   (eur) => `Top level unlocked! You save <strong>${eur}</strong>`,
+    ship_done:  '<strong>FREE</strong> shipping unlocked!',
+    ship_free:  'free shipping',
+    node_ship:  'FREE',
+    node_sub:   (n) => `${n} shirts`,
+    cta:        '+ Add another shirt',
+    pack:       (n) => `${n}-shirt pack`,
+    ticker:     (a, b, n) => `${a} when you buy 2 shirts, ${b} with 3 and free shipping from ${n}`,
+  },
+};
+
+/** Unidades totales del carrito. */
+function cartQty() {
+  return cart.reduce((s, i) => s + (i.qty || 1), 0);
+}
+
+/** true si el descuento por cantidad aplica a este visitante (sin mirar cuántas lleva). */
+function qtyDiscountOn() {
+  return QTY_DISCOUNT.active
+    && Date.now() >= new Date(QTY_DISCOUNT.startsAt).getTime()
+    && !socioMode && !adminMode && !discountMode && !variableCouponMode && !isPromo();
+}
+
+/** % de descuento (0.05, 0.07…) que corresponde a `qty` unidades; 0 si no aplica. */
+function qtyDiscountPct(qty = cartQty()) {
+  if (!qtyDiscountOn()) return 0;
+  let pct = 0;
+  for (const tier of QTY_DISCOUNT.tiers) if (qty >= tier.min) pct = tier.pct;
+  return pct;
+}
+
+function qtyPctLabel(pct) { return `-${Math.round(pct * 100)}%`; }
+
+/** Precio base con el descuento por cantidad (al céntimo). */
+function qtyDiscountPrice(base, pct) {
+  return Math.round(base * (1 - pct) * 100) / 100;
+}
+
+/** Ahorro total (€) del descuento por cantidad con el carrito actual. */
+function qtyDiscountSavings() {
+  if (!qtyDiscountPct()) return 0;
+  let s = 0;
+  for (const item of cart) {
+    if (item.discountInfo) continue;
+    s += (item.priceUsd - effectiveCartPrice(item)) * (item.qty || 1);
+  }
+  return Math.round(s * 100) / 100;
+}
+
+/**
+ * Barra de escalones (descuento por cantidad + envío gratis) para el checkout
+ * y el carrito. Devuelve '' si no hay nada que incentivar.
+ * domicilio: si el envío a domicilio está elegido (añade el escalón de envío gratis).
+ */
+function tierProgressHtml(domicilio) {
+  const qty = cartQty();
+  if (qty === 0) return '';
+  const tx = QTY_TEXT[lang] || QTY_TEXT.es;
+
+  // Escalones: los del descuento (si aplica) y el de envío gratis (si es a domicilio)
+  const steps = [];
+  if (qtyDiscountOn()) {
+    for (const tier of QTY_DISCOUNT.tiers) steps.push({ qty: tier.min, pct: tier.pct, label: qtyPctLabel(tier.pct) });
+  }
+  if (domicilio) {
+    const same = steps.find(s => s.qty === SHIPPING_FREE_AT);
+    if (same) same.ship = true;
+    else steps.push({ qty: SHIPPING_FREE_AT, ship: true, label: tx.node_ship });
+  }
+  if (!steps.length) return '';
+  steps.sort((a, b) => a.qty - b.qty);
+
+  const max     = steps[steps.length - 1].qty;
+  const next    = steps.find(s => qty < s.qty);
+  const pctNow  = qtyDiscountPct(qty);
+  const shipNow = domicilio && qty >= SHIPPING_FREE_AT;
+  const saved   = qtyDiscountSavings() + (shipNow ? SHIPPING_COST : 0);
+
+  // Mensaje principal: lo que consigue con la siguiente camiseta
+  let head;
+  if (next) {
+    const missing = next.qty - qty;
+    const pctNext = next.pct || 0;
+    const reward = next.ship && pctNext > pctNow ? tx.reward_both(qtyPctLabel(pctNext), fmtEur(SHIPPING_COST))
+                 : next.ship                     ? tx.reward_ship(fmtEur(SHIPPING_COST))
+                 :                                 tx.reward_pct(qtyPctLabel(pctNext));
+    head = tx.head_next(missing, reward);
+  } else {
+    head = steps.some(s => s.pct) ? tx.all_done(fmtEur(saved)) : tx.ship_done;
+  }
+  // Línea secundaria: lo que ya ha desbloqueado
+  let sub = '';
+  if (next && saved > 0) {
+    const what = [pctNow ? `<strong>${qtyPctLabel(pctNow)}</strong>` : '', shipNow ? `<strong>${tx.ship_free}</strong>` : '']
+      .filter(Boolean).join(' + ');
+    sub = `<div class="tier-sub">✓ ${tx.unlocked(what, fmtEur(saved))}</div>`;
+  }
+
+  const fill  = Math.min(qty / max, 1) * 100;
+  const nodes = steps.map(s => {
+    const done = qty >= s.qty;
+    const cls  = ['tier-node', done ? 'done' : '', s === next ? 'next' : '', s.ship ? 'ship' : ''].filter(Boolean).join(' ');
+    const icon = s.ship
+      ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="12" height="10" rx="1"/><path d="M14 11h4l3 3v3h-7z"/><circle cx="6.5" cy="18.5" r="1.6"/><circle cx="17" cy="18.5" r="1.6"/></svg>'
+      : (done ? '✓' : s.qty);
+    const label = s.ship && s.pct ? `${s.label} + ${tx.node_ship}` : s.label;
+    return `<div class="${cls}" style="left:${(s.qty / max) * 100}%">
+      <span class="tier-dot">${icon}</span>
+      <span class="tier-label">${label}</span>
+      <span class="tier-qty">${tx.node_sub(s.qty)}</span>
+    </div>`;
+  }).join('');
+
+  return `<div class="tier-head">${head}</div>${sub}
+    <div class="tier-track"><div class="tier-rail"><div class="tier-fill" style="width:${fill}%"></div></div>${nodes}</div>
+    ${next ? `<button type="button" class="tier-cta" onclick="tierKeepShopping()">${tx.cta}</button>` : ''}`;
+}
+
+/** Botón "Añadir otra camiseta": cierra checkout/carrito para seguir comprando. */
+function tierKeepShopping() {
+  if (document.getElementById('checkout-overlay')?.classList.contains('open')) closeCheckout();
+  if (document.getElementById('cart-drawer')?.classList.contains('open')) closeCart();
+}
+// ═══ /DESCUENTO POR CANTIDAD ═════════════════════════════════════════════
+
 // ── Cupones de descuento variable ────────────────────────────────────────────
 // Edita este objeto para añadir, cambiar o eliminar cupones promocionales.
 // Formato: "CÓDIGO": { descuento: 0.XX, caducidad: "AAAA-MM-DD", maxUsesPerUser: N }
@@ -4424,16 +4631,9 @@ function updateShippingUpsell() {
   const upsellEl = document.getElementById('shipping-upsell');
   if (!upsellEl) return;
   const esDomicilio = document.getElementById('envio-domicilio')?.checked;
-  const totalQty    = cart.reduce((s, i) => s + (i.qty || 1), 0);
-  const missing     = SHIPPING_FREE_AT - totalQty;
-  if (esDomicilio && missing > 0) {
-    document.getElementById('shipping-upsell-text').innerHTML = t().upsell_shipping(missing);
-    const pct = Math.round((totalQty / SHIPPING_FREE_AT) * 100);
-    document.getElementById('upsell-bar').style.width = pct + '%';
-    upsellEl.style.display = 'block';
-  } else {
-    upsellEl.style.display = 'none';
-  }
+  const html = tierProgressHtml(!!esDomicilio);
+  upsellEl.innerHTML     = html;
+  upsellEl.style.display = html ? 'block' : 'none';
 }
 
 /** Plazo de entrega: en mano es más largo (2-6 semanas) que a domicilio. */
@@ -4558,7 +4758,6 @@ const T = {
     featured_secondstar_title: 'SEGUNDA ESTRELLA',
     featured_recientes_title: 'NUEVAS INCORPORACIONES',
     featured_see_all: 'Ver todas →',
-    upsell_shipping: (n) => `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;flex-shrink:0"><rect x="2" y="7" width="12" height="10" rx="1"/><path d="M14 11h4l3 3v3h-7z"/><circle cx="6.5" cy="18.5" r="1.6"/><circle cx="17" cy="18.5" r="1.6"/></svg>¡Estás a solo <strong>${n} camiseta${n === 1 ? '' : 's'}</strong> del envío <strong>GRATIS</strong>!`,
     label_email: 'Correo electrónico *',
     error_email: 'Introduce un correo electrónico válido',
     delivery_note: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;flex-shrink:0"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg>Plazo de entrega estimado: 2-3 semanas.',
@@ -4653,7 +4852,6 @@ const T = {
     featured_secondstar_title: 'SECOND STAR',
     featured_recientes_title: 'NEW ARRIVALS',
     featured_see_all: 'View all →',
-    upsell_shipping: (n) => `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;flex-shrink:0"><rect x="2" y="7" width="12" height="10" rx="1"/><path d="M14 11h4l3 3v3h-7z"/><circle cx="6.5" cy="18.5" r="1.6"/><circle cx="17" cy="18.5" r="1.6"/></svg>You're only <strong>${n} shirt${n === 1 ? '' : 's'}</strong> away from <strong>FREE</strong> shipping!`,
     label_email: 'Email *',
     error_email: 'Please enter a valid email address',
     delivery_note: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;flex-shrink:0"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg>Estimated delivery time: approximately 2 weeks.',
@@ -5488,6 +5686,10 @@ function renderVestuarioTicker() {
     if (fresh >= 20) items.unshift(t().vt_tick_fresh(fresh));
   }
   if (isPromo()) items.unshift(...(PROMO_TEXT[lang] || PROMO_TEXT.es).ticker(promoLabel())); // PROMO
+  if (qtyDiscountOn()) { // PACK: anuncia los escalones del descuento por cantidad
+    const [a, b] = QTY_DISCOUNT.tiers.map(tier => qtyPctLabel(tier.pct));
+    items.unshift((QTY_TEXT[lang] || QTY_TEXT.es).ticker(a, b, SHIPPING_FREE_AT));
+  }
   const set = items.map(s => `<span class="vt-tick">${escHtml(s)}</span>`).join('');
   if (set === vtTicker.html) return; // mismo contenido: no tocar (evita saltos)
   vtTicker.html = set;
@@ -9179,6 +9381,8 @@ function effectiveCartPrice(item) {
   if (discountMode)       return getDiscountedPrice(base) + extras;
   if (variableCouponMode) return getVariableCouponPrice(base) + extras;
   if (isPromo())    return Math.round((promoPrice(base) + extras) * 100) / 100; // PROMO
+  const qp = qtyDiscountPct();
+  if (qp)           return Math.round((qtyDiscountPrice(base, qp) + extras) * 100) / 100; // PACK
   return item.priceUsd;
 }
 
@@ -9201,6 +9405,12 @@ function renderCartItems() {
   const container = document.getElementById('cart-items');
   const totalVal  = document.getElementById('cart-total-val');
   totalVal.textContent = t().total_fmt(cartTotalEur());
+  const tiersEl = document.getElementById('cart-tiers');
+  if (tiersEl) {
+    const tiersHtml = tierProgressHtml(true);
+    tiersEl.innerHTML     = tiersHtml;
+    tiersEl.style.display = tiersHtml ? 'block' : 'none';
+  }
 
   if (cart.length === 0) {
     container.innerHTML = `<div id="cart-empty">
@@ -9220,7 +9430,7 @@ function renderCartItems() {
     const customMeta = buildCustomMeta(item.customizations);
 
     // Mostrar tachado si hay descuento activo sobre este ítem (sin discountInfo propio)
-    const showStrike = !item.discountInfo && (discountMode || variableCouponMode || isPromo());
+    const showStrike = !item.discountInfo && (discountMode || variableCouponMode || isPromo() || qtyDiscountPct() > 0);
     const origLine   = item.priceUsd * qty;
     const priceHtml  = showStrike
       ? `<span class="price-original" style="font-size:11px">${t().cart_item_price(origLine)}</span> ${t().cart_item_price(lineTotal)}`
@@ -9359,6 +9569,16 @@ function updateCheckoutTotals() {
     discountRow.style.display = totalDiscount > 0 ? '' : 'none';
     document.getElementById('co-discount-label').textContent = `${PROMO.name} ${promoLabel()}`;
     document.getElementById('co-discount-val').textContent   = '-' + fmtEur(totalDiscount);
+  } else if (qtyDiscountPct()) {
+    // PACK: descuento por cantidad sobre los precios base
+    subtotalRow.style.display   = 'none';
+    conversionRow.style.display = 'none';
+    document.getElementById('co-coupon-expiry').style.display = 'none';
+    const totalDiscount = qtyDiscountSavings();
+    discountRow.style.display = totalDiscount > 0 ? '' : 'none';
+    document.getElementById('co-discount-label').textContent =
+      `${(QTY_TEXT[lang] || QTY_TEXT.es).pack(cartQty())} ${qtyPctLabel(qtyDiscountPct())}`;
+    document.getElementById('co-discount-val').textContent   = '-' + fmtEur(totalDiscount);
   } else {
     subtotalRow.style.display   = 'none';
     conversionRow.style.display = 'none';
@@ -9447,6 +9667,11 @@ function openCheckout(e) {
       // PROMO: descuento solo en el precio base
       bdHtml += `<span>${isEs ? 'Precio base' : 'Base price'} <span class="badge-discount badge-promo" style="font-size:9px;padding:1px 4px;">${PROMO.name.toUpperCase()} ${promoLabel()}</span></span>`;
       bdHtml += `<span><del style="color:var(--muted);margin-right:4px">${fmtEur(base)}</del>${fmtEur(promoPrice(base))}</span>`;
+    } else if (qtyDiscountPct() && !item.discountInfo) {
+      // PACK: descuento por cantidad solo en el precio base
+      const qp = qtyDiscountPct();
+      bdHtml += `<span>${isEs ? 'Precio base' : 'Base price'} <span class="badge-discount badge-pack" style="font-size:9px;padding:1px 4px;">PACK ${qtyPctLabel(qp)}</span></span>`;
+      bdHtml += `<span><del style="color:var(--muted);margin-right:4px">${fmtEur(base)}</del>${fmtEur(qtyDiscountPrice(base, qp))}</span>`;
     } else {
       bdHtml += `<span>${isEs ? 'Precio base' : 'Base price'}</span><span>${baseShown}${sym}</span>`;
     }
@@ -9504,7 +9729,7 @@ function openCheckout(e) {
     const dorsal   = item.customizations.find(c => c.type === 'dorsal');
     const patch    = item.customizations.find(c => c.type === 'patch');
     const eurPrice = socioMode ? Math.round(item.priceUsd * EUR_RATE * 100) / 100
-                   : isPromo() ? effectiveCartPrice(item) // PROMO
+                   : (isPromo() || qtyDiscountPct()) ? effectiveCartPrice(item) // PROMO / PACK
                    : item.priceUsd;
     const nameNum  = dorsal ? `${dorsal.name} #${dorsal.number}` : 'N/A';
     const version  = getCartVersion(item);
@@ -9656,6 +9881,7 @@ function buildWebhookPayload(nombre, telefono, correo, direccion, metodoPago) {
                         : variableCouponMode ? `${activeCouponCode} (-${Math.round(variableCouponPct*100)}%)`
                         : flashItem          ? flashLabel
                         : isPromo()    ? `${PROMO.name.toUpperCase()} (${promoLabel()})`
+                        : qtyDiscountPct() ? `PACK ${cartQty()} CAMIS (${qtyPctLabel(qtyDiscountPct())})`
                         : '';
 
   return {
