@@ -4380,7 +4380,8 @@ const QTY_DISCOUNT = {
   startsAt: PROMO.endsAt,          // fin del Especial Navidad
   tiers: [
     { min: 2, pct: 0.05 },
-    { min: 3, pct: 0.07 },         // se mantiene en 4, 5 y más
+    { min: 3, pct: 0.07 },         // se mantiene de 4 a 9
+    { min: 10, pct: 0.10 },        // 10 o más
   ],
 };
 
@@ -4399,7 +4400,7 @@ const QTY_TEXT = {
     node_sub:   (n) => `${n} camis`,
     cta:        '+ Añadir otra camiseta',
     pack:       (n) => `Pack ${n} camisetas`,
-    ticker:     (a, b, n) => `${a} llevándote 2 camisetas, ${b} con 3 y envío gratis desde ${n}`,
+    ticker:     (a, b, c, n) => `${a} llevándote 2 camisetas, ${b} con 3, ${c} con 10 y envío gratis desde ${n}`,
   },
   en: {
     head_next:  (n, reward) => `Add <strong>${n} more shirt${n === 1 ? '' : 's'}</strong> and ${reward}`,
@@ -4415,7 +4416,7 @@ const QTY_TEXT = {
     node_sub:   (n) => `${n} shirts`,
     cta:        '+ Add another shirt',
     pack:       (n) => `${n}-shirt pack`,
-    ticker:     (a, b, n) => `${a} when you buy 2 shirts, ${b} with 3 and free shipping from ${n}`,
+    ticker:     (a, b, c, n) => `${a} when you buy 2 shirts, ${b} with 3, ${c} with 10 and free shipping from ${n}`,
   },
 };
 
@@ -4480,7 +4481,6 @@ function tierProgressHtml(domicilio) {
   if (!steps.length) return '';
   steps.sort((a, b) => a.qty - b.qty);
 
-  const max     = steps[steps.length - 1].qty;
   const next    = steps.find(s => qty < s.qty);
   const pctNow  = qtyDiscountPct(qty);
   const shipNow = domicilio && qty >= SHIPPING_FREE_AT;
@@ -4509,15 +4509,24 @@ function tierProgressHtml(domicilio) {
     sub = `<div class="tier-sub">✓ ${tx.unlocked(what, fmtEur(saved))}</div>`;
   }
 
-  const fill  = Math.min(qty / max, 1) * 100;
-  const nodes = steps.map(s => {
+  // Escalones repartidos a la misma distancia (si no, 2 y 3 se pisan junto al 10);
+  // la barra avanza proporcional dentro de cada tramo.
+  const posOf = (i) => ((i + 1) / steps.length) * 100;
+  let fill = 100;
+  const ni = steps.indexOf(next);
+  if (ni >= 0) {
+    const fromQty = ni ? steps[ni - 1].qty : 0;
+    const fromPos = ni ? posOf(ni - 1) : 0;
+    fill = fromPos + (posOf(ni) - fromPos) * (qty - fromQty) / (next.qty - fromQty);
+  }
+  const nodes = steps.map((s, i) => {
     const done = qty >= s.qty;
     const cls  = ['tier-node', done ? 'done' : '', s === next ? 'next' : '', s.ship ? 'ship' : ''].filter(Boolean).join(' ');
     const icon = s.ship
       ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="12" height="10" rx="1"/><path d="M14 11h4l3 3v3h-7z"/><circle cx="6.5" cy="18.5" r="1.6"/><circle cx="17" cy="18.5" r="1.6"/></svg>'
       : (done ? '✓' : s.qty);
     const label = s.ship && s.pct ? `${s.label} + ${tx.node_ship}` : s.label;
-    return `<div class="${cls}" style="left:${(s.qty / max) * 100}%">
+    return `<div class="${cls}" style="left:${posOf(i)}%">
       <span class="tier-dot">${icon}</span>
       <span class="tier-label">${label}</span>
       <span class="tier-qty">${tx.node_sub(s.qty)}</span>
@@ -5716,8 +5725,8 @@ function renderVestuarioTicker() {
   }
   if (isPromo()) items.unshift(...(PROMO_TEXT[lang] || PROMO_TEXT.es).ticker(promoLabel())); // PROMO
   if (qtyDiscountOn()) { // PACK: anuncia los escalones del descuento por cantidad
-    const [a, b] = QTY_DISCOUNT.tiers.map(tier => qtyPctLabel(tier.pct));
-    items.unshift((QTY_TEXT[lang] || QTY_TEXT.es).ticker(a, b, SHIPPING_FREE_AT));
+    const [a, b, c] = QTY_DISCOUNT.tiers.map(tier => qtyPctLabel(tier.pct));
+    items.unshift((QTY_TEXT[lang] || QTY_TEXT.es).ticker(a, b, c, SHIPPING_FREE_AT));
   }
   const set = items.map(s => `<span class="vt-tick">${escHtml(s)}</span>`).join('');
   if (set === vtTicker.html) return; // mismo contenido: no tocar (evita saltos)
