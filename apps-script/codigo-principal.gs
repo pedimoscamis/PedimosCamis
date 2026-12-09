@@ -161,7 +161,7 @@ function doPost(e) {
                                   (costeUsdItem > 0 ? costeUsdItem * cambio.valor : 0));
       costeUsdTotalPedido += costeUsdItem;
       var priceItem = Number(item.cobro) || Number(item.price) || Number(item.precio) || 0;
-      var beneficioItem = priceItem - gastoItem;
+      var beneficioItem = _redondear2(priceItem - gastoItem);
 
       costeTotalPedido += gastoItem;
       cobroTotalPedido += priceItem;
@@ -220,7 +220,7 @@ function doPost(e) {
       direccion,
       correoCliente,
       codigoDescuento,
-      costeUsdTotalPedido || "",            // N: parte del coste pagada en $
+      _redondear2(costeUsdTotalPedido) || "", // N: coste total en $
       cambio ? cambio.valor : ""            // O: cambio USD→EUR aplicado
     ]);
 
@@ -313,7 +313,7 @@ function doPost(e) {
                     '<div style="background-color: #080808; color: #ffffff; padding: 15px; border-radius: 6px; text-align: right; margin-top: 20px;">' +
                     '<h2 style="margin: 0; font-size: 20px;">Total a cobrar: <span style="color: #4CAF50;">' + cobroTotalPedido + '€</span></h2>' +
                     '<p style="margin: 8px 0 0 0; font-size: 14px; color: #dddddd;">Coste: ' + costeTotalPedido + '€' +
-                    (cambio ? ' (incluye ' + costeUsdTotalPedido + '$ a ' + cambio.valor.toFixed(4) + ' €/$, ' + cambio.fuente + ')' : '') + '</p>' +
+                    (cambio ? ' (' + _redondear2(costeUsdTotalPedido) + '$ a ' + cambio.valor.toFixed(4) + ' €/$, ' + cambio.fuente + ')' : '') + '</p>' +
                     '<p style="margin: 4px 0 0 0; font-size: 14px; color: #dddddd;">Beneficio: ' + beneficioTotalPedido + '€</p>' +
                     '</div></div>';
 

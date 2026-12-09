@@ -7684,8 +7684,8 @@ function applyDiscount(price) { return price; }
 const EUR_RATE = 0.90; // conversión USD → EUR en modo socio
 const USD_RATE = 0.85; // conversión EUR → USD  en modo normal EN
 const SHIPPING_COST   = 5;    // €  precio de envío a domicilio que paga el cliente
-const SHIPPING_REAL_COST = 4.5; // € coste real del envío para mí (columna coste del Sheet)
-const HOME_DELIVERY_EXTRA_COST = 2.66; // € coste fijo extra para mí en todo pedido a domicilio (incluso con envío gratis)
+const SHIPPING_REAL_COST_USD = 5;   // $ coste real del envío para mí (Apps Script lo pasa a € con el cambio del pedido)
+const HOME_DELIVERY_EXTRA_COST_USD = 3.1; // $ tax aduana: coste fijo extra en todo pedido a domicilio (incluso con envío gratis)
 const SHIPPING_FREE_AT = 5;   // nº de camisetas a partir del cual el envío es gratis
 
 // ── Webhook Google Sheets ─────────────────────────────────────────────────
@@ -7705,7 +7705,7 @@ const NORMAL_RETRO         = 22;
 // sudaderas (proveedor dongshan, agent/update-tracksuits.js). Mismo precio. ──
 const CHANDAL_PRICE_NORMAL = 50;     // € finales que paga el cliente
 const CHANDAL_PRICE_SOCIO  = 40;     // € finales en modo socio
-const CHANDAL_COST         = 32.34;  // € coste proveedor (columna coste del Sheet)
+const CHANDAL_COST_USD     = 37.5;   // $ coste proveedor (antes 32,34 €)
 // Artículos NBA agrupados: un solo artículo con varios jugadores/dorsales (p.variants)
 const hasVariants = p => Array.isArray(p.variants) && p.variants.length > 1;
 const variantLabel = v => v.name ? `${v.name} #${v.number}` : (lang === 'es' ? 'Sin nombre ni dorsal' : 'No name or number');
@@ -7716,7 +7716,7 @@ const nbaKindLabel = p => !(p.cats || []).includes('nba') ? null
 const TRACKSET_CATS = ['chandals', 'chaquetas', 'chaquetascapucha', 'sudaderas'];
 // Chaquetas (solo la categoría 'chaquetas'): precio y coste propios
 const CHAQUETA_PRICE_NORMAL = 60;    // € finales que paga el cliente (modo normal)
-const CHAQUETA_COST         = 41.54; // € coste proveedor
+const CHAQUETA_COST_USD     = 48.5;  // $ coste proveedor (antes 41,54 €)
 const isChaqueta = p => (p.cats || []).includes('chaquetas');
 const isTrackSet = p => (p.cats || []).some(c => TRACKSET_CATS.includes(c));
 // Talla niño/adulto (filtro "Talla" de todas las categorías que mezclan ambas)
@@ -9562,47 +9562,43 @@ function closeCheckoutOnOverlay(e) {
 }
 
 // ── Coste de proveedor ─────────────────────────────────────────────────────
-// Las camisetas se pagan al proveedor en dólares. La web manda el coste en $
-// (costeUsd) y Apps Script lo pasa a € con el cambio USD→EUR del momento del
-// pedido. Lo que el proveedor cobra en € (NBA, shorts, conjuntos, envío, tax
-// aduana) va aparte en `coste`, ya en euros.
-const COST_USD_JERSEY      = 9;  // $ camiseta normal (Fan)
-const COST_USD_PLAYER      = 3;  // $ extra Versión Player
-const COST_USD_RETRO       = 6;  // $ extra Retro
-const COST_USD_LONG_SLEEVE = 3;  // $ extra manga larga
-const COST_USD_CUSTOM      = 3;  // $ extra nombre/dorsal
-const COST_USD_PATCH       = 1;  // $ extra parche
+// Todos los costes van en dólares. La web manda el coste en $ (costeUsd) y
+// Apps Script lo pasa a € con el cambio USD→EUR del momento del pedido.
+const COST_USD_JERSEY      = 9;    // $ camiseta normal (Fan)
+const COST_USD_PLAYER      = 3;    // $ extra Versión Player
+const COST_USD_RETRO       = 6;    // $ extra Retro
+const COST_USD_LONG_SLEEVE = 3;    // $ extra manga larga
+const COST_USD_CUSTOM      = 3;    // $ extra nombre/dorsal
+const COST_USD_PATCH       = 1;    // $ extra parche
+const COST_USD_NBA         = 17.5; // $ NBA (antes 15 €)
+const COST_USD_SHORTS      = 7;    // $ pantalón corto (antes 6 €)
 // Solo para mostrar el coste en € en Modo Superadmin (aproximado). El coste
 // que llega al Sheet usa el cambio real de Apps Script (obtenerCambioUsdEur).
 const COST_FX_REF = 0.86;
 
 /**
- * Coste base de proveedor (sin extras de personalización) según el nombre y
- * categorías del artículo: { usd, eur }. Compartido entre el payload del
- * webhook (buildWebhookPayload) y el precio mostrado en Modo Superadmin.
+ * Coste de proveedor en $ (sin extras de personalización) según el nombre y
+ * categorías del artículo. Compartido entre el payload del webhook
+ * (buildWebhookPayload) y el precio mostrado en Modo Superadmin.
  */
-function computeSupplierCost(name, cats) {
+function computeSupplierCostUsd(name, cats) {
   cats = cats || [];
-  if (isChaqueta({ cats })) return { usd: 0, eur: CHAQUETA_COST };   // Chaquetas (dongshan, €)
-  if (isTrackSet({ cats })) return { usd: 0, eur: CHANDAL_COST };    // Conjuntos (dongshan, €)
-  if (cats.includes('nba')) return { usd: 0, eur: 15 };              // NBA: 15€
-  if (isShortProduct({ nameEn: name, cats })) return { usd: 0, eur: 6 }; // Shorts: 6€
+  if (isChaqueta({ cats })) return CHAQUETA_COST_USD;           // Chaquetas (dongshan)
+  if (isTrackSet({ cats })) return CHANDAL_COST_USD;            // Conjuntos (dongshan)
+  if (cats.includes('nba')) return COST_USD_NBA;
+  if (isShortProduct({ nameEn: name, cats })) return COST_USD_SHORTS;
   const isRetro = cats.includes('retro') || /\bretro\b/i.test(name);
-  return {
-    usd: COST_USD_JERSEY
+  return COST_USD_JERSEY
        + (PLAYER_RE.test(name) ? COST_USD_PLAYER : 0)
        + (isRetro ? COST_USD_RETRO : 0)
-       + (LONG_SLEEVE_RE.test(name) ? COST_USD_LONG_SLEEVE : 0),
-    eur: 0,
-  };
+       + (LONG_SLEEVE_RE.test(name) ? COST_USD_LONG_SLEEVE : 0);
 }
 
 /** Precio de coste mostrado en Modo Superadmin (base + manga larga, sin
  *  extras de personalización que dependen de elecciones del cliente), en €
  *  con el cambio de referencia COST_FX_REF. */
 function getSupplierCostPrice(p) {
-  const c = computeSupplierCost(p.nameEn, p.cats);
-  return Math.round((c.eur + c.usd * COST_FX_REF) * 100) / 100;
+  return Math.round(computeSupplierCostUsd(p.nameEn, p.cats) * COST_FX_REF * 100) / 100;
 }
 
 /** Precio a mostrar en tarjetas/modal: coste real en Modo Superadmin, precio
@@ -9626,16 +9622,13 @@ function buildWebhookPayload(nombre, telefono, correo, direccion, metodoPago) {
       ? Math.round(effPrice * EUR_RATE * 100) / 100
       : effPrice;
 
-    // ── Coste de proveedor: parte en $ (costeUsd) y parte en € (coste) ────────
-    // Apps Script convierte costeUsd con el cambio del momento y lo suma a coste.
+    // ── Coste de proveedor en $: Apps Script lo pasa a € con el cambio del momento
     const cats      = item.cats || [];
-    const base      = computeSupplierCost(item.name, cats);
     const hasDorsal = dorsal && (dorsal.name || dorsal.number);
     const hasPatch  = patch && patch.label && patch.label !== 'Sin parches';
-    const costeUsd  = base.usd
+    const costeUsd  = Math.round((computeSupplierCostUsd(item.name, cats)
       + (hasDorsal && !cats.includes('nba') ? COST_USD_CUSTOM : 0)  // en NBA la personalización no cuesta
-      + (hasPatch ? COST_USD_PATCH : 0);
-    const coste = Math.round(base.eur * 100) / 100;
+      + (hasPatch ? COST_USD_PATCH : 0)) * 100) / 100;
 
     const row = {
       jersey:   item.name,
@@ -9645,8 +9638,7 @@ function buildWebhookPayload(nombre, telefono, correo, direccion, metodoPago) {
       size:     item.size,
       picture:  item.img || '',
       cobro,     // número puro (€) — Google Sheets lo lee como numeric
-      coste,     // parte del coste ya en € (NBA, shorts, conjuntos)
-      costeUsd,  // parte del coste en $; Apps Script la pasa a € con el cambio del momento
+      costeUsd,  // coste en $; Apps Script lo pasa a € con el cambio del momento
     };
 
     // Repetir la fila tantas veces como qty (sin campo cantidad: el backend no lo espera)
@@ -9730,14 +9722,14 @@ async function submitOrderForm(e) {
     document.getElementById('form-metodo-pago').value
   );
   // Pedidos a domicilio: fila "Gastos de envío" si el envío se cobra (coste
-  // real SHIPPING_REAL_COST) y fila "Tax aduana" siempre, con el coste fijo
-  // HOME_DELIVERY_EXTRA_COST y cobro 0. Ninguna cuenta como artículo.
+  // real SHIPPING_REAL_COST_USD) y fila "Tax aduana" siempre, con el coste fijo
+  // HOME_DELIVERY_EXTRA_COST_USD y cobro 0. Ninguna cuenta como artículo.
   if (document.getElementById('envio-domicilio')?.checked) {
-    const filaGasto = (jersey, coste, cobro) => ({
-      jersey, picture: '', version: '-', name: '-', patches: '-', size: '-', coste, cobro,
+    const filaGasto = (jersey, costeUsd, cobro) => ({
+      jersey, picture: '', version: '-', name: '-', patches: '-', size: '-', costeUsd, cobro,
     });
-    if (shippingCost > 0) payload.carrito.push(filaGasto('Gastos de envío', SHIPPING_REAL_COST, shippingCost));
-    payload.carrito.push(filaGasto('Tax aduana', HOME_DELIVERY_EXTRA_COST, 0));
+    if (shippingCost > 0) payload.carrito.push(filaGasto('Gastos de envío', SHIPPING_REAL_COST_USD, shippingCost));
+    payload.carrito.push(filaGasto('Tax aduana', HOME_DELIVERY_EXTRA_COST_USD, 0));
   }
 
   // ── Enviar al webhook de Google Apps Script y esperar la respuesta real ───
