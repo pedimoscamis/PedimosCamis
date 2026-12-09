@@ -9,13 +9,13 @@ Frontend (`index.html`) y backend (`apps-script/*.gs`) comparten reglas; cambiar
 
 ## Dónde está cada cosa (busca con Grep por el nombre de la constante)
 - Precios modo normal: `NORMAL_PRICES`, `NORMAL_JERSEY`, `NORMAL_RETRO`. Modo socio: `priceUsd` × `EUR_RATE`.
-- Coste de proveedor: `COST_USD_*`, `CHANDAL_COST_USD`, `CHAQUETA_COST_USD` + `computeSupplierCostUsd()` en `index.html` (en $, campo `costeUsd`); Apps Script lo convierte con `obtenerCambioUsdEur()` al recibir el pedido.
-- Envío: `SHIPPING_COST` (lo que paga el cliente), `SHIPPING_REAL_COST_USD` (coste real, 5 $), `HOME_DELIVERY_EXTRA_COST_USD` (tax aduana, 3,10 $, coste sin cobro), `SHIPPING_FREE_AT`.
+- Coste de proveedor: `COST_USD_*`, `CHANDAL_COST_USD`, `CHAQUETA_COST_USD`, `TRACKSET_COST_USD` + `computeSupplierCostUsd()` en `index.html` (en $, campo `costeUsd`); Apps Script lo convierte con `obtenerCambioUsdEur()` al recibir el pedido.
+- Envío: `SHIPPING_COST` (lo que paga el cliente), `SHIPPING_REAL_COST_USD` (coste real, 5 $), `HOME_DELIVERY_EXTRA_COST_USD` (tax aduana, 3 $, coste sin cobro), `SHIPPING_FREE_AT`.
 - Descuentos: `DISCOUNT_CODES`, `SOCIO_CODES`, `UCL_DISCOUNT`, `FLASH_SOURCES`, `SUPER_FLASH_ACTIVE/ID`. El uso de cupones se cuenta por dispositivo en `localStorage` (`promo_uses_<CODE>`).
 - Pedido: `WEBHOOK_URL` → `doPost` en `apps-script/codigo-principal.gs`; cuentas y códigos de acceso en `apps-script/cuentas.gs`.
 
 ## Reglas ya acordadas (no las rompas)
-- El cliente paga 5 € de envío a domicilio, el coste real es 5 $; en domicilio siempre se suman 3,10 $ de coste (tax aduana) (también con envío gratis). La fila "Tax aduana" va separada de "Gastos de envío" y se excluye de artículos, correos y Mi cuenta.
+- El cliente paga 5 € de envío a domicilio, el coste real es 5 $; en domicilio siempre se suman 3 $ de coste (tax aduana) (también con envío gratis). La fila "Tax aduana" va separada de "Gastos de envío" y se excluye de artículos, correos y Mi cuenta.
 - "Mis pedidos" ordena por fecha descendente. Con sesión iniciada no se muestra "Sigue tu pedido" (el seguimiento es solo de Mi cuenta).
 - Correos: nombre de remitente, reply-to, texto plano y asuntos sin emojis ni códigos.
 - Entrega en mano: plazo 2-6 semanas.
