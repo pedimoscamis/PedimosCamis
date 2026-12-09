@@ -9,6 +9,7 @@ Frontend (`index.html`) y backend (`apps-script/*.gs`) comparten reglas; cambiar
 
 ## Dónde está cada cosa (busca con Grep por el nombre de la constante)
 - Precios modo normal: `NORMAL_PRICES`, `NORMAL_JERSEY`, `NORMAL_RETRO`. Modo socio: `priceUsd` × `EUR_RATE`.
+- Coste de proveedor: `COST_USD_*` + `computeSupplierCost()` en `index.html` (en $, campo `costeUsd`); Apps Script lo convierte con `obtenerCambioUsdEur()` al recibir el pedido.
 - Envío: `SHIPPING_COST` (lo que paga el cliente), `SHIPPING_REAL_COST` (coste real, columna del Sheet), `HOME_DELIVERY_EXTRA_COST` (tax aduana, coste sin cobro), `SHIPPING_FREE_AT`.
 - Descuentos: `DISCOUNT_CODES`, `SOCIO_CODES`, `UCL_DISCOUNT`, `FLASH_SOURCES`, `SUPER_FLASH_ACTIVE/ID`. El uso de cupones se cuenta por dispositivo en `localStorage` (`promo_uses_<CODE>`).
 - Pedido: `WEBHOOK_URL` → `doPost` en `apps-script/codigo-principal.gs`; cuentas y códigos de acceso en `apps-script/cuentas.gs`.

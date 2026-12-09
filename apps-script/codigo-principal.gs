@@ -62,6 +62,65 @@ function enviarCorreo(destino, asunto, html, nombreRemitente) {
 }
 
 // =======================================================================
+// CAMBIO USD → EUR DEL MOMENTO (para el coste de proveedor, que se paga en $)
+//  1º GOOGLEFINANCE en la hoja oculta "cambio" (casi en tiempo real)
+//  2º API pública del BCE (frankfurter.app, cambio de referencia diario)
+//  3º último cambio bueno guardado, o CAMBIO_USD_EUR_RESPALDO si nunca hubo
+// =======================================================================
+var CAMBIO_USD_EUR_RESPALDO = 0.86;
+
+function _cambioValido(v) {
+  v = Number(v);
+  return isFinite(v) && v > 0.5 && v < 1.5 ? v : null;
+}
+
+function _cambioGoogleFinance(ss) {
+  try {
+    var hoja = ss.getSheetByName("cambio");
+    if (!hoja) {
+      hoja = ss.insertSheet("cambio");
+      hoja.getRange("A1").setValue("USD→EUR (lo usa el webhook de pedidos, no tocar)");
+      hoja.hideSheet();
+    }
+    var celda = hoja.getRange("A2");
+    celda.setFormula('=GOOGLEFINANCE("CURRENCY:USDEUR")');
+    SpreadsheetApp.flush();
+    return _cambioValido(celda.getValue());
+  } catch (err) {
+    return null;
+  }
+}
+
+function _cambioBce() {
+  try {
+    var r = UrlFetchApp.fetch("https://api.frankfurter.app/latest?from=USD&to=EUR", { muteHttpExceptions: true });
+    if (r.getResponseCode() !== 200) return null;
+    return _cambioValido(JSON.parse(r.getContentText()).rates.EUR);
+  } catch (err) {
+    return null;
+  }
+}
+
+// Devuelve { valor, fuente }. Nunca falla: el pedido no se puede perder por esto.
+function obtenerCambioUsdEur(ss) {
+  var props = PropertiesService.getScriptProperties();
+  var valor = _cambioGoogleFinance(ss);
+  var fuente = "GOOGLEFINANCE";
+  if (!valor) { valor = _cambioBce(); fuente = "BCE"; }
+  if (valor) {
+    props.setProperty("ULTIMO_CAMBIO_USD_EUR", String(valor));
+  } else {
+    valor = _cambioValido(props.getProperty("ULTIMO_CAMBIO_USD_EUR")) || CAMBIO_USD_EUR_RESPALDO;
+    fuente = "respaldo";
+  }
+  return { valor: valor, fuente: fuente };
+}
+
+function _redondear2(n) {
+  return Math.round(n * 100) / 100;
+}
+
+// =======================================================================
 // 1. RECIBE EL PEDIDO DE LA WEB, LO REPARTE Y ORDENA LAS HOJAS (WEBHOOK)
 // =======================================================================
 function doPost(e) {
@@ -86,13 +145,21 @@ function doPost(e) {
 
     var items = data.carrito || [];
     var costeTotalPedido = 0;
+    var costeUsdTotalPedido = 0;
+    // El coste de proveedor llega en $ (item.costeUsd); se pasa a € con el
+    // cambio de este momento. Solo se consulta si el pedido trae algo en $.
+    var hayCosteUsd = items.some(function(it) { return Number(it.costeUsd) > 0; });
+    var cambio = hayCosteUsd ? obtenerCambioUsdEur(ss) : null;
     var cobroTotalPedido = 0;
     var precioEnvioParaCorreo = 0;
 
     var htmlListaAdmin = "";
 
     items.forEach(function(item) {
-      var gastoItem = Number(item.coste) || Number(item.gasto) || 0;
+      var costeUsdItem = Number(item.costeUsd) || 0;
+      var gastoItem = _redondear2((Number(item.coste) || Number(item.gasto) || 0) +
+                                  (costeUsdItem > 0 ? costeUsdItem * cambio.valor : 0));
+      costeUsdTotalPedido += costeUsdItem;
       var priceItem = Number(item.cobro) || Number(item.price) || Number(item.precio) || 0;
       var beneficioItem = priceItem - gastoItem;
 
@@ -135,7 +202,9 @@ function doPost(e) {
       htmlListaAdmin += '</td></tr></table></div>';
     });
 
-    var beneficioTotalPedido = cobroTotalPedido - costeTotalPedido;
+    costeTotalPedido = _redondear2(costeTotalPedido);
+    cobroTotalPedido = _redondear2(cobroTotalPedido);
+    var beneficioTotalPedido = _redondear2(cobroTotalPedido - costeTotalPedido);
 
     sheetPedidos.appendRow([
       fechaFormateada,
@@ -150,7 +219,9 @@ function doPost(e) {
       telefono,
       direccion,
       correoCliente,
-      codigoDescuento
+      codigoDescuento,
+      costeUsdTotalPedido || "",            // N: parte del coste pagada en $
+      cambio ? cambio.valor : ""            // O: cambio USD→EUR aplicado
     ]);
 
     // Obligamos a la nueva fila a mantener una altura fina (21 píxeles)
@@ -241,6 +312,9 @@ function doPost(e) {
                     htmlListaAdmin +
                     '<div style="background-color: #080808; color: #ffffff; padding: 15px; border-radius: 6px; text-align: right; margin-top: 20px;">' +
                     '<h2 style="margin: 0; font-size: 20px;">Total a cobrar: <span style="color: #4CAF50;">' + cobroTotalPedido + '€</span></h2>' +
+                    '<p style="margin: 8px 0 0 0; font-size: 14px; color: #dddddd;">Coste: ' + costeTotalPedido + '€' +
+                    (cambio ? ' (incluye ' + costeUsdTotalPedido + '$ a ' + cambio.valor.toFixed(4) + ' €/$, ' + cambio.fuente + ')' : '') + '</p>' +
+                    '<p style="margin: 4px 0 0 0; font-size: 14px; color: #dddddd;">Beneficio: ' + beneficioTotalPedido + '€</p>' +
                     '</div></div>';
 
     enviarCorreo(CORREO_TIENDA, asuntoAdmin, htmlAdmin, "PedimosCamis? Pedidos");

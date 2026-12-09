@@ -9561,28 +9561,48 @@ function closeCheckoutOnOverlay(e) {
   if (e.target === document.getElementById('checkout-overlay')) closeCheckout();
 }
 
+// ── Coste de proveedor ─────────────────────────────────────────────────────
+// Las camisetas se pagan al proveedor en dólares. La web manda el coste en $
+// (costeUsd) y Apps Script lo pasa a € con el cambio USD→EUR del momento del
+// pedido. Lo que el proveedor cobra en € (NBA, shorts, conjuntos, envío, tax
+// aduana) va aparte en `coste`, ya en euros.
+const COST_USD_JERSEY      = 9;  // $ camiseta normal (Fan)
+const COST_USD_PLAYER      = 3;  // $ extra Versión Player
+const COST_USD_RETRO       = 6;  // $ extra Retro
+const COST_USD_LONG_SLEEVE = 3;  // $ extra manga larga
+const COST_USD_CUSTOM      = 3;  // $ extra nombre/dorsal
+const COST_USD_PATCH       = 1;  // $ extra parche
+// Solo para mostrar el coste en € en Modo Superadmin (aproximado). El coste
+// que llega al Sheet usa el cambio real de Apps Script (obtenerCambioUsdEur).
+const COST_FX_REF = 0.86;
+
 /**
- * Coste base de proveedor 26/27 (en €, sin extras de personalización) según
- * el nombre y categorías del artículo. Compartido entre el payload del
+ * Coste base de proveedor (sin extras de personalización) según el nombre y
+ * categorías del artículo: { usd, eur }. Compartido entre el payload del
  * webhook (buildWebhookPayload) y el precio mostrado en Modo Superadmin.
  */
-function computeSupplierCostBase(name, cats) {
+function computeSupplierCost(name, cats) {
   cats = cats || [];
-  if (isChaqueta({ cats })) return CHAQUETA_COST;             // Chaquetas (dongshan)
-  if (isTrackSet({ cats })) return CHANDAL_COST;              // Conjuntos (dongshan)
-  if (cats.includes('nba')) return 15;                        // NBA: 15€ (sin cambios, fuera del alcance 26/27)
-  if (isShortProduct({ nameEn: name, cats })) return 6;        // Shorts: 6€ (sin cambios, fuera del alcance 26/27)
-  if (PLAYER_RE.test(name)) return 10.5;                       // Versión Player
-  if (cats.includes('retro') || /\bretro\b/i.test(name)) return 13; // Versión Retro
-  return 7.90;                                                 // Versión Fan / por defecto
+  if (isChaqueta({ cats })) return { usd: 0, eur: CHAQUETA_COST };   // Chaquetas (dongshan, €)
+  if (isTrackSet({ cats })) return { usd: 0, eur: CHANDAL_COST };    // Conjuntos (dongshan, €)
+  if (cats.includes('nba')) return { usd: 0, eur: 15 };              // NBA: 15€
+  if (isShortProduct({ nameEn: name, cats })) return { usd: 0, eur: 6 }; // Shorts: 6€
+  const isRetro = cats.includes('retro') || /\bretro\b/i.test(name);
+  return {
+    usd: COST_USD_JERSEY
+       + (PLAYER_RE.test(name) ? COST_USD_PLAYER : 0)
+       + (isRetro ? COST_USD_RETRO : 0)
+       + (LONG_SLEEVE_RE.test(name) ? COST_USD_LONG_SLEEVE : 0),
+    eur: 0,
+  };
 }
 
 /** Precio de coste mostrado en Modo Superadmin (base + manga larga, sin
- *  extras de personalización que dependen de elecciones del cliente). */
+ *  extras de personalización que dependen de elecciones del cliente), en €
+ *  con el cambio de referencia COST_FX_REF. */
 function getSupplierCostPrice(p) {
-  const base = computeSupplierCostBase(p.nameEn, p.cats);
-  const ls   = LONG_SLEEVE_RE.test(p.nameEn) ? 2.59 : 0;
-  return Math.round((base + ls) * 100) / 100;
+  const c = computeSupplierCost(p.nameEn, p.cats);
+  return Math.round((c.eur + c.usd * COST_FX_REF) * 100) / 100;
 }
 
 /** Precio a mostrar en tarjetas/modal: coste real en Modo Superadmin, precio
@@ -9606,19 +9626,16 @@ function buildWebhookPayload(nombre, telefono, correo, direccion, metodoPago) {
       ? Math.round(effPrice * EUR_RATE * 100) / 100
       : effPrice;
 
-    // ── Coste nuevo proveedor 26/27 (valores internos en €, al céntimo) ───────
+    // ── Coste de proveedor: parte en $ (costeUsd) y parte en € (coste) ────────
+    // Apps Script convierte costeUsd con el cambio del momento y lo suma a coste.
     const cats      = item.cats || [];
-    const costeBase = computeSupplierCostBase(item.name, cats);
-    // Extras de personalización
-    const hasDorsal     = dorsal && (dorsal.name || dorsal.number);
-    const hasPatch      = patch && patch.label && patch.label !== 'Sin parches';
-    const hasLongSleeve = LONG_SLEEVE_RE.test(item.name);
-    const coste = Math.round((
-      costeBase
-      + (hasDorsal && !cats.includes('nba') ? 2.6 : 0)   // en NBA la personalización no cuesta
-      + (hasLongSleeve ? 2.59 : 0)
-      + (hasPatch ? 0.86 : 0)
-    ) * 100) / 100;
+    const base      = computeSupplierCost(item.name, cats);
+    const hasDorsal = dorsal && (dorsal.name || dorsal.number);
+    const hasPatch  = patch && patch.label && patch.label !== 'Sin parches';
+    const costeUsd  = base.usd
+      + (hasDorsal && !cats.includes('nba') ? COST_USD_CUSTOM : 0)  // en NBA la personalización no cuesta
+      + (hasPatch ? COST_USD_PATCH : 0);
+    const coste = Math.round(base.eur * 100) / 100;
 
     const row = {
       jersey:   item.name,
@@ -9627,8 +9644,9 @@ function buildWebhookPayload(nombre, telefono, correo, direccion, metodoPago) {
       patches:  patch ? patch.label : '',
       size:     item.size,
       picture:  item.img || '',
-      cobro,   // número puro — Google Sheets lo lee como numeric
-      coste,   // número puro — Google Sheets lo lee como numeric
+      cobro,     // número puro (€) — Google Sheets lo lee como numeric
+      coste,     // parte del coste ya en € (NBA, shorts, conjuntos)
+      costeUsd,  // parte del coste en $; Apps Script la pasa a € con el cambio del momento
     };
 
     // Repetir la fila tantas veces como qty (sin campo cantidad: el backend no lo espera)
