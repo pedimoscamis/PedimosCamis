@@ -7887,7 +7887,7 @@ const EUR_RATE = 0.90; // conversión USD → EUR en modo socio
 const USD_RATE = 0.85; // conversión EUR → USD  en modo normal EN
 const SHIPPING_COST   = 5;    // €  precio de envío a domicilio que paga el cliente
 const SHIPPING_REAL_COST_USD = 5;   // $ coste real del envío para mí (Apps Script lo pasa a € con el cambio del pedido)
-const HOME_DELIVERY_EXTRA_COST_USD = 3.1; // $ tax aduana: coste fijo extra en todo pedido a domicilio (incluso con envío gratis)
+const HOME_DELIVERY_EXTRA_COST_USD = 3; // $ tax aduana: coste fijo extra en todo pedido a domicilio (incluso con envío gratis)
 const SHIPPING_FREE_AT = 5;   // nº de camisetas a partir del cual el envío es gratis
 
 // ── Webhook Google Sheets ─────────────────────────────────────────────────
@@ -7907,7 +7907,8 @@ const NORMAL_RETRO         = 22;
 // sudaderas (proveedor dongshan, agent/update-tracksuits.js). Mismo precio. ──
 const CHANDAL_PRICE_NORMAL = 50;     // € finales que paga el cliente
 const CHANDAL_PRICE_SOCIO  = 40;     // € finales en modo socio
-const CHANDAL_COST_USD     = 37.5;   // $ coste proveedor (antes 32,34 €)
+const CHANDAL_COST_USD     = 35;     // $ coste proveedor de los chándals (categoría 'chandals')
+const TRACKSET_COST_USD    = 40;     // $ coste del resto de conjuntos (chaquetas con capucha, sudaderas)
 // Artículos NBA agrupados: un solo artículo con varios jugadores/dorsales (p.variants)
 const hasVariants = p => Array.isArray(p.variants) && p.variants.length > 1;
 const variantLabel = v => v.name ? `${v.name} #${v.number}` : (lang === 'es' ? 'Sin nombre ni dorsal' : 'No name or number');
@@ -7918,7 +7919,7 @@ const nbaKindLabel = p => !(p.cats || []).includes('nba') ? null
 const TRACKSET_CATS = ['chandals', 'chaquetas', 'chaquetascapucha', 'sudaderas'];
 // Chaquetas (solo la categoría 'chaquetas'): precio y coste propios
 const CHAQUETA_PRICE_NORMAL = 60;    // € finales que paga el cliente (modo normal)
-const CHAQUETA_COST_USD     = 48.5;  // $ coste proveedor (antes 41,54 €)
+const CHAQUETA_COST_USD     = 40;    // $ coste proveedor
 const isChaqueta = p => (p.cats || []).includes('chaquetas');
 const isTrackSet = p => (p.cats || []).some(c => TRACKSET_CATS.includes(c));
 // Talla niño/adulto (filtro "Talla" de todas las categorías que mezclan ambas)
@@ -9795,8 +9796,8 @@ const COST_USD_RETRO       = 6;    // $ extra Retro
 const COST_USD_LONG_SLEEVE = 3;    // $ extra manga larga
 const COST_USD_CUSTOM      = 3;    // $ extra nombre/dorsal
 const COST_USD_PATCH       = 1;    // $ extra parche
-const COST_USD_NBA         = 17.5; // $ NBA (antes 15 €)
-const COST_USD_SHORTS      = 7;    // $ pantalón corto (antes 6 €)
+const COST_USD_NBA         = 18;   // $ NBA
+const COST_USD_SHORTS      = 7;    // $ pantalón corto
 // Solo para mostrar el coste en € en Modo Superadmin (aproximado). El coste
 // que llega al Sheet usa el cambio real de Apps Script (obtenerCambioUsdEur).
 const COST_FX_REF = 0.86;
@@ -9809,7 +9810,8 @@ const COST_FX_REF = 0.86;
 function computeSupplierCostUsd(name, cats) {
   cats = cats || [];
   if (isChaqueta({ cats })) return CHAQUETA_COST_USD;           // Chaquetas (dongshan)
-  if (isTrackSet({ cats })) return CHANDAL_COST_USD;            // Conjuntos (dongshan)
+  if (cats.includes('chandals')) return CHANDAL_COST_USD;       // Chándals (dongshan)
+  if (isTrackSet({ cats })) return TRACKSET_COST_USD;           // Resto de conjuntos (dongshan)
   if (cats.includes('nba')) return COST_USD_NBA;
   if (isShortProduct({ nameEn: name, cats })) return COST_USD_SHORTS;
   const isRetro = cats.includes('retro') || /\bretro\b/i.test(name);
