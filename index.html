@@ -3799,6 +3799,41 @@
     @keyframes acctInL { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
     @keyframes acctInU { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
     .acct-grab { display: none; }
+    /* ── Finalizar pedido a pantalla completa (como el carrito) ───────── */
+    #checkout-overlay {
+      display: block !important; padding: 0; background: var(--bg);
+      -webkit-backdrop-filter: none; backdrop-filter: none;
+      visibility: hidden; transform: translateX(100%);
+      transition: transform .38s var(--ui-ease), visibility 0s .38s;
+    }
+    #checkout-overlay.open { visibility: visible; transform: none; transition: transform .38s var(--ui-ease), visibility 0s; }
+    #checkout-modal {
+      max-width: none; width: 100%; height: 100%; max-height: none;
+      border: 0; border-radius: 0; padding: 0; background: var(--bg);
+      overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+    }
+    #checkout-topbar {
+      position: sticky; top: 0; z-index: 5;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      height: 56px; padding: 0 12px; padding-top: env(safe-area-inset-top);
+      background: rgba(8,8,8,.88); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);
+      border-bottom: 1px solid rgba(255,255,255,.08); font-family: var(--ui-font);
+    }
+    #checkout-back {
+      justify-self: start; display: inline-flex; align-items: center; gap: 2px;
+      background: none; border: 0; color: var(--ui-blue); cursor: pointer;
+      font: 500 16px var(--ui-font); padding: 8px 6px;
+    }
+    #checkout-back svg { width: 20px; height: 20px; }
+    #checkout-topbar-title { font-size: 16px; font-weight: 600; letter-spacing: -.01em; color: #fff; }
+    #checkout-x {
+      justify-self: end; width: 32px; height: 32px; border-radius: 50%; border: 0; cursor: pointer;
+      background: rgba(255,255,255,.12); color: rgba(255,255,255,.8);
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    #checkout-x svg { width: 12px; height: 12px; }
+    #checkout-inner { max-width: 600px; margin: 0 auto; padding: 28px 24px calc(48px + env(safe-area-inset-bottom)); }
+    @media (max-width: 600px) { #checkout-inner { padding: 20px 16px calc(40px + env(safe-area-inset-bottom)); } }
     .sh-row[hidden], .sh-list[hidden], .sh-empty[hidden] { display: none !important; }
     #account-modal .acct-card .account-input:last-of-type { margin-bottom: 12px; }
     #account-modal .acct-card > .account-primary { margin-top: 2px; }
@@ -4548,7 +4583,13 @@
 
 <!-- ─── Checkout Modal ─────────────────────────────────────────────────── -->
 <div id="checkout-overlay" onclick="closeCheckoutOnOverlay(event)">
-  <div id="checkout-modal">
+  <div id="checkout-modal" role="dialog" aria-modal="true">
+    <div id="checkout-topbar">
+      <button type="button" id="checkout-back" onclick="checkoutBackToCart()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span id="checkout-back-label">Carrito</span></button>
+      <span id="checkout-topbar-title">Finalizar pedido</span>
+      <button type="button" id="checkout-x" onclick="closeCheckout()" aria-label="Cerrar"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11"/></svg></button>
+    </div>
+    <div id="checkout-inner">
     <h2 id="checkout-title" data-i18n="order_summary">RESUMEN DEL PEDIDO</h2>
     <div id="checkout-items-list"></div>
     <div id="shipping-upsell" class="tier-box" aria-live="polite"></div>
@@ -4691,7 +4732,8 @@
       <span data-i18n="back_shopping">← Seguir comprando</span>
     </button>
   </div>
-</div>
+    </div><!-- /#checkout-inner -->
+  </div>
 
 <!-- ─── La Galería ─────────────────────────────────────────────────────── -->
 <section id="gallery-section">
@@ -11005,6 +11047,9 @@ function openCheckout(e) {
   closeCart();
 
   const isEs = lang === 'es';
+  document.getElementById('checkout-back-label').textContent = isEs ? 'Carrito' : 'Cart';
+  document.getElementById('checkout-topbar-title').textContent = isEs ? 'Finalizar pedido' : 'Checkout';
+  document.getElementById('checkout-modal').scrollTop = 0;
 
   // Items list — image + name + price breakdown
   const itemsEl = document.getElementById('checkout-items-list');
@@ -11168,6 +11213,7 @@ function closeCheckout() {
   document.body.style.overflow = ''; document.body.classList.remove('modal-open'); document.documentElement.classList.remove('modal-open');
 }
 
+function checkoutBackToCart() { closeCheckout(); setTimeout(openCart, 60); }
 function closeCheckoutOnOverlay(e) {
   if (e.target === document.getElementById('checkout-overlay')) closeCheckout();
 }
