@@ -7463,7 +7463,7 @@ const UISheet = (() => {
 // desliza hasta la categoría activa. En móvil siempre; en PC solo si
 // CATBAR_V2_PC = true (o con ?navv2 en la URL para probarla).
 // ═══════════════════════════════════════════════════════════════════════════
-const CATBAR_V2_PC = false;
+const CATBAR_V2_PC = true;
 function isNavV2() { return document.documentElement.classList.contains('nav-v2'); }
 function applyNavV2() {
   const on = CATBAR_V2_PC || window.innerWidth <= 768 || /[?&]navv2\b/.test(location.search);
