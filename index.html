@@ -5603,8 +5603,8 @@ const T = {
     price_fmt: (price) => {
       if (socioMode) {
         // price = USD → mostrar EUR grande, USD chico
-        const eur = (price * EUR_RATE).toFixed(2).replace('.', ',');
-        return { main: `${eur}€`, sub: `${price}$ (× ${EUR_RATE})` };
+        const eur = Number.isInteger(price) ? price : price.toFixed(2).replace('.', ',');
+        return { main: `${eur}€`, sub: '' };
       }
       // precio directo en €
       const fmt = Number.isInteger(price) ? price : price.toFixed(2).replace('.', ',');
@@ -5697,8 +5697,8 @@ const T = {
     price_fmt: (price) => {
       if (socioMode) {
         // price = USD → show EUR big, USD×rate small
-        const eur = (price * EUR_RATE).toFixed(2);
-        return { main: `$${price}`, sub: `(× ${EUR_RATE} = ${eur}€)` };
+        const eur = Number.isInteger(price) ? price : price.toFixed(2);
+        return { main: `${eur}€`, sub: '' };
       }
       // Normal EN: display in € (store operates in euros)
       const fmt = Number.isInteger(price) ? price : price.toFixed(2);
@@ -9366,7 +9366,7 @@ function renderGrid() { /* no-op: init usa renderAll tras cargar datos */ }
 // applyDiscount ya no aplica % adicional — cada modo tiene sus propios precios
 function applyDiscount(price) { return price; }
 
-const EUR_RATE = 0.90; // conversión USD → EUR en modo socio
+const EUR_RATE = 1; // modo socio: cambio x1 (19$ de coste = 19€); el precio socio es el coste de proveedor en $
 const USD_RATE = 0.85; // conversión EUR → USD  en modo normal EN
 const SHIPPING_COST   = 5;    // €  precio de envío a domicilio que paga el cliente
 const SHIPPING_REAL_COST_USD = 5;   // $ coste real del envío para mí (Apps Script lo pasa a € con el cambio del pedido)
@@ -9487,10 +9487,11 @@ function primaryCat(p) {
 function getBasePrice(p) {
   const price = computeBasePrice(p);
   if (socioMode) {
-    // Segunda Estrella: +1€ sobre el precio que le correspondería normalmente.
-    // Subida general de +1€ (en $, equivalente a +1€ reales tras la conversión).
-    const withSpecials = isSpainTwoStar(p) ? price + 1 : price;
-    return withSpecials + 1 / EUR_RATE;
+    // Socio = coste de proveedor en $ con cambio x1 (9$ camiseta, +3 player, +3 manga larga,
+    // +6 retro…; dorsal +3 y parche +1 se suman aparte). Precio manual y cortavientos, como antes.
+    if (p.priceOverride && p.priceUsd != null) return p.priceUsd;
+    if (!isTrackSet(p) && WINDBREAKER_RE.test(p.nameEn)) return 34.2;
+    return computeSupplierCostUsd(p.nameEn, p.cats);
   }
   // Modo normal: subida general de +2€ a todo el catálogo (artículos, no
   // personalización ni envío, que se calculan aparte). La Segunda Estrella ya
@@ -11305,14 +11306,13 @@ function updateCheckoutTotals() {
 
   // ── Filas de precio base ─────────────────────────────────────────────────
   if (socioMode && !adminMode) {
+    // Cambio x1: el total en $ ya es el total en € (sin fila de conversión)
     subtotalRow.style.display   = '';
-    conversionRow.style.display = '';
+    conversionRow.style.display = 'none';
     discountRow.style.display   = 'none';
     document.getElementById('co-coupon-expiry').style.display = 'none';
-    document.getElementById('co-subtotal-label').textContent   = 'Total ($)';
-    document.getElementById('co-subtotal').textContent         = fmtUsd(raw);
-    document.getElementById('co-conversion-label').textContent = `× ${EUR_RATE} =`;
-    document.getElementById('co-conversion-val').textContent   = fmtEur(baseEur);
+    document.getElementById('co-subtotal-label').textContent   = 'Subtotal';
+    document.getElementById('co-subtotal').textContent         = fmtEur(baseEur);
   } else if (discountMode || variableCouponMode) {
     subtotalRow.style.display   = 'none';
     conversionRow.style.display = 'none';
@@ -11503,7 +11503,7 @@ function openCheckout(e) {
       ? Math.round(lineUnitSocio * qty * 100) / 100
       : lineUnitNorm * qty;
     const itemTotalStr  = socioMode
-      ? `${fmtUsd(effUnit * qty)} → ${fmtEur(lineTotal)}`
+      ? fmtEur(lineTotal)
       : fmtEur(lineTotal);
 
     row.innerHTML = `
