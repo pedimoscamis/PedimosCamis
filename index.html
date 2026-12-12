@@ -1224,6 +1224,114 @@
     #load-more-btn:hover { border-color: var(--accent); color: var(--text); }
     #load-more-sentinel { height: 1px; }
 
+    /* ─── Portada de liga (LaLiga, Premier, Serie A…) ───────────────────────
+       Tarjeta con el logo de la liga (o el escudo del equipo elegido) y debajo
+       un carril de escudos para saltar a cada equipo sin abrir filtros. */
+    #league-hub { display: none; margin: 0 0 18px; }
+    #league-hub.on { display: block; }
+    .lh-card {
+      --lh-a: #e8173c; --lh-b: transparent;
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; gap: 18px;
+      padding: 22px 24px; border-radius: 22px;
+      border: 1px solid rgba(255,255,255,.07);
+      background:
+        radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--lh-a) 34%, transparent) 0%, transparent 60%),
+        radial-gradient(90% 120% at 100% 100%, color-mix(in srgb, var(--lh-b) 22%, transparent) 0%, transparent 65%),
+        #121214;
+      transition: background .35s;
+    }
+    .lh-logo {
+      width: 64px; height: 64px; flex-shrink: 0; border-radius: 18px;
+      display: grid; place-items: center;
+      background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.45);
+    }
+    .lh-logo img { width: 72%; height: 72%; object-fit: contain; }
+    .lh-logo.crest { background: rgba(255,255,255,.06); box-shadow: none; }
+    .lh-logo.crest img { width: 86%; height: 86%; filter: drop-shadow(0 6px 14px rgba(0,0,0,.5)); }
+    .lh-logo.icon, .lh-crest.league.icon { background: rgba(255,255,255,.1); color: #fff; box-shadow: none; }
+    .lh-logo .cat-icon { width: 30px; height: 30px; }
+    .lh-logo .cat-icon, .lh-crest .cat-icon { display: block; }
+    .lh-logo .cat-icon svg, .lh-crest .cat-icon svg { width: 100%; height: 100%; display: block; }
+    .lh-txt { min-width: 0; }
+    .lh-eyebrow {
+      font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      color: rgba(255,255,255,.55);
+    }
+    .lh-title {
+      font-family: 'Bebas Neue', sans-serif; font-size: 44px; line-height: .95;
+      letter-spacing: .5px; margin-top: 4px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .lh-meta { font-size: 13px; color: rgba(255,255,255,.6); margin-top: 6px; }
+    .lh-back {
+      margin-left: auto; flex-shrink: 0; align-self: center;
+      background: rgba(255,255,255,.08); color: #fff; border: 0; cursor: pointer;
+      font: 600 13px 'Barlow', sans-serif; padding: 9px 16px; border-radius: 999px;
+      transition: background .2s;
+    }
+    .lh-back:hover { background: rgba(255,255,255,.16); }
+
+    .lh-rail-wrap { position: relative; margin-top: 14px; }
+    .lh-rail {
+      display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x proximity;
+      scrollbar-width: none; padding: 2px 2px 4px;
+      -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
+              mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
+    }
+    .lh-rail.at-end { -webkit-mask-image: none; mask-image: none; }
+    .lh-rail::-webkit-scrollbar { display: none; }
+    .lh-team {
+      flex: 0 0 auto; width: 78px; scroll-snap-align: start;
+      display: flex; flex-direction: column; align-items: center; gap: 7px;
+      padding: 8px 2px 6px; border: 0; background: none; cursor: pointer;
+      color: var(--muted); font: 500 11.5px/1.2 'Barlow', sans-serif;
+      border-radius: 14px; transition: color .2s, background .2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .lh-team:hover { color: #fff; background: rgba(255,255,255,.04); }
+    .lh-crest {
+      width: 56px; height: 56px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: #18181b; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
+      transition: box-shadow .2s, transform .2s;
+    }
+    .lh-crest img { width: 64%; height: 64%; object-fit: contain; }
+    .lh-crest.league { background: #fff; }
+    .lh-crest.league img { width: 58%; height: 58%; }
+    .lh-crest .cat-icon { width: 26px; height: 26px; }
+    .lh-team:active .lh-crest { transform: scale(.94); }
+    .lh-team .lh-name {
+      max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .lh-team.on { color: #fff; font-weight: 700; }
+    .lh-team.on .lh-crest { box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), 0 0 0 2px #080808, 0 0 0 4px var(--lh-ring, #fff); }
+    .lh-arrow {
+      display: none; position: absolute; top: 22px; z-index: 2;
+      width: 34px; height: 34px; border-radius: 50%; border: 0; cursor: pointer;
+      background: rgba(40,40,44,.92); color: #fff; place-items: center;
+      box-shadow: 0 4px 14px rgba(0,0,0,.5);
+    }
+    .lh-arrow.prev { left: -6px; } .lh-arrow.next { right: -6px; }
+    @media (hover: hover) and (pointer: fine) {
+      .lh-rail-wrap:hover .lh-arrow.show { display: grid; }
+    }
+    @media (max-width: 700px) {
+      #league-hub { margin: 0 0 12px; }
+      .lh-card { padding: 16px; gap: 14px; border-radius: 18px; }
+      .lh-logo { width: 52px; height: 52px; border-radius: 15px; }
+      .lh-title { font-size: 34px; }
+      .lh-meta { font-size: 12px; }
+      .lh-back { padding: 8px 12px; font-size: 12px; }
+      .lh-rail { margin: 0 -14px; padding: 2px 14px 4px; scroll-padding: 0 14px; }
+      .lh-team { width: 70px; }
+      .lh-crest { width: 52px; height: 52px; }
+    }
+    @media (max-width: 480px) {
+      .lh-rail { margin: 0 -10px; padding: 2px 10px 4px; scroll-padding: 0 10px; }
+    }
+
+
     /* ─── Banner "¿No encuentras lo que buscas?" ──────────────────────────── */
     #request-banner {
       display: none;
@@ -4432,6 +4540,7 @@
 
 <!-- ─── Grid ───────────────────────────────────────────────────────────── -->
 <main id="main">
+  <section id="league-hub" aria-label="Liga"></section>
   <div id="team-banner">
     <div>
       <div id="team-banner-name"></div>
@@ -8654,6 +8763,151 @@ function filterToTeam(cat, teamName) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+// ─── Portada de liga ─────────────────────────────────────────────────────
+// Al entrar en LaLiga, Premier, Serie A, Bundesliga, Ligue 1 o Selecciones se
+// muestra una tarjeta con la liga y un carril de escudos (equipos con más
+// camisetas primero). Pulsar un escudo filtra por ese equipo sin perder el
+// resto de filtros; la tarjeta pasa a mostrar el equipo con sus colores.
+const LEAGUE_HUB = {
+  laliga:      { tint: '#ff4b44', eyebrow: ['Liga española', 'Spanish league'] },
+  premier:     { tint: '#8a3cff', eyebrow: ['Liga inglesa', 'English league'] },
+  seriea:      { tint: '#1a73ff', eyebrow: ['Liga italiana', 'Italian league'] },
+  bundesliga:  { tint: '#e3051b', eyebrow: ['Liga alemana', 'German league'] },
+  ligue1:      { tint: '#5b7cff', eyebrow: ['Liga francesa', 'French league'] },
+  selecciones: { tint: '#c9a227', eyebrow: ['Fútbol internacional', 'International football'] },
+};
+// Nombres cortos para que quepan bajo el escudo sin cortarse
+const LH_SHORT = {
+  'Atlético Madrid': 'Atlético', 'Athletic Bilbao': 'Athletic', 'Rayo Vallecano': 'Rayo',
+  'Real Sociedad': 'R. Sociedad', 'Manchester United': 'Man United', 'Manchester City': 'Man City',
+  'Crystal Palace': 'C. Palace', 'Bayern Munich': 'Bayern', 'Borussia Dortmund': 'Dortmund',
+  'Bayer Leverkusen': 'Leverkusen', 'Eintracht Frankfurt': 'Frankfurt', 'Werder Bremen': 'Bremen',
+  'Corea del Sur': 'Corea Sur', 'Costa de Marfil': 'C. Marfil', 'Irlanda del Norte': 'Irlanda N.',
+  'Guinea Ecuatorial': 'Guinea Ec.', 'Emiratos Árabes Unidos': 'Emiratos', 'Nueva Zelanda': 'N. Zelanda',
+};
+const _lhCache = {};
+function leagueHubData(cat) {
+  const c = _lhCache[cat];
+  if (c && c.n === allProducts.length) return c;
+  const counts = new Map();
+  let total = 0;
+  for (const p of allProducts) {
+    if (!p.img || !inCategory(p, cat)) continue;
+    total++;
+    const tm = teamOf(p);
+    if (tm && TEAM_THEMES[tm]) counts.set(tm, (counts.get(tm) || 0) + 1);
+  }
+  const teams = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'es'));
+  return (_lhCache[cat] = { n: allProducts.length, total, teams, counts });
+}
+
+function renderLeagueHub() {
+  const hub = document.getElementById('league-hub');
+  if (!hub) return;
+  const cfg = LEAGUE_HUB[activeCat];
+  if (!cfg || searchQuery || !allProducts.length) {
+    hub.classList.remove('on'); hub.innerHTML = '';
+    return;
+  }
+  const es   = lang !== 'en';
+  const data = leagueHubData(activeCat);
+  const sel  = [...activeFilters.teams];
+  const one  = sel.length === 1 && TEAM_THEMES[sel[0]] ? sel[0] : null;
+  const leagueName = t().cat_labels[activeCat] || t().cats[activeCat] || activeCat;
+  const logoTag = (cls) => LEAGUE_LOGOS[activeCat]
+    ? `<img src="${LEAGUE_LOGOS[activeCat]}" alt="" class="${cls || ''}">`
+    : catIconHtml(activeCat);
+  const crestUrl = (tm) => `${TEAM_LOGO_BASE}${TEAM_THEMES[tm][2]}.webp`;
+  const fmtN = (n) => n.toLocaleString(es ? 'es-ES' : 'en-GB');
+  const prevScroll = hub.querySelector('.lh-rail')?.scrollLeft || 0;
+
+  let card;
+  if (one) {
+    const th = TEAM_THEMES[one];
+    const n  = data.counts.get(one) || currentFiltered.length;
+    card = `<div class="lh-card" style="--lh-a:${th[0]};--lh-b:${th[1]}">
+      <div class="lh-logo crest"><img src="${crestUrl(one)}" alt="" onerror="this.style.visibility='hidden'"></div>
+      <div class="lh-txt">
+        <div class="lh-eyebrow">${escHtml(leagueName)}</div>
+        <div class="lh-title">${escHtml(one)}</div>
+        <div class="lh-meta">${fmtN(n)} ${es ? (n === 1 ? 'camiseta' : 'camisetas') : (n === 1 ? 'jersey' : 'jerseys')}</div>
+      </div>
+      <button class="lh-back" type="button" onclick="leagueHubPick(null)">${es ? 'Ver todo' : 'See all'}</button>
+    </div>`;
+  } else {
+    card = `<div class="lh-card" style="--lh-a:${cfg.tint}">
+      <div class="lh-logo${LEAGUE_LOGOS[activeCat] ? '' : ' icon'}">${logoTag()}</div>
+      <div class="lh-txt">
+        <div class="lh-eyebrow">${escHtml(cfg.eyebrow[es ? 0 : 1])}</div>
+        <div class="lh-title">${escHtml(leagueName)}</div>
+        <div class="lh-meta">${fmtN(data.total)} ${es ? 'camisetas' : 'jerseys'} · ${data.teams.length} ${activeCat === 'selecciones' ? (es ? 'selecciones' : 'teams') : (es ? 'equipos' : 'teams')}</div>
+      </div>
+    </div>`;
+  }
+
+  const ring = one ? TEAM_THEMES[one][0] : cfg.tint;
+  const items = [`<button class="lh-team${sel.length ? '' : ' on'}" type="button" data-team="">
+      <span class="lh-crest league${LEAGUE_LOGOS[activeCat] ? '' : ' icon'}">${logoTag()}</span><span class="lh-name">${es ? 'Todos' : 'All'}</span></button>`]
+    .concat(data.teams.map(([tm]) => `<button class="lh-team${activeFilters.teams.has(tm) ? ' on' : ''}" type="button" data-team="${escHtml(tm)}" title="${escHtml(tm)}">
+      <span class="lh-crest"><img loading="lazy" src="${crestUrl(tm)}" alt="" onerror="this.style.visibility='hidden'"></span><span class="lh-name">${escHtml(LH_SHORT[tm] || tm)}</span></button>`));
+
+  hub.innerHTML = card + (data.teams.length > 1 ? `<div class="lh-rail-wrap" style="--lh-ring:${ring}">
+      <button class="lh-arrow prev" type="button" aria-label="${es ? 'Anteriores' : 'Previous'}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <div class="lh-rail" role="list">${items.join('')}</div>
+      <button class="lh-arrow next" type="button" aria-label="${es ? 'Siguientes' : 'Next'}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>` : '');
+  hub.classList.add('on');
+
+  // El banner de equipo antiguo sobra: la tarjeta ya muestra el equipo
+  const banner = document.getElementById('team-banner');
+  if (banner) banner.style.display = 'none';
+
+  const rail = hub.querySelector('.lh-rail');
+  if (!rail) return;
+  rail.querySelectorAll('.lh-team').forEach(b => b.onclick = () => leagueHubPick(b.dataset.team || null));
+  const prev = hub.querySelector('.lh-arrow.prev'), next = hub.querySelector('.lh-arrow.next');
+  const syncArrows = () => {
+    const max = rail.scrollWidth - rail.clientWidth - 2;
+    prev.classList.toggle('show', rail.scrollLeft > 2);
+    next.classList.toggle('show', rail.scrollLeft < max);
+    rail.classList.toggle('at-end', rail.scrollLeft >= max);
+  };
+  const page = (dir) => rail.scrollBy({ left: dir * rail.clientWidth * 0.8, behavior: 'smooth' });
+  prev.onclick = () => page(-1);
+  next.onclick = () => page(1);
+  rail.addEventListener('scroll', syncArrows, { passive: true });
+  rail.scrollLeft = prevScroll;
+  // Que el equipo elegido quede a la vista dentro del carril
+  const on = rail.querySelector('.lh-team.on');
+  if (on && on.dataset.team) {
+    const l = on.offsetLeft - rail.offsetLeft, r = l + on.offsetWidth;
+    if (l < rail.scrollLeft || r > rail.scrollLeft + rail.clientWidth)
+      rail.scrollTo({ left: l - rail.clientWidth / 2 + on.offsetWidth / 2, behavior: 'smooth' });
+  }
+  requestAnimationFrame(syncArrows);
+}
+
+function leagueHubPick(team) {
+  const was = [...activeFilters.teams];
+  activeFilters.teams.clear();
+  if (team && !(was.length === 1 && was[0] === team)) {
+    activeFilters.teams.add(team);
+    try { localStorage.setItem(FAV_TEAM_KEY, team); } catch (e) {}
+    markFavTeamChip(team);
+    seasonSortDir = 'desc';
+  } else {
+    seasonSortDir = RELEVANCE_CATS.has(activeCat) ? 'relevance' : 'desc';
+  }
+  buildFilterBar();
+  renderAll();
+  // Si la tarjeta quedó por encima de la pantalla, volver a ella
+  const hub = document.getElementById('league-hub');
+  const sticky = document.getElementById('sticky-wrapper');
+  if (hub && hub.getBoundingClientRect().top < (sticky ? sticky.offsetHeight : 0)) {
+    window.scrollTo({ top: hub.getBoundingClientRect().top + window.scrollY - (sticky ? sticky.offsetHeight : 0) - 12, behavior: 'smooth' });
+  }
+}
+
 // ─── Flash Events ────────────────────────────────────────────────────────
 const UCL_DISCOUNT   = 0.10; // 10 %
 // Todas las fuentes de descuento flash — usada para unificar la lógica del carrito
@@ -8934,6 +9188,7 @@ function renderAll() {
   applyTeamTheme();
   currentFiltered = getFiltered();
   displayedCount  = 0;
+  renderLeagueHub();
 
   // Precargar las primeras 24 imágenes antes de insertar el DOM
   preloadImages(currentFiltered, 24);
@@ -9017,9 +9272,9 @@ const REQ_CARD_POS = 6; // la tarjeta va tras la 6.ª camiseta (o al final si ha
 
 /** Qué está buscando el usuario ahora mismo (búsqueda o equipo), para el email. */
 function currentRequestContext() {
-  const tb = document.getElementById('team-banner');
-  const team = tb && getComputedStyle(tb).display !== 'none'
-    ? (document.getElementById('team-banner-name')?.textContent || '').trim() : '';
+  // Equipo elegido (por filtro, por el banner o por el carril de escudos de la liga)
+  const ts = [...activeFilters.teams];
+  const team = ts.length === 1 && activeCat !== 'all' ? ts[0] : '';
   const q = (document.getElementById('search')?.value || '').trim();
   return team || q || '';
 }
