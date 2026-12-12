@@ -438,9 +438,6 @@
     .tier-box.compact .tier-track { height: 50px; margin-top: 10px; }
     .tier-box.compact .tier-qty { display: none; }
     .badge-pack { background: linear-gradient(135deg, #38bd94, #2a9d8f); }
-    @media (prefers-reduced-motion: reduce) {
-      .tier-fill, .tier-node.next .tier-dot { animation: none; }
-    }
 
     /* ─── Precio tachado (modo 33%) ─────────────────────────── */
     .price-original {
@@ -612,9 +609,6 @@
       .promo-long { display: none; }
       .promo-short { display: inline; }
       .promo-hero-kicker { font-size: 10px; letter-spacing: .08em; padding: 5px 12px; white-space: nowrap; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      #promo-bar::after, #hero > #promo-snow { animation: none; }
     }
     /* ═══ /PROMO ═══ */
 
@@ -1090,11 +1084,6 @@
     /* Chip "tu equipo" (último equipo que visitó el usuario) */
     .hero-team-chip.is-fav { border-color: var(--accent); background: rgba(232,23,60,.18); }
     .hero-team-chip.is-fav::after { content: '★'; color: var(--accent); font-size: 11px; margin-left: 2px; }
-
-    @media (prefers-reduced-motion: reduce) {
-      #vt-ticker-track, .vt-card.active .vt-par, #vt-info.vt-swap > * { animation: none; }
-      .vt-card, .vt-flip { transition-duration: .01s; }
-    }
 
     /* ─── Línea de confianza — discreta, reutilizable (Hero y Checkout) ─── */
     .trust-line {
@@ -2425,6 +2414,8 @@
       display: flex;
       gap: 14px;
       overflow-x: auto;
+      /* hueco arriba para que el hover (translateY -4px) no recorte el borde superior */
+      padding-top: 8px; margin-top: -8px;
       padding-bottom: 6px;
       scrollbar-width: thin;
       scrollbar-color: #333 transparent;
@@ -2530,6 +2521,8 @@
       display: flex;
       gap: 14px;
       overflow-x: auto;
+      /* hueco arriba para que el hover (translateY -4px) no recorte el borde superior */
+      padding-top: 8px; margin-top: -8px;
       padding-bottom: 6px;
       scrollbar-width: thin;
       scrollbar-color: #333 transparent;
@@ -3869,10 +3862,6 @@
       .acct-grab::before { content: ''; width: 36px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.28); }
       #account-close { top: 22px; right: 16px; }
       #account-modal .account-tabs { margin-top: 6px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      #ui-sheet, #account-modal, #mob-user-dropdown, .cat-ink, .acct-seg-ink { transition-duration: .01s !important; }
-      .acct-in-r, .acct-in-l, .acct-in-u, .sheet-pane-in-r, .sheet-pane-in-l { animation: none; }
     }
 
   </style>
@@ -6060,7 +6049,9 @@ const vt = {
   flipped: false,
   hover: false,
   timerId: null,
-  reduceMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  // Las animaciones se mantienen aunque el sistema pida "reducir movimiento"
+  // (muchos Windows lo traen activado y la web se quedaba quieta).
+  reduceMotion: false,
 };
 
 const vtText = (v) => Array.isArray(v) ? v[lang === 'en' ? 1 : 0] : v;
@@ -6410,7 +6401,6 @@ function vtTickerLayout() {
     vtTicker.copies++;
   }
   if (setW === vtTicker.setW && vtTicker.anim) return; // nada cambió: no tocar la animación
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   // Posición actual en px para continuar desde ahí
   let x = 0;
