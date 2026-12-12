@@ -3259,6 +3259,8 @@
        no debe agrandar el modal; la columna de contenido hace scroll interno. */
     @media (min-width: 621px) {
       #modal { grid-template-rows: minmax(0, 1fr); }
+      /* Foto entera, sin recortar los lados */
+      #modal-img-col img, .modal-carousel-track img { object-fit: contain; }
       #modal-content-col { max-height: none; height: 100%; }
     }
     /* Móvil: columna flex limitada a la altura VISIBLE (dvh descuenta la barra
@@ -9636,6 +9638,7 @@ function lockModalHeight() {
   const modal = document.getElementById('modal');
   if (!modal) return;
   modal.style.height = '';
+  modal.style.maxWidth = ''; modal.style.gridTemplateColumns = '';
   if (window.matchMedia('(max-width: 620px)').matches) return;
   // Se mide SIN el chip del equipo (ni su compactado): el chip no debe
   // estirar el modal; si no cabe, la columna hace scroll interno.
@@ -9648,7 +9651,14 @@ function lockModalHeight() {
   chip.style.display = chipDisplay; if (hadChip) col.classList.add('has-team-chip');
   // Mínimo de 525px: así todos los productos comparten la misma proporción.
   const maxH = Math.floor(window.innerHeight * 0.9);
-  modal.style.height = Math.min(Math.max(natural, 525), maxH) + 'px';
+  const h = Math.min(Math.max(natural, 525), maxH);
+  modal.style.height = h + 'px';
+  // Columna de la foto cuadrada (alto = ancho) para que la camiseta se vea
+  // entera: el modal se ensancha lo justo; la columna de contenido no cambia.
+  // En pantallas estrechas encoge solo la foto (se sigue viendo entera).
+  const contentW = document.getElementById('modal-content-col').offsetWidth || 410;
+  modal.style.maxWidth = (h + contentW) + 'px';
+  modal.style.gridTemplateColumns = `minmax(0, 1fr) ${contentW}px`;
 }
 
 function buildSizeGrid(sizes) {
