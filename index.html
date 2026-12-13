@@ -6218,6 +6218,9 @@ function scrollToGrid() {
 // del número (`numX` si el dorsal necesita otro eje que el nombre: en los
 // maniquís girados el cuerpo queda más a la izquierda a la altura del dorsal),
 // y color de la serigrafía. Textos: [es, en].
+// Versión de las imágenes del hero: subirla si el CDN de GitHub Pages se queda
+// con una copia rota (p. ej. 404 cacheados durante un despliegue).
+const HERO_IMG_V = '2';
 const VESTUARIO_DATA = [
   { productId: '249544864', team: 'España', teamKey: 'España', color: '#c8102e', ar: .683,
     season: ['Mundial 2026', 'World Cup 2026'], version: ['Local · 2 estrellas', 'Home · 2 stars'] },
@@ -6270,7 +6273,7 @@ function buildVestuarioCard(item, idx) {
   const back = item.back ? `
         <div class="vt-face vt-back">
           <div class="vt-shirt" style="--ar:${item.back.ar};--ink:${item.back.ink}">
-            <img src="img/hero/${item.productId}_back.webp" alt="" decoding="async" draggable="false">
+            <img src="img/hero/${item.productId}_back.webp?v=${HERO_IMG_V}" alt="" decoding="async" draggable="false">
             <span class="vt-print-name" style="left:${item.back.x}%;top:${item.back.nameY}%"></span>
             <span class="vt-print-num" style="left:${item.back.numX ?? item.back.x}%;top:${item.back.numY}%"></span>
           </div>
@@ -6279,7 +6282,7 @@ function buildVestuarioCard(item, idx) {
     <div class="vt-par"><div class="vt-flip">
       <div class="vt-face vt-front">
         <div class="vt-shirt" style="--ar:${item.ar}">
-          <img src="img/hero/${item.productId}.webp" alt="${escHtml(item.team)}" decoding="async" draggable="false">
+          <img src="img/hero/${item.productId}.webp?v=${HERO_IMG_V}" alt="${escHtml(item.team)}" decoding="async" draggable="false">
         </div>
       </div>${back}
     </div></div>`;
