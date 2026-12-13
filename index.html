@@ -9272,26 +9272,17 @@ function appendCards(n) {
 }
 
 // ─── "Te la buscamos": recordar que hay más camisetas de las que salen ─────
-// La 1.ª tarjeta cae en una casilla al azar de la fila 2 o 3; después, una cada
-// 3 filas (columna al azar). Se recalcula en cada render, así cambia de sitio.
-const REQ_CARD_FIRST_ROWS = [2, 3];
-const REQ_CARD_EVERY_ROWS = 3;
-let reqCardPlan = new Set(); // nº de camisetas tras las que va una tarjeta
+// Una sola tarjeta, en una columna al azar de la 2.ª fila (o al final si hay
+// menos camisetas). Se recalcula en cada render, así cambia de sitio.
+const REQ_CARD_ROW = 2;
+let reqCardPlan = new Set(); // nº de camisetas tras las que va la tarjeta
 
 function planRequestCards(grid, total) {
-  const plan = new Set();
-  if (!total) return plan;
+  if (!total) return new Set();
   const tpl  = getComputedStyle(grid).gridTemplateColumns;
   const cols = Math.max(1, tpl && tpl !== 'none' ? tpl.split(' ').filter(Boolean).length : 2);
-  const rnd  = n => Math.floor(Math.random() * n);
-  let row = REQ_CARD_FIRST_ROWS[rnd(REQ_CARD_FIRST_ROWS.length)];
-  for (let k = 0; ; k++, row += REQ_CARD_EVERY_ROWS) {
-    const slot  = (row - 1) * cols + rnd(cols); // casilla 0-based en la rejilla
-    const after = slot - k;                     // camisetas antes de esta tarjeta
-    if (after > total) { if (k === 0) plan.add(total); break; }
-    plan.add(after);
-  }
-  return plan;
+  const after = (REQ_CARD_ROW - 1) * cols + Math.floor(Math.random() * cols);
+  return new Set([Math.min(after, total)]);
 }
 
 /** Qué está buscando el usuario ahora mismo (búsqueda o equipo), para el email. */
