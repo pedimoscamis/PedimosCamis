@@ -22,7 +22,7 @@
 ## 🛠️ Tecnologías Empleadas
 
 * **Frontend:** HTML5, CSS3 (Variables, Flexbox, Grid), Vanilla JS.
-* **Alojamiento de assets:** Cloudinary CDN.
+* **Alojamiento de assets:** Cloudflare R2 (imágenes, servidas desde `img.pedimoscamis.com`) y GitHub Pages (sitio estático).
 * **Backend Simulado:** Google Apps Script (Procesamiento de JSON a través de endpoints `doPost`).
 * **Control de Versiones:** Git & GitHub.
 
