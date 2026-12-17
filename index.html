@@ -4112,7 +4112,7 @@
     @font-face {
       font-family: 'md-bebas-fb';
       src: local('Arial'), local('Helvetica'), local('Roboto'), local('DejaVu Sans');
-      size-adjust: 58%; ascent-override: 155%; descent-override: 52%; line-gap-override: 0%;
+      size-adjust: 56%; ascent-override: 161%; descent-override: 54%; line-gap-override: 0%;
     }
     html.md-on #logo {
       font-family: 'Bebas Neue', 'md-bebas-fb', sans-serif; font-size: 26px; letter-spacing: .02em;
@@ -10022,16 +10022,9 @@ function mdSync() {
       l.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap';
       document.head.appendChild(l);
     }
-    document.getElementById('md-lead').textContent = mdT(
-      `Más de ${mdN(Math.floor(allProducts.filter(p => p.img).length / 1000) * 1000)} camisetas de fútbol y NBA. Escribe tu nombre y mírala con tu dorsal antes de comprarla.`,
-      `Over ${mdN(Math.floor(allProducts.filter(p => p.img).length / 1000) * 1000)} football and NBA shirts. Type your name and see it with your number before you buy.`);
-    document.getElementById('md-h1').innerHTML = mdT('TU ESCUDO.<br><span>TU NOMBRE.</span><br>TU DORSAL.', 'YOUR CREST.<br><span>YOUR NAME.</span><br>YOUR NUMBER.');
-    document.getElementById('md-note').textContent = mdT(
-      `Tallas S–4XL · Envío gratis desde ${SHIPPING_FREE_AT} · Reembolso del 100 % si se pierde`,
-      `Sizes S–4XL · Free shipping from ${SHIPPING_FREE_AT} · 100% refund if lost`);
     mdInitHero();
   }
-  mdPromoText();
+  mdPrepaint();
   mdHeroSync();
   mdBagSync();
   const key = `${lang}|${allProducts.length}|${socioMode}|${isPromo()}`;
@@ -10042,8 +10035,14 @@ function mdSync() {
 // Antes de que llegue el catálogo: titular y aviso promo ya pintados (no dependen de products.json)
 function mdPrepaint() {
   if (!MATCHDAY_V) return;
-  const h1 = document.getElementById('md-h1');
-  if (h1 && !h1.innerHTML) h1.innerHTML = mdT('TU ESCUDO.<br><span>TU NOMBRE.</span><br>TU DORSAL.', 'YOUR CREST.<br><span>YOUR NAME.</span><br>YOUR NUMBER.');
+  // Voz de la marca (brief §8): cercanía y honestidad, nada de tienda genérica
+  document.getElementById('md-h1').innerHTML = mdT('DE AFICIONADO<br><span>A AFICIONADO.</span>', 'FROM FAN<br><span>TO FAN.</span>');
+  document.getElementById('md-lead').textContent = mdT(
+    'Somos una tienda pequeña y la llevamos como nos gustaría que nos trataran: calidad que se nota, precio justo y una persona de verdad al otro lado si necesitas algo.',
+    "We're a small shop and we run it the way we'd like to be treated: quality you can feel, a fair price and a real person on the other side if you need anything.");
+  document.getElementById('md-note').textContent = mdT(
+    `Tallas S–4XL · Envío gratis desde ${SHIPPING_FREE_AT} · Reembolso del 100 % si se pierde`,
+    `Sizes S–4XL · Free shipping from ${SHIPPING_FREE_AT} · 100% refund if lost`);
   mdPromoText();
 }
 if (MATCHDAY_V) {
