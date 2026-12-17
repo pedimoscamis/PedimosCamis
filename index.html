@@ -10036,7 +10036,7 @@ function mdSync() {
 function mdPrepaint() {
   if (!MATCHDAY_V) return;
   // Voz de la marca (brief §8): cercanía y honestidad, nada de tienda genérica
-  document.getElementById('md-h1').innerHTML = mdT('DE AFICIONADO<br><span>A AFICIONADO.</span>', 'FROM FAN<br><span>TO FAN.</span>');
+  document.getElementById('md-h1').innerHTML = mdT('DE <span>AFICIONADO</span><br>A <span>AFICIONADO.</span>', 'FROM <span>FAN</span><br>TO <span>FAN.</span>');
   document.getElementById('md-lead').textContent = mdT(
     'Somos una tienda pequeña y la llevamos como nos gustaría que nos trataran: calidad que se nota, precio justo y una persona de verdad al otro lado si necesitas algo.',
     "We're a small shop and we run it the way we'd like to be treated: quality you can feel, a fair price and a real person on the other side if you need anything.");
