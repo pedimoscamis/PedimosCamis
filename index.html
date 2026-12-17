@@ -10042,10 +10042,10 @@ function mdSync() {
   else if (isHome) requestAnimationFrame(() => mdTabsPill(false));
   document.documentElement.classList.remove('md-loading');
 }
-// Entradilla corta y viva: «Somos una tienda pequeña con…» + frase que rota (sin mover nada: todas ocupan la misma celda)
+// Entradilla viva: «…Nosotros hacemos el resto:» + frase que rota (sin mover nada: todas ocupan la misma celda)
 const MD_LEAD = {
-  es: ['Somos una tienda pequeña con', ['calidad que se nota.', 'precio justo.', 'una persona de verdad al otro lado.']],
-  en: ['A small shop with', ['quality you can feel.', 'fair prices.', 'a real person on the other side.']],
+  es: ['Siempre hay uno en el grupo que lo propone. Nosotros hacemos el resto:', ['la mejor calidad.', 'precio justo.', 'una persona de verdad al otro lado.']],
+  en: ["There's always one in the group who suggests it. We do the rest:", ['top quality.', 'a fair price.', 'a real person on the other side.']],
 };
 let mdLeadTimer = 0, mdLeadI = 0;
 function mdLeadRender() {
@@ -10073,11 +10073,11 @@ function mdLeadRender() {
 function mdPrepaint() {
   if (!MATCHDAY_V) return;
   // Voz de la marca (brief §8): cercanía y honestidad, nada de tienda genérica
-  document.getElementById('md-h1').innerHTML = mdT('DE <span>AFICIONADO</span><br>A <span>AFICIONADO.</span>', 'FROM <span>FAN</span><br>TO <span>FAN.</span>');
+  document.getElementById('md-h1').innerHTML = '¿PEDIMOS?<br><span>PEDIMOS.</span>' /* eslogan de marca: igual en inglés */;
   mdLeadRender();
   document.getElementById('md-note').textContent = mdT(
-    `Envío gratis desde ${SHIPPING_FREE_AT} · Reembolso del 100\u00a0% si se pierde · Asistencia 24/7`,
-    `Free shipping from ${SHIPPING_FREE_AT} · 100% refund if lost · 24/7 support`);
+    `Envío gratis desde ${SHIPPING_FREE_AT}\u00a0· Reembolso del 100\u00a0% si se pierde\u00a0· Asistencia 24/7`,
+    `Free shipping from ${SHIPPING_FREE_AT}\u00a0· 100% refund if lost\u00a0· 24/7 support`);
   mdPromoText();
 }
 if (MATCHDAY_V) {
