@@ -1,3 +1,4 @@
+require('dotenv').config({ quiet: true });
 'use strict';
 /**
  * r2-upload.js — Subida masiva de imágenes .webp a Cloudflare R2
@@ -21,8 +22,9 @@ const path = require('path');
 const IMAGES_DIR   = process.env.IMAGES_DIR || path.join(__dirname, 'Camis_Optimizadas');
 const BUCKET       = 'pedimoscamis';
 const ENDPOINT     = 'https://6600c8fee14f863b13c7b9bba8869364.r2.cloudflarestorage.com';
-const ACCESS_KEY   = '566df4f751d6f3d8ac1d94839f034bcd';
-const SECRET_KEY   = '26e30e0384e4fff6678c8b32c1f266ac8868c89c231aa2d3165335156a4794da';
+const ACCESS_KEY   = process.env.R2_ACCESS_KEY_ID;
+const SECRET_KEY   = process.env.R2_SECRET_ACCESS_KEY;
+if (!ACCESS_KEY || !SECRET_KEY) { console.error('Faltan R2_ACCESS_KEY_ID / R2_SECRET_ACCESS_KEY en .env'); process.exit(1); }
 const REGION       = 'auto';
 const CONCURRENCY  = 20;
 const LOG_EVERY    = 100;

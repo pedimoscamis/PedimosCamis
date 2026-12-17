@@ -703,52 +703,10 @@ function doGet(e) {
       return salida.setContent(JSON.stringify({ "status": "success", "found": true, "data": registro }));
     }
 
-    // --- FUNCIÓN ORIGINAL: BUSCAR EL HISTORIAL DE PEDIDOS POR EMAIL ---
-    var emailBusqueda = e.parameter.email;
-    if (!emailBusqueda) {
-      return salida.setContent(JSON.stringify({ "status": "error", "message": "Falta el email" }));
-    }
-
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var sheetPedidos = ss.getSheetByName("pedidos");
-    var sheetEncargos = ss.getSheetByName("encargos");
-
-    var datosPedidos = sheetPedidos.getDataRange().getValues();
-    var datosEncargos = sheetEncargos.getDataRange().getValues();
-
-    var pedidosEncontrados = [];
-
-    for (var i = 1; i < datosPedidos.length; i++) {
-      var emailFila = datosPedidos[i][11] ? datosPedidos[i][11].toString().trim().toLowerCase() : "";
-
-      if (emailFila === emailBusqueda.toLowerCase().trim()) {
-        var idEncargoPedido = datosPedidos[i][7] ? datosPedidos[i][7].toString().trim() : "";
-        var trackingEncontrado = "";
-
-        if (idEncargoPedido !== "") {
-          for (var j = 1; j < datosEncargos.length; j++) {
-            var idEncargoFila = datosEncargos[j][0] ? datosEncargos[j][0].toString().trim() : "";
-            if (idEncargoFila === idEncargoPedido) {
-              trackingEncontrado = datosEncargos[j][6] ? datosEncargos[j][6].toString().trim() : "";
-              break;
-            }
-          }
-        }
-
-        pedidosEncontrados.push({
-          fecha: datosPedidos[i][0].toString(),
-          estado: datosPedidos[i][6].toString(),
-          tracking: trackingEncontrado
-        });
-      }
-    }
-
-    if (pedidosEncontrados.length > 0) {
-      var pedidosInvertidos = pedidosEncontrados.reverse();
-      return salida.setContent(JSON.stringify({ "status": "success", "data": pedidosInvertidos }));
-    } else {
-      return salida.setContent(JSON.stringify({ "status": "not_found", "message": "No hay pedidos" }));
-    }
+    // Seguridad: la consulta de pedidos por email sin autenticar se ha retirado
+    // (permitía a cualquiera ver el estado y el tracking de los pedidos de un correo).
+    // Los pedidos del cliente se sirven solo con sesión: action "getAccount" (cuentas.gs).
+    return salida.setContent(JSON.stringify({ "status": "error", "message": "Consulta no disponible. Inicia sesión en Mi cuenta." }));
   } catch (error) {
     return salida.setContent(JSON.stringify({ "status": "error", "message": error.message }));
   }
