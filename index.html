@@ -2160,6 +2160,18 @@
     }
 
     /* ─── Guía de Tallas Modal ───────────────────────────────────────────── */
+    /* ─── FAQ / Cambios y devoluciones ─── */
+    #faq-modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.78); z-index:9300; align-items:center; justify-content:center; padding:16px; }
+    #faq-modal-overlay.open { display:flex; }
+    #faq-modal { background:var(--surface); border:1px solid var(--border); border-radius:16px; width:100%; max-width:640px; max-height:90vh; overflow-y:auto; padding:32px 28px 28px; position:relative; }
+    #faq-modal-close { position:absolute; top:14px; right:16px; background:none; border:none; color:var(--muted); font-size:22px; cursor:pointer; line-height:1; }
+    #faq-modal-close:hover { color:var(--accent); }
+    #faq-modal h2 { font-family:'Bebas Neue',sans-serif; font-size:26px; letter-spacing:1px; color:var(--text); margin:0 0 18px; }
+    #faq-modal details { border-top:1px solid var(--border); padding:12px 0; }
+    #faq-modal summary { cursor:pointer; font-weight:600; font-size:14px; color:var(--text); }
+    #faq-modal details p { font-size:13px; line-height:1.55; color:var(--muted); margin:8px 0 0; }
+    #faq-modal .faq-contact { font-size:12px; color:var(--muted); margin-top:16px; }
+    @media (max-width:520px) { #faq-modal { padding:24px 16px 20px; border-radius:12px; } #faq-modal h2 { font-size:22px; } }
     #sizes-modal-overlay {
       display: none;
       position: fixed; inset: 0;
@@ -4954,6 +4966,22 @@
 </div>
 
 <!-- ─── Guía de Tallas Modal ─────────────────────────────────────────────── -->
+<div id="faq-modal-overlay" onclick="if(event.target===this)closeFaq()">
+  <div id="faq-modal" role="dialog" aria-modal="true" aria-labelledby="faq-title">
+    <button id="faq-modal-close" onclick="closeFaq()" aria-label="Cerrar">✕</button>
+    <h2 id="faq-title">PREGUNTAS FRECUENTES</h2>
+    <details><summary>¿Cuánto tarda mi pedido?</summary><p>A domicilio, unas 2-3 semanas. En entrega en mano, entre 2 y 6 semanas.</p></details>
+    <details><summary>¿Cuánto cuesta el envío?</summary><p>El envío es gratis a partir de <span class="faq-free-at">5</span> camisetas. Si tu pedido tiene menos, el coste del envío corre de tu cuenta y se te muestra en el carrito antes de pagar.</p></details>
+    <details><summary>¿Puedo cambiar la talla?</summary><p>Sí, si el error ha sido nuestro (por ejemplo, te enviamos una talla distinta a la que pediste), te la cambiamos sin coste. Si la talla era la que elegiste, no se admiten cambios. Por eso te recomendamos mirar la guía de tallas y, ante la duda, subir una talla.</p></details>
+    <details><summary>¿Y si hay un error o un defecto en mi pedido?</summary><p>Si el error viene de nuestra parte (camiseta equivocada, nombre o dorsal distintos a lo pedido, defecto...), aceptamos cualquier cambio, devolución o reembolso. Escríbenos con tu número de pedido y una foto.</p></details>
+    <details><summary>¿Puedo devolver mi pedido si no me convence?</summary><p>Si el pedido se ha entregado correctamente y tal como lo pediste, no se aceptan cambios ni devoluciones.</p></details>
+    <details><summary>¿Qué pasa si mi paquete se pierde?</summary><p>Te reembolsamos el 100% si tu paquete se pierde.</p></details>
+    <details><summary>¿Cómo sigo mi pedido?</summary><p>Entra en «Mi cuenta» &gt; «Mis pedidos»: verás el estado y, cuando salga, el código de seguimiento. También te avisamos por email en cada paso.</p></details>
+    <details><summary>¿No encuentras la camiseta que buscas?</summary><p>Escríbenos con el equipo y la temporada (y una foto si la tienes) y te la buscamos.</p></details>
+    <p class="faq-contact">¿Más dudas? <a href="mailto:contacto@pedimoscamis.com" style="color:inherit">contacto@pedimoscamis.com</a></p>
+  </div>
+</div>
+
 <div id="sizes-modal-overlay" onclick="closeSizesGuideOnOverlay(event)">
   <div id="sizes-modal">
     <button id="sizes-modal-close" onclick="closeSizesGuide()" aria-label="Cerrar">✕</button>
@@ -5030,6 +5058,7 @@
   <div class="footer-links">
     <span>Email: <a href="mailto:contacto@pedimoscamis.com" style="color:inherit">contacto@pedimoscamis.com</a></span>
     <span onclick="openSizesGuide()" style="cursor:pointer;text-decoration:underline;text-underline-offset:3px;" data-i18n="size_guide"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;flex-shrink:0"><rect x="2.5" y="8.5" width="19" height="7" rx="1.2" transform="rotate(-10 12 12)"/><path d="M7 9.5l1 2M10.5 8.8l1 2M14 8.1l1 2M17.5 7.4l1 2"/></svg>Guía de tallas</span>
+    <span onclick="openFaq()" style="cursor:pointer;text-decoration:underline;text-underline-offset:3px;">Preguntas frecuentes</span>
     <span>© <span id="footer-year"></span> PedimosCamis?</span>
   </div>
   <p id="footer-disclaimer">Este sitio es un proyecto personal sin fines comerciales. No representa ninguna marca, empresa u organización oficial.</p>
@@ -10712,6 +10741,18 @@ function closeSizesGuide() {
 function closeSizesGuideOnOverlay(e) {
   if (e.target === document.getElementById('sizes-modal-overlay')) closeSizesGuide();
 }
+
+// ─── FAQ / Cambios y devoluciones ─────────────────────────────────────────────
+function openFaq() {
+  document.querySelectorAll('.faq-free-at').forEach(el => { el.textContent = SHIPPING_FREE_AT; });
+  document.getElementById('faq-modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden'; document.body.classList.add('modal-open'); document.documentElement.classList.add('modal-open');
+}
+function closeFaq() {
+  document.getElementById('faq-modal-overlay').classList.remove('open');
+  document.body.style.overflow = ''; document.body.classList.remove('modal-open'); document.documentElement.classList.remove('modal-open');
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeFaq(); });
 
 // ─── Tracker de Pedidos ───────────────────────────────────────────────────────
 
