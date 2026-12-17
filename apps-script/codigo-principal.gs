@@ -14,8 +14,42 @@ var LOGO_URL = "https://res.cloudinary.com/dbeystyls/image/upload/v1779456332/Ch
 var CORREO_TIENDA = "pedimoscamis@gmail.com";         // buzón real: aquí llegan los avisos de pedido
 var CORREO_CONTACTO = "contacto@pedimoscamis.com";    // dirección pública (Cloudflare Email Routing → Gmail)
 
-// Si Gmail tiene CORREO_CONTACTO configurado como "Enviar como", los correos salen
-// desde el dominio; si no, se envían con MailApp como hasta ahora.
+// Orden de envío:
+//  1º Resend (API HTTP): sale desde CORREO_CONTACTO con SPF/DKIM del dominio.
+//     Se activa poniendo la clave en Propiedades del script → RESEND_API_KEY
+//     (NUNCA en el código: el repo es público). Plan gratis: 100/día, 3.000/mes.
+//  2º Alias "Enviar como" de Gmail (Google lo retira para direcciones externas
+//     en enero de 2027; se deja como respaldo mientras funcione).
+//  3º MailApp desde la cuenta de Gmail, como hasta ahora.
+var RESEND_URL = "https://api.resend.com/emails";
+
+function _enviarConResend(opciones) {
+  var clave = PropertiesService.getScriptProperties().getProperty("RESEND_API_KEY");
+  if (!clave) return false;
+  try {
+    var resp = UrlFetchApp.fetch(RESEND_URL, {
+      method: "post",
+      contentType: "application/json",
+      headers: { Authorization: "Bearer " + clave },
+      muteHttpExceptions: true,
+      payload: JSON.stringify({
+        from: (opciones.name || "PedimosCamis?") + " <" + CORREO_CONTACTO + ">",
+        to: [opciones.to],
+        reply_to: CORREO_CONTACTO,
+        subject: opciones.subject,
+        html: opciones.htmlBody,
+        text: opciones.body
+      })
+    });
+    var codigo = resp.getResponseCode();
+    if (codigo >= 200 && codigo < 300) return true;
+    console.warn("Resend respondió " + codigo + ": " + resp.getContentText().slice(0, 300));
+  } catch (err) {
+    console.warn("Resend falló: " + err);
+  }
+  return false;  // si falla, se usa el respaldo para no perder el correo
+}
+
 function _aliasDominioDisponible() {
   try {
     return GmailApp.getAliases().indexOf(CORREO_CONTACTO) !== -1;
@@ -24,7 +58,15 @@ function _aliasDominioDisponible() {
   }
 }
 
+// Prueba manual desde el editor de Apps Script: ejecuta esta función y mira
+// que llegue el correo a CORREO_TIENDA con remitente contacto@pedimoscamis.com.
+function probarCorreoDominio() {
+  enviarCorreo(CORREO_TIENDA, "Prueba de envío desde " + CORREO_CONTACTO,
+    "<p>Si ves este correo enviado desde <b>" + CORREO_CONTACTO + "</b>, el envío desde el dominio funciona.</p>");
+}
+
 function _enviar(opciones) {
+  if (_enviarConResend(opciones)) return;
   if (_aliasDominioDisponible()) {
     GmailApp.sendEmail(opciones.to, opciones.subject, opciones.body, {
       from: CORREO_CONTACTO,
