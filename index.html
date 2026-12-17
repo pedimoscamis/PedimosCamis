@@ -4232,9 +4232,11 @@
       position: relative; max-width: 1280px; margin: 0 auto; display: grid; gap: 32px; align-items: center;
       grid-template-columns: minmax(0,5fr) minmax(0,7fr);
     }
-    .md-hero-copy { display: flex; flex-direction: column; gap: 22px; }
+    .md-hero-copy { display: flex; flex-direction: column; gap: 22px; container-type: inline-size; }
     .md-eyebrow { font: 600 14px var(--md-ui); color: var(--md-link); }
-    .md-h1 { margin: 0; font: 400 112px/.88 'Bebas Neue', 'md-bebas-fb', sans-serif; color: #f5f5f5; }
+    .md-h1 { margin: 0; font: 400 112px/.88 'Bebas Neue', 'md-bebas-fb', sans-serif; color: #f5f5f5; white-space: nowrap; }
+    /* «¿PEDIMOS CAMIS?» en una línea: el cuerpo se ajusta al ancho de la columna */
+    @container (min-width: 0) { .md-h1 { font-size: min(112px, 18cqi); } }
     .md-h1 span { color: var(--md-red); }
     .md-hero-copy .md-lead { max-width: 520px; font: 400 22px/1.35 'Barlow', sans-serif; color: #9a9a9a; }
     .md-rot { display: grid; color: #f5f5f5; font-weight: 500; }
@@ -4470,6 +4472,7 @@
       .md-stage { order: -1; height: 430px; }
       html.md-on .md-stage #vt-stage { bottom: 96px; }
       .md-h1 { font-size: 64px; }
+      @container (min-width: 0) { .md-h1 { font-size: min(64px, 18cqi); } }
       .md-h2 { font-size: 44px; }
       .md-ghost { font-size: 190px; top: 40px; }
       .md-l1 { width: 520px; } .md-l3 { width: 340px; height: 340px; } .md-l4 { width: 320px; }
@@ -10077,7 +10080,7 @@ function mdLeadRender() {
 function mdPrepaint() {
   if (!MATCHDAY_V) return;
   // Voz de la marca (brief §8): cercanía y honestidad, nada de tienda genérica
-  document.getElementById('md-h1').innerHTML = '¿PEDIMOS?<br><span>PEDIMOS.</span>' /* eslogan de marca: igual en inglés */;
+  document.getElementById('md-h1').innerHTML = '¿PEDIMOS CAMIS?<br><span>PEDIMOS CAMIS</span>' /* eslogan de marca: igual en inglés */;
   mdLeadRender();
   document.getElementById('md-note').textContent = mdT(
     `Envío gratis desde ${SHIPPING_FREE_AT}\u00a0· Reembolso del 100\u00a0% si se pierde\u00a0· Asistencia 24/7`,
