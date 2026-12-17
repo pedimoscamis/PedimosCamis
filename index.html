@@ -4149,6 +4149,8 @@
     html.md-on .header-actions { margin-left: auto; gap: 4px; align-items: center; }
     html.md-on #mob-user-wrap { display: block; order: 2; }
     #md-search-btn { order: 1; } #md-bag-btn { order: 3; }
+    /* Con la bolsa flotante abajo, la de la cabecera sobra */
+    html.md-on:has(#md-bag.on) #md-bag-btn { display: none; }
     .md-ico {
       position: relative; width: 44px; height: 44px; border: 0; border-radius: 999px;
       background: transparent; color: #e6e6e6; display: grid; place-items: center; cursor: pointer;
@@ -9615,6 +9617,12 @@ function mdToggleSearch(force) {
 }
 if (MATCHDAY_V) {
   addEventListener('resize', mdSearchPos, { passive: true });
+  // Lupa abierta y vacía: cualquier toque fuera del campo la vuelve a minimizar
+  document.addEventListener('pointerdown', e => {
+    if (!document.documentElement.classList.contains('md-search-open')) return;
+    if (e.target.closest('#search-wrap, #md-search-btn') || document.getElementById('search').value) return;
+    mdToggleSearch(false);
+  }, { passive: true });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && document.documentElement.classList.contains('md-search-open')
         && document.activeElement?.id === 'search') mdToggleSearch(false);
@@ -9648,7 +9656,7 @@ function mdPromoText() {
 }
 
 // ── Hero: reutiliza el Vestuario (fotos recortadas, giro, nombre y dorsal) ────
-const MD_HERO_TEAMS = ['Real Madrid', 'Barcelona', 'Atlético Madrid', 'Bayern Munich', 'Arsenal'];
+const MD_HERO_TEAMS = ['Real Madrid', 'Barcelona', 'Atlético Madrid', 'Bayern Munich', 'Juventus', 'Arsenal'];
 function mdInitHero() {
   const fields = document.getElementById('md-fields');
   const stage  = document.getElementById('md-stage');
