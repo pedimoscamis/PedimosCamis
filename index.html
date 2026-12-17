@@ -4105,15 +4105,25 @@
       -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%);
     }
     html.md-on #header {
-      height: 56px; padding: 0 40px; gap: 20px; flex-wrap: wrap;
+      height: 56px; padding: 0 40px; gap: 20px; flex-wrap: nowrap;
       background: transparent; backdrop-filter: none; border-bottom: 0;
     }
-    html.md-on #logo { font-size: 26px; letter-spacing: .02em; }
+    /* Respaldo del logo mientras carga Bebas Neue: mismo ancho aprox., la cabecera no salta */
+    @font-face {
+      font-family: 'md-bebas-fb';
+      src: local('Arial'), local('Helvetica'), local('Roboto'), local('DejaVu Sans');
+      size-adjust: 58%;
+    }
+    html.md-on #logo {
+      font-family: 'Bebas Neue', 'md-bebas-fb', sans-serif; font-size: 26px; letter-spacing: .02em;
+      min-width: 0; flex: 0 1 auto; overflow: hidden; white-space: nowrap; text-overflow: clip;
+    }
+    html.md-on .header-actions { flex-shrink: 0; }
     html.md-on #search-wrap { display: none; }
     html.md-on.md-search-open #search-wrap {
       display: flex; order: 9; flex: 0 0 100%; max-width: 100%; margin: 0 0 10px;
     }
-    html.md-on.md-search-open #header { height: auto; min-height: 56px; }
+    html.md-on.md-search-open #header { height: auto; min-height: 56px; flex-wrap: wrap; }
     html.md-on #lang-toggle, html.md-on #account-btn, html.md-on #fav-btn,
     html.md-on #fab-cart { display: none !important; }
     html.md-on .header-actions { margin-left: auto; gap: 4px; align-items: center; }
@@ -9710,11 +9720,11 @@ function mdFindQuery() {
 function mdFindCount() {
   const { cat, filters } = mdFindQuery();
   const saved = activeFilters;
-  clearActiveFilters();
-  for (const [g, vals] of Object.entries(filters)) vals.forEach(v => activeFilters[g].add(v));
-  const n = allProducts.filter(p => p.img && inCategory(p, cat) && matchesFilter(p)).length;
-  activeFilters = saved;
-  return n;
+  try {
+    clearActiveFilters();
+    for (const [g, vals] of Object.entries(filters)) vals.forEach(v => activeFilters[g].add(v));
+    return allProducts.filter(p => p.img && inCategory(p, cat) && matchesFilter(p)).length;
+  } finally { activeFilters = saved; }
 }
 function mdRenderFind() {
   const box = document.getElementById('md-find');
