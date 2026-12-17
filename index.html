@@ -4539,7 +4539,7 @@
       html.md-loading #md-home .md-sec:empty::before { left: 20px; height: 40px; }
       html.md-loading #md-home .md-sec:empty::after { left: 20px; right: 20px; top: 160px; }
       html.md-loading #md-lead:empty { height: 81px; }
-      .md-hero-copy .md-lead { font-size: 19px; }
+      .md-hero-copy .md-lead { font-size: 19px; } .md-pcbr { display: none; }
       html.md-loading #md-note:empty { height: 32px; }
       html.md-loading #md-team-link:empty { width: 241px; }
       html.md-on #search-wrap { left: 12px; width: auto; }
@@ -10056,7 +10056,7 @@ function mdLeadRender() {
   el.dataset.lang = lang;
   mdLeadI = 0;
   el.innerHTML = `<span class="md-sr">${escHtml(pre)} ${escHtml(items.slice(0, -1).join(', ').replace(/\./g, ''))} ${mdT('y', 'and')} ${escHtml(items[items.length - 1])}</span>` +
-    `<span aria-hidden="true">${escHtml(pre)}<span class="md-rot">${items.map((it, i) => `<b class="${i ? '' : 'on'}">${escHtml(it)}</b>`).join('')}</span></span>`;
+    `<span aria-hidden="true">${escHtml(pre).replace(/\. /, '. <br class="md-pcbr">')}<span class="md-rot">${items.map((it, i) => `<b class="${i ? '' : 'on'}">${escHtml(it)}</b>`).join('')}</span></span>`;
   clearInterval(mdLeadTimer);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   mdLeadTimer = setInterval(() => {
