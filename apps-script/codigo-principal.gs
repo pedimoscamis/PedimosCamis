@@ -121,6 +121,27 @@ function _redondear2(n) {
 }
 
 // =======================================================================
+// SEGURIDAD: saneado de los datos que manda la web (el navegador no es de fiar)
+// =======================================================================
+// _h: escapa HTML antes de meter texto del cliente en un correo.
+function _h(v) {
+  return String(v === undefined || v === null ? "" : v)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+// _t: texto para guardar en el Sheet; si empieza por = + - @ se antepone un
+// espacio para que Sheets no lo interprete como fórmula. Recorta a 300 car.
+function _t(v) {
+  var t = String(v === undefined || v === null ? "" : v).slice(0, 300);
+  return /^[=+\-@\t\r]/.test(t) ? " " + t : t;
+}
+// _urlImg: solo se aceptan imágenes de nuestros dominios (se usan en =IMAGE() y <img>).
+function _urlImg(u) {
+  u = String(u || "").trim();
+  return /^https:\/\/(img\.pedimoscamis\.com|pedimoscamis\.com|res\.cloudinary\.com)\/[^"'\s<>()\\]*$/.test(u) ? u : "";
+}
+
+// =======================================================================
 // 1. RECIBE EL PEDIDO DE LA WEB, LO REPARTE Y ORDENA LAS HOJAS (WEBHOOK)
 // =======================================================================
 function doPost(e) {
@@ -135,13 +156,14 @@ function doPost(e) {
     var fecha = new Date();
     var fechaFormateada = Utilities.formatDate(fecha, "GMT+2", "dd/MM/yyyy HH:mm");
 
-    var cliente = data.cliente || "Cliente Web";
-    var telefono = data.telefono || "";
-    var direccion = (data.direccion && data.direccion.trim() !== "") ? data.direccion : "Rivas";
-    var metodoPago = data.metodoPago || "Bizum";
-    var correoCliente = data.correo || "";
+    var cliente = _t(data.cliente || "Cliente Web");
+    var telefono = _t(data.telefono || "");
+    var direccion = _t((data.direccion && String(data.direccion).trim() !== "") ? data.direccion : "Rivas");
+    var metodoPago = _t(data.metodoPago || "Bizum");
+    var correoCliente = _t(data.correo || "");
+    if (correoCliente && !/^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]+$/.test(correoCliente.trim())) correoCliente = "";
 
-    var codigoDescuento = data.codigoDescuento || data.cupon || data.coupon || "";
+    var codigoDescuento = _t(data.codigoDescuento || data.cupon || data.coupon || "");
 
     var items = data.carrito || [];
     var costeTotalPedido = 0;
@@ -156,6 +178,8 @@ function doPost(e) {
     var htmlListaAdmin = "";
 
     items.forEach(function(item) {
+      item.jersey = _t(item.jersey); item.version = _t(item.version); item.name = _t(item.name);
+      item.patches = _t(item.patches); item.size = _t(item.size); item.picture = _urlImg(item.picture);
       var costeUsdItem = Number(item.costeUsd) || 0;
       var gastoItem = _redondear2((Number(item.coste) || Number(item.gasto) || 0) +
                                   (costeUsdItem > 0 ? costeUsdItem * cambio.valor : 0));
@@ -195,10 +219,10 @@ function doPost(e) {
       htmlListaAdmin += '<div style="border-bottom: 1px solid #eeeeee; padding: 10px 0;">' +
                         '<table style="width: 100%; border-collapse: collapse;"><tr>' + tagImagenAdmin +
                         '<td style="vertical-align: top;">' +
-                        '<p style="margin: 0 0 5px 0;"><strong>' + (item.jersey || "Cami") + '</strong> <span style="color: #e8173c; font-weight: bold;">(' + priceItem + '€)</span></p>' +
-                        '<p style="margin: 0; font-size: 13px; color: #555555;">Talla: ' + (item.size || "-") + ' | Versión: ' + (item.version || "-") + '</p>';
-      if (item.name) htmlListaAdmin += '<p style="margin: 0; font-size: 13px; color: #555555;">Dorsal/Nombre: ' + item.name + '</p>';
-      if (item.patches) htmlListaAdmin += '<p style="margin: 0; font-size: 13px; color: #555555;">Parches: ' + item.patches + '</p>';
+                        '<p style="margin: 0 0 5px 0;"><strong>' + _h(item.jersey || "Cami") + '</strong> <span style="color: #e8173c; font-weight: bold;">(' + priceItem + '€)</span></p>' +
+                        '<p style="margin: 0; font-size: 13px; color: #555555;">Talla: ' + _h(item.size || "-") + ' | Versión: ' + _h(item.version || "-") + '</p>';
+      if (item.name) htmlListaAdmin += '<p style="margin: 0; font-size: 13px; color: #555555;">Dorsal/Nombre: ' + _h(item.name) + '</p>';
+      if (item.patches) htmlListaAdmin += '<p style="margin: 0; font-size: 13px; color: #555555;">Parches: ' + _h(item.patches) + '</p>';
       htmlListaAdmin += '</td></tr></table></div>';
     });
 
@@ -242,12 +266,12 @@ function doPost(e) {
                         '<img src="' + LOGO_URL + '" alt="PEDIMOSCAMIS?" style="max-width: 280px; height: auto; display: block; margin: 0 auto;">' +
                         '</div>' +
                         '<div style="padding: 30px; color: #333333; line-height: 1.6;">' +
-                        '<h2 style="color: #080808; margin-top: 0;">¡Hola, ' + cliente + '!</h2>' +
+                        '<h2 style="color: #080808; margin-top: 0;">¡Hola, ' + _h(cliente) + '!</h2>' +
                         '<p>Tu pedido ha sido registrado correctamente. En cuanto recibamos el pago, nos pondremos en marcha para procesarlo.</p>' +
                         '<div style="background-color: #f9f9f9; padding: 15px; border-radius: 6px; margin: 25px 0;">' +
-                        '<p style="margin: 5px 0;"><strong>📱 Teléfono:</strong> ' + telefono + '</p>' +
-                        '<p style="margin: 5px 0;"><strong>💳 Método de pago:</strong> ' + metodoPago + '</p>' +
-                        '<p style="margin: 5px 0;"><strong>📍 Entrega/Dirección:</strong> ' + direccion + '</p>' +
+                        '<p style="margin: 5px 0;"><strong>📱 Teléfono:</strong> ' + _h(telefono) + '</p>' +
+                        '<p style="margin: 5px 0;"><strong>💳 Método de pago:</strong> ' + _h(metodoPago) + '</p>' +
+                        '<p style="margin: 5px 0;"><strong>📍 Entrega/Dirección:</strong> ' + _h(direccion) + '</p>' +
                         '</div>' +
                         '<h3 style="border-bottom: 2px solid #080808; padding-bottom: 8px; color: #080808;">🛒 Tus Camis:</h3>';
 
@@ -268,10 +292,10 @@ function doPost(e) {
         htmlPlantilla += '<div style="border-bottom: 1px solid #eeeeee; padding: 15px 0;">' +
                          '<table style="width: 100%; border-collapse: collapse;"><tr>' + tagImagenHtml +
                          '<td style="vertical-align: top;">' +
-                         '<p style="margin: 0 0 5px 0;"><strong>' + contadorCamisetas + '. ' + (item.jersey || "Cami") + '</strong></p>' +
-                         '<p style="margin: 0; font-size: 14px; color: #555555;">Talla: ' + (item.size || "-") + ' | Versión: ' + (item.version || "-") + '</p>';
-        if (item.name) htmlPlantilla += '<p style="margin: 0; font-size: 14px; color: #555555;">Dorsal/Nombre: ' + item.name + '</p>';
-        if (item.patches) htmlPlantilla += '<p style="margin: 0; font-size: 14px; color: #555555;">Parches: ' + item.patches + '</p>';
+                         '<p style="margin: 0 0 5px 0;"><strong>' + contadorCamisetas + '. ' + _h(item.jersey || "Cami") + '</strong></p>' +
+                         '<p style="margin: 0; font-size: 14px; color: #555555;">Talla: ' + _h(item.size || "-") + ' | Versión: ' + _h(item.version || "-") + '</p>';
+        if (item.name) htmlPlantilla += '<p style="margin: 0; font-size: 14px; color: #555555;">Dorsal/Nombre: ' + _h(item.name) + '</p>';
+        if (item.patches) htmlPlantilla += '<p style="margin: 0; font-size: 14px; color: #555555;">Parches: ' + _h(item.patches) + '</p>';
         htmlPlantilla += '<p style="margin: 8px 0 0 0; color: #e8173c; font-weight: bold;">Precio: ' + precioMuestra + '€</p>' +
                          '</td></tr></table>' +
                          '</div>';
@@ -296,17 +320,17 @@ function doPost(e) {
       enviarCorreo(correoCliente, asuntoCliente, htmlPlantilla);
     }
 
-    var asuntoAdmin = "🚨 NUEVO PEDIDO: " + cobroTotalPedido + "€ - " + cliente;
+    var asuntoAdmin = "🚨 NUEVO PEDIDO: " + cobroTotalPedido + "€ - " + String(cliente).replace(/[\r\n]/g, " ");
 
     var htmlAdmin = '<div style="font-family: Arial, Helvetica, sans-serif; color: #333333; line-height: 1.5; padding: 20px; border: 1px solid #ddd; border-radius: 8px; max-width: 600px;">' +
                     '<h2 style="color: #1c7cd5; margin-top: 0; border-bottom: 2px solid #eee; padding-bottom: 10px;">Nuevo pedido recibido</h2>' +
                     '<div style="background-color: #f9f9f9; padding: 15px; border-radius: 6px; margin-bottom: 20px;">' +
-                    '<p style="margin: 5px 0;"><strong>👤 Cliente:</strong> ' + cliente + '</p>' +
-                    '<p style="margin: 5px 0;"><strong>📧 Correo:</strong> ' + correoCliente + '</p>' +
-                    '<p style="margin: 5px 0;"><strong>📱 Teléfono:</strong> ' + telefono + '</p>' +
-                    '<p style="margin: 5px 0;"><strong>📍 Dirección:</strong> ' + direccion + '</p>' +
-                    '<p style="margin: 5px 0;"><strong>💳 Pago:</strong> ' + metodoPago + '</p>' +
-                    '<p style="margin: 5px 0;"><strong>🎟️ Cupón:</strong> ' + (codigoDescuento !== "" ? '<span style="color:#e8173c; font-weight:bold;">' + codigoDescuento + '</span>' : 'Ninguno') + '</p>' +
+                    '<p style="margin: 5px 0;"><strong>👤 Cliente:</strong> ' + _h(cliente) + '</p>' +
+                    '<p style="margin: 5px 0;"><strong>📧 Correo:</strong> ' + _h(correoCliente) + '</p>' +
+                    '<p style="margin: 5px 0;"><strong>📱 Teléfono:</strong> ' + _h(telefono) + '</p>' +
+                    '<p style="margin: 5px 0;"><strong>📍 Dirección:</strong> ' + _h(direccion) + '</p>' +
+                    '<p style="margin: 5px 0;"><strong>💳 Pago:</strong> ' + _h(metodoPago) + '</p>' +
+                    '<p style="margin: 5px 0;"><strong>🎟️ Cupón:</strong> ' + (codigoDescuento !== "" ? '<span style="color:#e8173c; font-weight:bold;">' + _h(codigoDescuento) + '</span>' : 'Ninguno') + '</p>' +
                     '</div>' +
                     '<h3 style="margin-bottom: 10px;">Artículos:</h3>' +
                     htmlListaAdmin +
