@@ -39,7 +39,7 @@ No hay tests ni linter. La comprobación mínima tras editar `index.html` es sin
 
 ## Cuidado
 
-- Los scripts `r2-upload*.js`, `migrate-yupoo-hotlinks.js` y `scripts/upload-2627.mjs` tienen las claves de R2 escritas en el código; `.env` guarda Cloudinary. No copies esas claves a nuevos archivos ni a commits; para scripts nuevos léelas de `.env` (`dotenv` ya es dependencia). Las rutas de entrada de varios scripts son locales de Windows (`C:/Users/Alfonso/Downloads/...`, `H:\...`).
+- Las claves de R2 ya NO están en el código: los scripts leen `R2_ACCESS_KEY_ID`/`R2_SECRET_ACCESS_KEY` de `.env` (las antiguas siguen en el historial de git; el repo es público). Nunca escribas claves en archivos ni commits; para scripts nuevos léelas de `.env` (`dotenv` ya es dependencia). En `apps-script/`, todo dato del cliente se sanea con `_h`/`_t`/`_urlImg` antes de ir a correos o al Sheet. Las rutas de entrada de varios scripts son locales de Windows (`C:/Users/Alfonso/Downloads/...`, `H:\...`).
 - `cloudflare.txt` (sin versionar) contiene credenciales; no lo subas.
 - `data/products.json` se edita a menudo con `node -e`; haz copia o revisa `git diff --stat` antes de escrituras masivas, y no dejes `img: null` en productos que ya tenían imagen.
 - `.claude/launch.json` usa la ruta de Node de Windows (`C:/Program Files/nodejs/node.exe`).
