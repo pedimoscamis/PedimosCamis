@@ -4075,6 +4075,378 @@
       #account-modal .account-tabs { margin-top: 6px; }
     }
 
+
+    /* ═══ MATCHDAY (portada nueva) ══════════════════════════════════════════
+       Todo cuelga de html.md-on (MATCHDAY_V = 1). Con MATCHDAY_V = 0 nada de
+       esto se aplica y la web queda exactamente como antes. Lo que sustituye
+       se oculta con CSS, nunca se borra. Prefijo md-. */
+    #md-hero, #md-home, #md-bag { display: none; }
+    html:not(.md-on) .md-only { display: none !important; }
+    html.md-on {
+      --md-red: #e8173c; --md-link: #ff4d6a; --md-s1: #101010; --md-s2: #121212;
+      --md-eo: cubic-bezier(.23,1,.32,1); --md-eio: cubic-bezier(.77,0,.175,1);
+      --md-ui: Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    }
+    html.md-on .md-only { display: grid; }
+
+    /* 1 · Aviso de Navidad: una línea roja, fina en móvil */
+    html.md-on #promo-bar {
+      background: var(--md-red); padding: 9px 12px; gap: 0;
+      font: 600 12px/1.2 var(--md-ui); letter-spacing: .06em; text-transform: uppercase;
+    }
+    html.md-on #promo-bar::before, html.md-on #promo-bar::after { display: none; }
+    html.md-on #promo-bar > :not(.md-promo-txt) { display: none !important; }
+    .md-promo-txt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .md-promo-txt .s { display: none; }
+
+    /* 2 · Cabecera de cristal de 56 px: logo, lupa, cuenta y bolsa */
+    html.md-on #sticky-wrapper {
+      background: rgba(8,8,8,.72);
+      -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%);
+    }
+    html.md-on #header {
+      height: 56px; padding: 0 40px; gap: 20px; flex-wrap: wrap;
+      background: transparent; backdrop-filter: none; border-bottom: 0;
+    }
+    html.md-on #logo { font-size: 26px; letter-spacing: .02em; }
+    html.md-on #search-wrap { display: none; }
+    html.md-on.md-search-open #search-wrap {
+      display: flex; order: 9; flex: 0 0 100%; max-width: 100%; margin: 0 0 10px;
+    }
+    html.md-on.md-search-open #header { height: auto; min-height: 56px; }
+    html.md-on #lang-toggle, html.md-on #account-btn, html.md-on #fav-btn,
+    html.md-on #fab-cart { display: none !important; }
+    html.md-on .header-actions { margin-left: auto; gap: 4px; align-items: center; }
+    html.md-on #mob-user-wrap { display: block; order: 2; }
+    #md-search-btn { order: 1; } #md-bag-btn { order: 3; }
+    .md-ico {
+      position: relative; width: 44px; height: 44px; border: 0; border-radius: 999px;
+      background: transparent; color: #e6e6e6; display: grid; place-items: center; cursor: pointer;
+      transition: transform .14s var(--md-eo), background-color .2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .md-ico:hover { background: rgba(255,255,255,.08); }
+    .md-ico:active { transform: scale(.97); }
+    .md-ico svg { width: 18px; height: 18px; }
+    .md-ico .md-count {
+      position: absolute; top: 7px; right: 6px; min-width: 16px; height: 16px; padding: 0 4px;
+      box-sizing: border-box; border-radius: 999px; background: var(--md-red); color: #fff;
+      font: 600 10px/16px var(--md-ui); text-align: center; font-variant-numeric: tabular-nums;
+    }
+    html.md-on #mob-user-btn { width: 44px; height: 44px; border-radius: 999px; color: #e6e6e6; }
+    html.md-on #mob-user-btn svg { width: 18px; height: 18px; stroke-width: 1.7; }
+
+    /* 3 · Categorías: píldoras (más pequeñas en móvil) */
+    html.md-on.nav-v2 #cat-bar {
+      gap: 8px; padding: 12px 40px; background: transparent; justify-content: safe center;
+      border-bottom: 1px solid rgba(255,255,255,.06); -webkit-mask-image: none; mask-image: none;
+      scrollbar-width: none;
+    }
+    html.md-on.nav-v2 #cat-bar::-webkit-scrollbar { display: none; }
+    html.md-on.nav-v2 #cat-bar .cat-rail, html.md-on.nav-v2 #cat-bar .cat-ink { display: none; }
+    html.md-on.nav-v2 .cat-btn {
+      flex: none; height: 38px; padding: 0 14px; border-radius: 999px;
+      background: rgba(255,255,255,.07) !important; color: #ddd;
+      font: 500 13px/1 var(--md-ui); letter-spacing: 0;
+      transition: background-color .2s ease, color .2s ease, transform .14s var(--md-eo);
+    }
+    html.md-on.nav-v2 .cat-btn:hover { background: rgba(255,255,255,.12) !important; color: #fff; }
+    html.md-on.nav-v2 .cat-btn:active { transform: scale(.97); }
+    html.md-on.nav-v2 .cat-btn:has(.cat-icon-logo) { padding-left: 8px; }
+    html.md-on.nav-v2 .cat-btn .cat-icon-logo {
+      width: 22px; height: 22px; border-radius: 6px; background: #fff; padding: 2px; box-sizing: border-box;
+    }
+    html.md-on.nav-v2 .cat-btn.cat-nuevatemporada,
+    html.md-on.nav-v2 .cat-btn.active { background: #f2f2f2 !important; color: #080808 !important; font-weight: 600; }
+
+    /* Portada: fuera lo antiguo (hero de estadio, filas, rejilla) */
+    html.md-on.md-home #featured-secondstar-section, html.md-on.md-home #featured-newseason-section,
+    html.md-on.md-home #featured-recientes-section, html.md-on.md-home #super-flash-section,
+    html.md-on.md-home #ucl-section, html.md-on.md-home .home-row-section,
+    html.md-on.md-home #featured-section, html.md-on.md-home #main { display: none !important; }
+    html.md-on #hero { padding: 0; overflow: visible; background: none; }
+    html.md-on #hero::before, html.md-on #hero::after { display: none; }
+    html.md-on #hero > :not(#md-hero) { display: none !important; }
+    html.md-on #md-hero, html.md-on.md-home #md-home { display: block; }
+
+    /* Tipos y ritmo comunes */
+    .md-pad { padding-left: 40px; padding-right: 40px; }
+    .md-sec { max-width: 1280px; margin: 0 auto; padding: 96px 40px 24px; box-sizing: content-box; }
+    .md-h2 { margin: 0; font: 400 64px/.9 'Bebas Neue', sans-serif; color: #f5f5f5; letter-spacing: 0; }
+    .md-h2 span { color: #8a8a8a; }
+    .md-lead { margin: 0; font: 400 17px/1.5 'Barlow', sans-serif; color: #a8a8a8; }
+    .md-press { transition: transform .14s var(--md-eo), background-color .2s ease, color .2s ease, border-color .2s ease;
+      cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .md-press:active { transform: scale(.97); }
+    #md-hero :focus-visible, #md-home :focus-visible, #md-bag :focus-visible, .md-ico:focus-visible {
+      outline: 2px solid var(--md-red); outline-offset: 3px;
+    }
+    @keyframes md-rise { from { opacity: 0; transform: translateY(16px); } }
+    @supports (animation-timeline: view()) {
+      .md-rv { animation: md-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 18%; }
+    }
+
+    /* 4 · Hero «Tu escudo. Tu nombre. Tu dorsal.» */
+    #md-hero {
+      position: relative; overflow: hidden; padding: 56px 40px 48px;
+      font-family: var(--md-ui); color: #f5f5f5;
+      text-align: left;
+      background: radial-gradient(1000px 600px at 70% 40%, color-mix(in srgb, var(--c, #e8173c) 10%, transparent), transparent 65%), #080808;
+      transition: background .6s ease;
+    }
+    .md-ghost {
+      position: absolute; right: -20px; top: 10px; pointer-events: none;
+      font: 400 420px/1 'Bebas Neue', sans-serif; color: transparent; -webkit-text-stroke: 1px rgba(232,23,60,.16);
+    }
+    .md-hero-grid {
+      position: relative; max-width: 1280px; margin: 0 auto; display: grid; gap: 32px; align-items: center;
+      grid-template-columns: minmax(0,5fr) minmax(0,7fr);
+    }
+    .md-hero-copy { display: flex; flex-direction: column; gap: 22px; }
+    .md-eyebrow { font: 600 14px var(--md-ui); color: var(--md-link); }
+    .md-h1 { margin: 0; font: 400 112px/.88 'Bebas Neue', sans-serif; color: #f5f5f5; }
+    .md-h1 span { color: var(--md-red); }
+    .md-hero-copy .md-lead { max-width: 440px; font-size: 18px; color: #b0b0b0; }
+    .md-fields { display: flex; gap: 10px; flex-wrap: wrap; }
+    .md-fields label { display: flex; flex-direction: column; gap: 6px; font: 500 12px var(--md-ui); color: #9a9a9a; }
+    html.md-on .md-fields .vt-input {
+      width: 180px; height: 48px; padding: 0 16px; box-sizing: border-box; border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.14); background: #141414; color: #fff; outline: none;
+      font: 400 24px 'Bebas Neue', sans-serif; letter-spacing: .06em; caret-color: var(--md-red);
+      text-transform: uppercase; transition: border-color .2s ease;
+    }
+    html.md-on .md-fields #vt-number { width: 80px; }
+    html.md-on .md-fields .vt-input:focus { border-color: var(--md-red); outline: none; }
+    html.md-on .md-fields .vt-input::placeholder { color: #5c5c5c; }
+    .md-ctas { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .md-btn {
+      display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 26px; border-radius: 999px;
+      border: 0; font: 600 16px var(--md-ui); color: #fff; white-space: nowrap;
+    }
+    .md-btn-red { background: var(--md-red); }
+    .md-btn-red:hover { background: #d0102f; }
+    .md-btn-red s { color: rgba(255,255,255,.78); font-weight: 400; }
+    .md-btn-line { background: transparent; border: 1px solid rgba(255,255,255,.2); font-weight: 500; font-size: 15px; padding: 0 22px; }
+    .md-btn-line:hover { border-color: rgba(255,255,255,.5); }
+    .md-note { font: 500 13px var(--md-ui); color: #858585; }
+    .md-stage { position: relative; height: 600px; }
+    .md-stage > .md-light { position: absolute; left: 50%; transform: translateX(-50%); pointer-events: none; }
+    .md-l1 { top: -60px; width: 760px; height: 720px;
+      background: conic-gradient(from 180deg at 50% 0%, transparent 157deg, rgba(255,246,232,.04) 166deg, rgba(255,246,232,.075) 180deg, rgba(255,246,232,.04) 194deg, transparent 203deg);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.6) 55%, transparent 92%);
+      mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.6) 55%, transparent 92%); filter: blur(28px); }
+    .md-l2 { top: -40px; width: 520px; height: 300px; filter: blur(18px);
+      background: radial-gradient(ellipse 50% 50% at 50% 0%, rgba(255,246,232,.14), rgba(255,246,232,.04) 45%, transparent 75%); }
+    .md-l3 { top: 90px; width: 460px; height: 460px; border-radius: 50%; filter: blur(30px);
+      background: radial-gradient(closest-side, color-mix(in srgb, var(--c, #e8173c) 17%, transparent), transparent 70%);
+      transition: background .6s ease; }
+    .md-l4 { bottom: 78px; width: 460px; height: 70px; border-radius: 50%; filter: blur(10px);
+      background: radial-gradient(closest-side, rgba(255,246,232,.12), rgba(255,246,232,.03) 60%, transparent); }
+    html.md-on .md-stage #vt-stage { position: absolute; inset: 0 0 100px; height: auto; }
+    html.md-on .md-stage #vt-beam, html.md-on .md-stage #vt-glow, html.md-on .md-stage .vt-arrow,
+    html.md-on .md-stage #vt-progress { display: none; }
+    html.md-on .md-stage #vt-floor { bottom: 2px; width: 260px; height: 22px; background: radial-gradient(closest-side, rgba(0,0,0,.75), transparent); filter: blur(6px); }
+    html.md-on .md-stage .vt-card { width: min(400px, 78%); transition: transform .5s var(--md-eio), opacity .3s var(--md-eo); }
+    html.md-on .md-stage .vt-card:not(.active) { opacity: 0; pointer-events: none; }
+    html.md-on .md-stage .vt-card.active .vt-par { animation: none; }
+    /* El escenario sale de #vestuario: el giro se apoya en #md-hero.flipped */
+    html.md-on #md-hero.flipped .vt-card.active .vt-flip { transform: rotateY(180deg); }
+    .md-stage-ctrl { position: absolute; left: 0; right: 0; bottom: 24px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .md-seg {
+      position: relative; display: flex; padding: 3px; border-radius: 999px;
+      background: rgba(22,22,22,.88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    }
+    .md-seg button {
+      position: relative; width: var(--w, 116px); height: 32px; border: 0; border-radius: 999px;
+      background: transparent; color: #fff; font: 500 13px var(--md-ui); cursor: pointer;
+    }
+    .md-seg button:disabled { color: #5e5e5e; cursor: default; }
+    .md-thumb {
+      position: absolute; top: 3px; left: 3px; width: var(--w, 116px); height: 32px; border-radius: 999px;
+      background: rgba(255,255,255,.16); transform: translateX(calc(var(--i, 0) * var(--w, 116px)));
+      transition: transform .25s var(--md-eo), background-color .2s ease;
+    }
+    .md-hero-teams { display: flex; gap: 10px; }
+    .md-hero-teams button {
+      width: 48px; height: 48px; border-radius: 999px; border: 0; background: rgba(255,255,255,.06);
+      display: grid; place-items: center; box-shadow: 0 0 0 2px transparent;
+      transition: box-shadow .25s var(--md-eo), transform .14s var(--md-eo);
+    }
+    .md-hero-teams button[aria-checked="true"] { box-shadow: 0 0 0 2px var(--c); }
+    .md-hero-teams img { width: 28px; height: 28px; object-fit: contain; }
+
+    /* 6 · Tu escudo */
+    .md-sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px 24px; flex-wrap: wrap; margin-bottom: 44px; }
+    .md-tabs { display: flex; gap: 4px; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+    .md-tabs::-webkit-scrollbar { display: none; }
+    .md-tabs button {
+      flex: none; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 999px;
+      border: 0; background: var(--md-s2); color: #bdbdbd; font: 500 13px var(--md-ui);
+    }
+    .md-tabs button img { width: 18px; height: 18px; border-radius: 4px; background: #fff; padding: 1px; box-sizing: border-box; filter: grayscale(1); transition: filter .2s ease; }
+    .md-tabs button[aria-selected="true"] { background: #f2f2f2; color: #080808; }
+    .md-tabs button[aria-selected="true"] img { filter: none; }
+    .md-wall { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 40px 12px; }
+    .md-crest {
+      display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 8px 0; border: 0; background: none;
+      color: #e6e6e6; font-family: var(--md-ui); cursor: pointer; -webkit-tap-highlight-color: transparent;
+    }
+    .md-crest img {
+      width: 68px; height: 68px; object-fit: contain;
+      filter: grayscale(1) brightness(1.15) contrast(.9); opacity: .72;
+      transition: filter .3s ease, opacity .3s ease, transform .35s var(--md-eo);
+    }
+    .md-crest b { font: 500 14px var(--md-ui); color: #e6e6e6; }
+    .md-crest small { display: block; margin-top: 2px; font: 400 12px var(--md-ui); color: #8a8a8a; font-variant-numeric: tabular-nums; }
+    @media (hover: hover) { .md-crest:hover img { filter: none; opacity: 1; transform: translateY(-4px) scale(1.06); } }
+    .md-crest:active img, .md-crest:focus-visible img { filter: none; opacity: 1; transform: scale(.96); }
+    @supports (animation-timeline: view()) {
+      @keyframes md-lit {
+        0%, 100% { filter: grayscale(1) brightness(1.15) contrast(.9); opacity: .72; transform: none; }
+        50% { filter: none; opacity: 1; transform: translateY(-3px) scale(1.05); }
+      }
+      @media (hover: none) {
+        .md-crest img { animation: md-lit linear both; animation-timeline: view(); animation-range: cover 25% cover 75%; }
+      }
+    }
+    @supports not (animation-timeline: view()) {
+      @media (hover: none) { .md-crest img { filter: none; opacity: 1; } }
+    }
+
+    /* 7 · Elige tu próxima (bento) */
+    .md-bento { display: grid; gap: 12px; grid-template-columns: repeat(4, minmax(0,1fr)); grid-auto-rows: 220px; margin-top: 32px; }
+    .md-tile {
+      position: relative; overflow: hidden; border: 0; border-radius: 28px; background: var(--md-s2); padding: 22px;
+      color: #f5f5f5; text-align: left; font-family: var(--md-ui); cursor: pointer;
+      transition: transform .35s var(--md-eo), background-color .35s ease;
+    }
+    @media (hover: hover) { .md-tile:hover { transform: translateY(-4px); background: color-mix(in srgb, var(--tint) 14%, #121212); } }
+    .md-tile:active { transform: scale(.97); }
+    .md-tile.big { grid-column: span 2; grid-row: span 2; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; }
+    .md-tile .t { position: relative; z-index: 1; font: 400 36px/.95 'Bebas Neue', sans-serif; }
+    .md-tile.big .t { font-size: 64px; line-height: .9; margin-top: 10px; }
+    .md-tile .k { position: relative; z-index: 1; font: 600 12px var(--md-ui); color: var(--md-link); }
+    .md-tile .m { position: relative; z-index: 1; font: 500 13px var(--md-ui); color: #a8a8a8; margin-top: 6px; font-variant-numeric: tabular-nums; }
+    .md-tile.big .m { font-size: 14px; margin-top: 8px; }
+    .md-tile img { position: absolute; pointer-events: none; filter: drop-shadow(0 20px 24px rgba(0,0,0,.5)); }
+    .md-tile .r98 { position: absolute; right: 14px; bottom: -14px; font: 400 130px/1 'Bebas Neue', sans-serif; color: transparent; -webkit-text-stroke: 1.5px rgba(217,185,91,.7); }
+    .md-tile .ball { position: absolute; right: -30px; bottom: -40px; width: 160px; height: 160px; border-radius: 50%; border: 2px solid rgba(245,132,38,.7); }
+
+    /* 8 · Máquina del tiempo */
+    .md-tm { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 40px; align-items: center; border-radius: 32px; background: var(--md-s1); padding: 48px 56px; }
+    .md-tm-copy { display: flex; flex-direction: column; gap: 14px; }
+    .md-tm-copy .md-lead { max-width: 420px; }
+    .md-year { margin-top: 12px; font: 400 168px/.8 'Bebas Neue', sans-serif; color: transparent; -webkit-text-stroke: 1.5px var(--md-red); font-variant-numeric: tabular-nums; }
+    .md-tm-name { font: 600 18px var(--md-ui); color: #f5f5f5; }
+    .md-tm-name span { font-weight: 500; color: #8f8f8f; }
+    .md-yr { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: transparent; cursor: pointer; margin: 8px 0 0; }
+    .md-yr::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(90deg, var(--md-red) var(--p), rgba(255,255,255,.14) var(--p)); }
+    .md-yr::-moz-range-track { height: 2px; background: rgba(255,255,255,.14); }
+    .md-yr::-moz-range-progress { height: 2px; background: var(--md-red); }
+    .md-yr::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -12px; border-radius: 50%; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.5); transition: transform .14s var(--md-eo); }
+    .md-yr:active::-webkit-slider-thumb { transform: scale(1.15); }
+    .md-yr::-moz-range-thumb { width: 26px; height: 26px; border: 0; border-radius: 50%; background: #fff; }
+    .md-ticks { display: flex; justify-content: space-between; font: 500 12px var(--md-ui); color: #7c7c7c; font-variant-numeric: tabular-nums; }
+    .md-link { align-self: flex-start; margin-top: 6px; padding: 0; border: 0; background: none; font: 500 15px var(--md-ui); color: var(--md-link); cursor: pointer; }
+    .md-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .md-tmbox { position: relative; display: grid; place-items: center; height: 400px; }
+    .md-tmbox::before { content: ''; position: absolute; width: 340px; height: 340px; border-radius: 50%; filter: blur(24px);
+      background: radial-gradient(closest-side, color-mix(in srgb, var(--c, #e8173c) 22%, transparent), transparent 70%); transition: background .3s ease; }
+    .md-tmbox button { position: relative; height: 340px; width: 100%; border: 0; padding: 0; background: none; cursor: zoom-in; }
+    .md-tmbox img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 30px 40px rgba(0,0,0,.6)); transition: opacity .3s var(--md-eo); }
+
+    /* 9 · Encuéntrala en 3 toques */
+    .md-find { display: flex; flex-direction: column; gap: 22px; margin-top: 32px; }
+    .md-fteams { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+    .md-fteams::-webkit-scrollbar { display: none; }
+    .md-fteams button {
+      flex: none; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px 0 8px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.1); background: #141414; color: #fff; font: 500 14px var(--md-ui);
+    }
+    .md-fteams button[aria-pressed="true"] { border-color: #2997ff; background: rgba(41,151,255,.16); }
+    .md-fteams img { width: 28px; height: 28px; object-fit: contain; }
+    .md-find-row { display: flex; gap: 16px 28px; flex-wrap: wrap; align-items: center; }
+    .md-seg.blue { padding: 4px; background: #161616; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .md-seg.blue button { height: 38px; font-size: 14px; }
+    .md-seg.blue .md-thumb { top: 4px; left: 4px; height: 38px; background: #2997ff; }
+    .md-btn.md-go { height: 50px; }
+
+    /* 10 · Comprar aquí. Sin sustos. */
+    .md-why { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 12px; margin-top: 32px; }
+    .md-why > div { display: flex; flex-direction: column; gap: 14px; padding: 26px 22px; border-radius: 24px; background: var(--md-s2); }
+    .md-why svg { width: 28px; height: 28px; color: var(--md-link); }
+    .md-why b { font: 600 16px/1.3 var(--md-ui); color: #f5f5f5; }
+    .md-why span { font: 400 14px/1.45 'Barlow', sans-serif; color: #9a9a9a; }
+    #md-home { padding-bottom: 72px; }
+
+    /* 11 · Bolsa flotante: solo con algo en la bolsa */
+    html.md-on #md-bag.on { display: flex; }
+    #md-bag {
+      position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 900;
+      transform: translateX(-50%); align-items: center; gap: 14px; height: 60px; padding: 0 10px 0 18px;
+      border-radius: 999px; border: 1px solid rgba(255,255,255,.1); cursor: pointer; color: #e6e6e6;
+      background: rgba(28,28,28,.78); -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%);
+      box-shadow: 0 12px 40px rgba(0,0,0,.5); font-family: var(--md-ui); max-width: calc(100vw - 24px); box-sizing: border-box;
+      transition: transform .14s var(--md-eo);
+    }
+    #md-bag:active { transform: translateX(-50%) scale(.97); }
+    body.modal-open #md-bag { display: none !important; }
+    #md-bag svg { flex: none; }
+    #md-bag .txt { display: flex; flex-direction: column; font: 500 13px/1.3 var(--md-ui); white-space: nowrap; min-width: 0; }
+    #md-bag .txt b { color: #fff; }
+    #md-bag .txt { flex: 1 1 auto; }
+    #md-bag .txt span { overflow: hidden; text-overflow: ellipsis; }
+    #md-bag .txt span + span { color: #8f8f8f; }
+    #md-bag .go { flex: none; height: 42px; padding: 0 18px; border-radius: 999px; background: #fff; color: #080808; font: 600 14px/42px var(--md-ui); }
+    html.md-on #footer { padding-bottom: 110px; }
+    html.md-on #fab-top { background: rgba(28,28,28,.78); border: 1px solid rgba(255,255,255,.1); box-shadow: none; color: #e6e6e6;
+      -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+    html.md-on:has(#md-bag.on) #fab-top { bottom: 92px; }
+
+    /* Móvil */
+    @media (max-width: 760px) {
+      html.md-on #promo-bar { padding: 6px 12px; font-size: 10.5px; letter-spacing: .04em; }
+      .md-promo-txt .l { display: none; } .md-promo-txt .s { display: inline; }
+      html.md-on #header { padding: 0 12px 0 20px; }
+      html.md-on.nav-v2 #cat-bar { padding: 8px 20px; gap: 6px; justify-content: flex-start; }
+      html.md-on.nav-v2 .cat-btn { font-size: 12px; height: 32px; padding: 0 12px; }
+      html.md-on.nav-v2 .cat-btn:has(.cat-icon-logo) { padding-left: 6px; }
+      html.md-on.nav-v2 .cat-btn .cat-icon-logo { width: 18px; height: 18px; }
+      html.md-on.nav-v2 .cat-btn .cat-icon-svg { width: 15px; height: 15px; }
+      .md-sec { padding: 96px 20px 24px; }
+      #md-hero { padding: 32px 20px 40px; }
+      .md-hero-grid { grid-template-columns: minmax(0,1fr); }
+      .md-stage { order: -1; height: 430px; }
+      html.md-on .md-stage #vt-stage { bottom: 96px; }
+      .md-h1 { font-size: 64px; }
+      .md-h2 { font-size: 44px; }
+      .md-ghost { font-size: 190px; top: 40px; }
+      .md-l1 { width: 520px; } .md-l3 { width: 340px; height: 340px; } .md-l4 { width: 320px; }
+      .md-wall { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 32px 8px; }
+      .md-bento { grid-template-columns: repeat(2, minmax(0,1fr)); grid-auto-rows: 170px; }
+      .md-tile img.s { height: 58% !important; }
+      .md-tile .r98 { font-size: 64px; right: 8px; bottom: -8px; opacity: .8; }
+      .md-tile:not(.big) img.s { height: 48% !important; right: -10px !important; bottom: -12px !important; }
+      .md-tile .m { font-size: 12px; }
+      .md-tile .ball { width: 96px; height: 96px; right: -24px; bottom: -30px; }
+      .md-tm { grid-template-columns: minmax(0,1fr); padding: 32px 24px; }
+      .md-year { font-size: 120px; }
+      .md-tmbox { height: 280px; } .md-tmbox button { height: 260px; } .md-tmbox::before { width: 240px; height: 240px; }
+      .md-why { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .md-why > div:last-child { grid-column: span 2; }
+      #md-bag { gap: 10px; padding-left: 12px; width: calc(100vw - 24px); }
+      #md-bag .txt { font-size: 12px; }
+      #md-bag .go { padding: 0 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .md-rv { animation: none !important; }
+      .md-crest img { animation: none !important; filter: none; opacity: 1; }
+      .md-thumb, .md-tile, .md-crest img, html.md-on .md-stage .vt-card { transition: none; }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      html.md-on #sticky-wrapper, #md-bag, .md-seg { background: #0d0d0d; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    }
+    /* ═══ /MATCHDAY ═══ */
   </style>
 </head>
 <body>
@@ -4106,6 +4478,8 @@
     <input id="search" type="search" autocomplete="off" />
   </div>
   <div class="header-actions">
+    <button id="md-search-btn" class="md-ico md-only" type="button" onclick="mdToggleSearch()" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+    <button id="md-bag-btn" class="md-ico md-only" type="button" onclick="openCart()" aria-label="Bolsa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5.5 8h13l-1 12.5h-11z"/><path d="M9 10V7a3 3 0 016 0v3"/></svg><span class="md-count" id="md-bag-count" hidden></span></button>
     <button id="lang-toggle" onclick="toggleLang()">EN</button>
     <button id="account-btn" onclick="openAccount()" title="Mi cuenta">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
@@ -4175,6 +4549,34 @@
 
 <!-- ─── Hero ──────────────────────────────────────────────────────────── -->
 <section id="hero">
+  <!-- ═══ MATCHDAY: hero nuevo (solo con MATCHDAY_V; mdInit mete aquí el escenario y los campos del Vestuario) ═══ -->
+  <div id="md-hero">
+    <div class="md-ghost" aria-hidden="true">26/27</div>
+    <div class="md-hero-grid">
+      <div class="md-hero-copy">
+        <div class="md-eyebrow" id="md-eyebrow"></div>
+        <h1 class="md-h1" id="md-h1"></h1>
+        <p class="md-lead" id="md-lead"></p>
+        <div class="md-fields" id="md-fields"></div>
+        <div class="md-ctas">
+          <button type="button" class="md-btn md-btn-red md-press" id="md-buy" onclick="vtOpenProduct()"></button>
+          <button type="button" class="md-btn md-btn-line md-press" id="md-team-link"></button>
+        </div>
+        <div class="md-note" id="md-note"></div>
+      </div>
+      <div class="md-stage" id="md-stage">
+        <div class="md-light md-l1" aria-hidden="true"></div>
+        <div class="md-light md-l2" aria-hidden="true"></div>
+        <div class="md-light md-l3" aria-hidden="true"></div>
+        <div class="md-light md-l4" aria-hidden="true"></div>
+        <div class="md-stage-ctrl">
+          <div class="md-seg" id="md-side" role="radiogroup"><span class="md-thumb" aria-hidden="true"></span></div>
+          <div class="md-hero-teams" id="md-hero-teams" role="radiogroup"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- ═══ /MATCHDAY hero ═══ -->
   <h1 id="hero-season-title">LA TEMPORADA <span>26/27</span><br class="hero-title-break"> YA ESTÁ AQUÍ</h1>
   <!-- ═══ PROMO: nieve + cabecera del hero (textos en PROMO_TEXT, JS) ═══ -->
   <div id="promo-snow" hidden></div>
@@ -4242,6 +4644,16 @@
 </section>
 
 <!-- ─── Featured: Segunda Estrella (España 2 estrellas) ────────────── -->
+<!-- ═══ MATCHDAY: secciones de la portada (las rellena mdRenderHome) ═══ -->
+<div id="md-home">
+  <section class="md-sec md-rv" id="md-crests"></section>
+  <section class="md-sec md-rv" id="md-cols"></section>
+  <section class="md-sec md-rv" id="md-time"></section>
+  <section class="md-sec md-rv" id="md-find"></section>
+  <section class="md-sec md-rv" id="md-why"></section>
+</div>
+<!-- ═══ /MATCHDAY ═══ -->
+
 <section id="featured-secondstar-section">
   <div id="featured-secondstar-inner">
     <div id="featured-secondstar-header">
@@ -5065,6 +5477,8 @@
 </footer>
 
 <!-- ─── FAB "Volver arriba" ──────────────────────────────────────────────── -->
+<!-- ═══ MATCHDAY: bolsa flotante (mdBagSync) ═══ -->
+<button id="md-bag" type="button" onclick="openCart()"></button>
 <button id="fab-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Volver arriba">↑</button>
 
 <!-- ─── FAB Carrito flotante ─────────────────────────────────────────────── -->
@@ -6448,6 +6862,7 @@ function vtRender(animateText = true) {
   document.getElementById('vt-number').placeholder = 'Nº';
   vtRenderPrice();
   vtRenderPrint();
+  window.mdHeroSync?.(); // MATCHDAY
 
   const info = document.getElementById('vt-info');
   if (animateText) {
@@ -9004,6 +9419,412 @@ function leagueHubPick(team) {
   }
 }
 
+// ═══ MATCHDAY · portada nueva ════════════════════════════════════════════════
+// Interruptor: 1 = portada «Matchday»; 0 = la web de antes, sin ningún cambio.
+// Solo añade piezas propias (prefijo md-) y reutiliza las funciones de la
+// tienda (filterToTeam, setCategory, vtGoTo, vtToggleFlip, openCart…). No toca
+// tarjetas, filtros ni carrito. Ganchos fuera de este bloque: renderAll()
+// llama a mdSync(), vtRender() a mdHeroSync() y updateCartBadge() a mdBagSync().
+const MATCHDAY_V = 1;
+if (MATCHDAY_V) document.documentElement.classList.add('md-on');
+
+const mdEs = () => lang !== 'en';
+const mdT  = (es, en) => (mdEs() ? es : en);
+const mdN  = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, mdEs() ? '.' : ',');
+let mdReady = false;
+const md = { lg: '', yi: -1, ft: 0, era: 0, who: 0, legs: null };
+
+// Escudo de un equipo: el incrustado de siempre si existe (carga al instante), si no el del CDN
+function mdCrest(team) {
+  const chip = [...document.querySelectorAll('#hero-teams-row .hero-team-chip')]
+    .find(c => (c.getAttribute('onclick') || '').includes(`'${team}')`));
+  const m = chip && (chip.getAttribute('style') || '').match(/url\('([^']+)'\)/);
+  if (m) return m[1];
+  return TEAM_THEMES[team] ? `${TEAM_LOGO_BASE}${TEAM_THEMES[team][2]}.webp` : '';
+}
+function mdTeamCount(team) {
+  const th = TEAM_THEMES[team];
+  return th ? (leagueHubData(th[3]).counts.get(team) || 0) : 0;
+}
+const mdShort = (team) => LH_SHORT[team] || team;
+const mdIcon = (d, w = 1.6) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+
+/** Lleva a la rejilla con categoría y filtros puestos (como filterToTeam, pero sin cambiar el favorito). */
+function mdGo(cat, filters = {}) {
+  activeCat = cat;
+  searchQuery = '';
+  clearActiveFilters();
+  for (const [g, vals] of Object.entries(filters)) vals.forEach(v => activeFilters[g].add(v));
+  document.getElementById('search').value = '';
+  seasonSortDir = hasActiveFilters() ? 'desc' : (RELEVANCE_CATS.has(cat) ? 'relevance' : 'desc');
+  buildCatBar();
+  buildFilterBar();
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function mdToggleSearch(force) {
+  const root = document.documentElement;
+  const open = force ?? !root.classList.contains('md-search-open');
+  root.classList.toggle('md-search-open', open);
+  if (open) document.getElementById('search').focus({ preventScroll: true });
+}
+
+// ── Aviso promo de una línea ──────────────────────────────────────────────────
+function mdPromoText() {
+  const bar = document.getElementById('promo-bar');
+  if (!bar) return;
+  let el = bar.querySelector('.md-promo-txt');
+  if (!el) { el = document.createElement('span'); el.className = 'md-promo-txt'; bar.appendChild(el); }
+  const end = new Date(new Date(PROMO.endsAt).getTime() - 1);
+  const months = mdEs()
+    ? ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre']
+    : ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const d = end.getDate(), mo = months[end.getMonth()];
+  const pct = promoLabel().replace('-', '−').replace('%', ' %');
+  const name = PROMO.name || '';
+  el.innerHTML = mdEs()
+    ? `<span class="l">${escHtml(name)} · ${pct} en toda la tienda · hasta el ${d} de ${mo}</span><span class="s">${escHtml(name.split(' ').pop())} · ${pct} en todo · hasta el ${d} ${mo.slice(0, 3)}</span>`
+    : `<span class="l">${escHtml(name)} · ${pct} off everything · until ${d} ${mo}</span><span class="s">${pct} off all · until ${d} ${mo.slice(0, 3)}</span>`;
+}
+
+// ── Hero: reutiliza el Vestuario (fotos recortadas, giro, nombre y dorsal) ────
+const MD_HERO_TEAMS = ['Real Madrid', 'Barcelona', 'Atlético Madrid', 'Bayern Munich', 'Arsenal'];
+function mdInitHero() {
+  const fields = document.getElementById('md-fields');
+  const stage  = document.getElementById('md-stage');
+  const vtStage = document.getElementById('vt-stage');
+  const nameIn = document.getElementById('vt-name'), numIn = document.getElementById('vt-number');
+  if (!fields || !stage || !vtStage || !nameIn) return;
+  stage.insertBefore(vtStage, stage.querySelector('.md-stage-ctrl'));
+  fields.innerHTML = `<label>${mdT('Nombre', 'Name')}</label><label>${mdT('Dorsal', 'Number')}</label>`;
+  fields.children[0].appendChild(nameIn);
+  fields.children[1].appendChild(numIn);
+  // Al escribir, la camiseta se da la vuelta para ver el nombre
+  const toBack = () => { if (VESTUARIO_DATA[vt.active].back && !vt.flipped) vtToggleFlip(); };
+  nameIn.addEventListener('input', toBack);
+  numIn.addEventListener('input', toBack);
+  const side = document.getElementById('md-side');
+  side.insertAdjacentHTML('beforeend',
+    `<button type="button" role="radio" data-s="0">${mdT('Delante', 'Front')}</button><button type="button" role="radio" data-s="1">${mdT('Con tu nombre', 'With your name')}</button>`);
+  side.querySelectorAll('button').forEach(b => b.onclick = () => { if (+b.dataset.s !== +vt.flipped) vtToggleFlip(); });
+  const teams = document.getElementById('md-hero-teams');
+  teams.innerHTML = MD_HERO_TEAMS.map(tm => {
+    const idx = VESTUARIO_DATA.findIndex(it => it.teamKey === tm);
+    if (idx < 0) return '';
+    return `<button type="button" class="md-press" role="radio" data-i="${idx}" aria-label="${escHtml(tm)}" style="--c:${VESTUARIO_DATA[idx].color}"><img src="${mdCrest(tm)}" alt=""></button>`;
+  }).join('');
+  teams.querySelectorAll('button').forEach(b => b.onclick = () => vtGoTo(+b.dataset.i));
+  document.getElementById('md-team-link').onclick = () => {
+    const it = VESTUARIO_DATA[vt.active];
+    filterToTeam(TEAM_THEMES[it.teamKey] ? TEAM_THEMES[it.teamKey][3] : 'all', it.teamKey);
+  };
+  // El hero de Matchday empieza en un equipo con espalda (Real Madrid si no hay favorito)
+  if (!VESTUARIO_DATA[vt.active].back || VESTUARIO_DATA[vt.active].teamKey === 'España') {
+    const rm = VESTUARIO_DATA.findIndex(it => it.teamKey === 'Real Madrid');
+    if (rm >= 0) vtGoTo(rm);
+  }
+}
+
+function mdHeroSync() {
+  if (!MATCHDAY_V || !mdReady) return;
+  const it = VESTUARIO_DATA[vt.active];
+  const hero = document.getElementById('md-hero');
+  hero.style.setProperty('--c', it.color);
+  hero.classList.toggle('flipped', vt.flipped);
+  document.getElementById('md-eyebrow').textContent = `${vtText(it.season)} · ${mdT('Ya en el vestuario', 'Now in the locker room')}`;
+  const p = allProducts.find(x => x.id === it.productId);
+  const buy = document.getElementById('md-buy');
+  if (p) {
+    const base = getDisplayPrice(p);
+    const fmt = (v) => t().price_fmt(v).main;
+    buy.innerHTML = `${mdT('La quiero', 'I want it')} · ${escHtml(fmt(isPromo() ? promoPrice(base) : base))}` +
+      (isPromo() ? ` <s>${escHtml(fmt(base))}</s>` : '');
+  } else buy.textContent = mdT('La quiero', 'I want it');
+  const n = mdTeamCount(it.teamKey);
+  const link = document.getElementById('md-team-link');
+  link.textContent = n ? mdT(`Ver las ${mdN(n)} del ${mdShort(it.teamKey)}`, `See all ${mdN(n)} ${mdShort(it.teamKey)}`)
+                       : mdT(`Ver ${it.team}`, `See ${it.team}`);
+  const side = document.getElementById('md-side');
+  side.style.setProperty('--i', vt.flipped ? 1 : 0);
+  side.querySelectorAll('button').forEach(b => {
+    b.setAttribute('aria-checked', String(+b.dataset.s === +vt.flipped));
+    if (b.dataset.s === '1') b.disabled = !it.back;
+  });
+  document.querySelectorAll('#md-hero-teams button').forEach(b =>
+    b.setAttribute('aria-checked', String(+b.dataset.i === vt.active)));
+}
+
+// ── Secciones ────────────────────────────────────────────────────────────────
+const MD_LEAGUES = ['laliga', 'premier', 'seriea', 'bundesliga', 'ligue1'];
+const MD_WALL_ALL = ['Real Madrid', 'Barcelona', 'Atlético Madrid', 'Arsenal', 'Manchester United', 'Manchester City',
+  'Liverpool', 'Chelsea', 'AC Milan', 'Juventus', 'Bayern Munich', 'PSG'];
+
+function mdRenderCrests() {
+  const box = document.getElementById('md-crests');
+  const totalTeams = new Set(allProducts.map(teamOf).filter(t => t && TEAM_THEMES[t])).size;
+  const roundT = Math.floor(totalTeams / 100) * 100;
+  const tabs = [['', mdT('Todas', 'All')]].concat(MD_LEAGUES.map(c => [c, t().cat_pill?.[c] || t().cat_labels[c] || c]));
+  const teams = md.lg ? leagueHubData(md.lg).teams.slice(0, 12).map(([tm]) => tm) : MD_WALL_ALL.filter(tm => TEAM_THEMES[tm]);
+  box.innerHTML = `
+    <div class="md-sec-head">
+      <h2 class="md-h2">${mdT('Tu escudo.', 'Your crest.')}${roundT ? ` <span>${mdT(`Más de ${mdN(roundT)}.`, `Over ${mdN(roundT)}.`)}</span>` : ''}</h2>
+      <div class="md-tabs" role="tablist" aria-label="${mdT('Liga', 'League')}">${tabs.map(([c, name]) =>
+        `<button type="button" class="md-press" role="tab" data-lg="${c}" aria-selected="${c === md.lg}">${c && LEAGUE_LOGOS[c] ? `<img src="${LEAGUE_LOGOS[c]}" alt="">` : ''}${escHtml(name)}</button>`).join('')}</div>
+    </div>
+    <div class="md-wall">${teams.map(tm => {
+      const n = mdTeamCount(tm);
+      return `<button type="button" class="md-crest" data-team="${escHtml(tm)}"><img src="${mdCrest(tm)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span><b>${escHtml(mdShort(tm))}</b><small>${n ? `${mdN(n)} ${mdT('camisetas', 'jerseys')}` : mdT('Ver camisetas', 'See jerseys')}</small></span></button>`;
+    }).join('')}</div>`;
+  box.querySelectorAll('.md-tabs button').forEach(b => b.onclick = () => { md.lg = b.dataset.lg; mdRenderCrests(); });
+  box.querySelectorAll('.md-crest').forEach(b => b.onclick = () => {
+    const tm = b.dataset.team;
+    filterToTeam(TEAM_THEMES[tm][3], tm);
+  });
+}
+
+function mdRenderCols() {
+  const box = document.getElementById('md-cols');
+  const count = (cat) => allProducts.filter(p => p.img && inCategory(p, cat)).length;
+  const mundial = getMundialItems().filter(p => !(p.cats || []).includes('retro') && p.img).length;
+  const heroImg = (team) => {
+    const it = VESTUARIO_DATA.find(v => v.teamKey === team);
+    return it ? `img/hero/${it.productId}.webp?v=${HERO_IMG_V}` : '';
+  };
+  const nNew = count('nuevatemporada'), nRetro = count('retro'), nNba = count('nba'), nKids = count('kids');
+  box.innerHTML = `
+    <h2 class="md-h2">${mdT('Elige tu próxima.', 'Pick your next one.')} <span>${mdT('Por colecciones.', 'By collection.')}</span></h2>
+    <div class="md-bento">
+      <button type="button" class="md-tile big" data-cat="nuevatemporada" style="--tint:#e8173c">
+        <div style="position:relative;z-index:1"><span class="k">${mdT('Nueva', 'New')}</span>
+          <div class="t">${mdT('Temporada', 'Season')}<br>26/27</div>
+          <div class="m">${mdN(nNew)} ${mdT('modelos de todas las ligas', 'kits from every league')}</div></div>
+        <img class="s" src="${heroImg('Real Madrid')}" alt="" style="right:120px;bottom:-30px;height:78%;transform:rotate(-8deg)">
+        <img class="s" src="${heroImg('Barcelona')}" alt="" style="right:-10px;bottom:-40px;height:82%;transform:rotate(7deg)">
+      </button>
+      <button type="button" class="md-tile" data-cat="mundial2026" style="--tint:#c8102e">
+        <div class="t">${mdT('Mundial', 'World Cup')}<br>2026</div><div class="m">${mdN(mundial)} ${mdT('de selecciones', 'national kits')}</div>
+        <img class="s" src="${heroImg('España')}" alt="" style="right:-14px;bottom:-24px;height:88%">
+      </button>
+      <button type="button" class="md-tile" data-cat="retro" style="--tint:#d9b95b">
+        <div class="t">Retro</div><div class="m">${mdN(nRetro)} ${mdT('leyendas', 'legends')}</div>
+        <div class="r98" aria-hidden="true">’98</div>
+      </button>
+      <button type="button" class="md-tile" data-cat="nba" style="--tint:#f58426">
+        <div class="t">NBA</div><div class="m">${mdN(nNba)}${mdT(', elige jugador gratis', ', free player name')}</div>
+        <div class="ball" aria-hidden="true"></div>
+      </button>
+      <button type="button" class="md-tile" data-cat="kids" style="--tint:#2997ff">
+        <div class="t">${mdT('Niño', 'Kids')}</div><div class="m">${mdN(nKids)} ${mdT('para los peques', 'for the little ones')}</div>
+        <img class="s" src="${heroImg('Bayern Munich')}" alt="" style="right:-6px;bottom:-20px;height:62%">
+      </button>
+    </div>`;
+  box.querySelectorAll('.md-tile').forEach(b => b.onclick = () => setCategory(b.dataset.cat));
+}
+
+// Camisetas legendarias: solo salen las que tienen una retro de verdad en el catálogo
+const MD_LEGENDS = [
+  [1970, 'Brasil', 'La de Pelé', 'Pelé\'s shirt'],
+  [1978, 'Argentina', 'Primera estrella', 'First star'],
+  [1986, 'Argentina', 'El Mundial de Maradona', 'Maradona\'s World Cup'],
+  [1988, 'Países Bajos', 'La Euro de Van Basten', 'Van Basten\'s Euro'],
+  [1992, 'Arsenal', 'La «bruised banana»', 'The bruised banana'],
+  [1993, 'AC Milan', 'Rossoneri', 'Rossoneri'],
+  [1998, 'Real Madrid', 'La Séptima', 'The Seventh'],
+  [1999, 'Barcelona', 'El Centenario', 'The Centenary'],
+  [2002, 'Brasil', 'El Penta', 'The fifth star'],
+  [2005, 'Liverpool', 'Estambul', 'Istanbul'],
+  [2009, 'Barcelona', 'El sextete', 'The sextuple'],
+  [2010, 'España', 'Campeones del mundo', 'World champions'],
+  [2017, 'Real Madrid', 'La Duodécima', 'The Twelfth'],
+  [2022, 'Argentina', 'Tercera estrella', 'Third star'],
+];
+function mdLegends() {
+  if (md.legs && md.legs.n === allProducts.length) return md.legs.list;
+  const list = [];
+  for (const [year, team, es, en] of MD_LEGENDS) {
+    const pool = allProducts.filter(p => p.img && (p.cats || []).includes('retro') && teamOf(p) === team && !isKidsSized(p)
+      && !WOMEN_RE.test(p.nameEn || ''));
+    const byYear = (y) => pool.filter(p => seasonStartYear(extractSeason(p.nameEn || '') || '') === y);
+    let cands = byYear(year);
+    if (!cands.length) cands = byYear(year - 1);
+    if (!cands.length) continue;
+    const home = cands.find(p => /\bhome\b/i.test(p.nameEn)) || cands[0];
+    list.push({ year, team, note: [es, en], p: home });
+  }
+  md.legs = { n: allProducts.length, list };
+  return list;
+}
+function mdRenderTime() {
+  const box = document.getElementById('md-time');
+  const legs = mdLegends();
+  if (!legs.length) { box.innerHTML = ''; box.hidden = true; return; }
+  box.hidden = false;
+  if (md.yi < 0) md.yi = Math.max(0, legs.findIndex(l => l.year >= 1998));
+  if (md.yi >= legs.length) md.yi = legs.length - 1;
+  const nRetro = allProducts.filter(p => p.img && inCategory(p, 'retro')).length;
+  const ticks = [legs[0], legs[Math.round((legs.length - 1) / 3)], legs[Math.round((legs.length - 1) * 2 / 3)], legs[legs.length - 1]]
+    .map(l => `<span>${l.year}</span>`).join('');
+  box.innerHTML = `
+    <div class="md-tm">
+      <div class="md-tm-copy">
+        <h2 class="md-h2">${mdT('Máquina del tiempo.', 'Time machine.')}</h2>
+        <p class="md-lead">${mdT(`Arrastra hasta el año en que fuiste feliz. ${mdN(nRetro)} camisetas retro.`, `Drag to the year you were happiest. ${mdN(nRetro)} retro shirts.`)}</p>
+        <div class="md-year" id="md-year"></div>
+        <div class="md-tm-name" id="md-tm-name"></div>
+        <input class="md-yr" id="md-yr" type="range" min="0" max="${legs.length - 1}" step="1" value="${md.yi}" aria-label="${mdT('Año', 'Year')}">
+        <div class="md-ticks">${ticks}</div>
+        <button type="button" class="md-link" id="md-tm-link"></button>
+      </div>
+      <div class="md-tmbox" id="md-tmbox"><button type="button" id="md-tm-shirt"><img alt="" id="md-tm-img"></button></div>
+    </div>`;
+  const yr = document.getElementById('md-yr');
+  yr.oninput = () => { md.yi = +yr.value; mdTimeSync(); };
+  document.getElementById('md-tm-shirt').onclick = () => openModal(legs[md.yi].p);
+  document.getElementById('md-tm-link').onclick = () => mdGo('retro', { teams: [legs[md.yi].team] });
+  mdTimeSync();
+}
+function mdTimeSync() {
+  const legs = mdLegends(), l = legs[md.yi];
+  if (!l) return;
+  const th = TEAM_THEMES[l.team];
+  document.getElementById('md-tmbox').style.setProperty('--c', th ? th[0] : '#e8173c');
+  document.getElementById('md-year').textContent = l.year;
+  document.getElementById('md-tm-name').innerHTML = `${escHtml(l.team)} <span>· ${escHtml(l.note[mdEs() ? 0 : 1])}</span>`;
+  const yr = document.getElementById('md-yr');
+  yr.style.setProperty('--p', (md.yi / Math.max(1, legs.length - 1) * 100) + '%');
+  const img = document.getElementById('md-tm-img');
+  img.src = l.p.img; img.alt = l.p[mdEs() ? 'nameEs' : 'nameEn'] || l.team;
+  document.getElementById('md-tm-link').textContent = mdT(`Ver las retro de ${l.team} ›`, `See ${l.team} retro shirts ›`);
+}
+
+const MD_FIND_TEAMS = ['Real Madrid', 'Barcelona', 'Atlético Madrid', 'Arsenal', 'Manchester United', 'PSG', 'AC Milan', 'Bayern Munich'];
+const MD_ERAS = [['', 'Todas', 'All'], ['nuevatemporada', '26/27', '26/27'], ['retro', 'Retro', 'Retro']];
+const MD_WHOS = [[{}, 'Todos', 'All'], [{ talla: ['adulto'] }, 'Adulto', 'Adult'], [{ tipos: ['Mujer'] }, 'Mujer', 'Women'], [{ talla: ['nino'] }, 'Niño', 'Kids']];
+function mdFindQuery() {
+  const team = MD_FIND_TEAMS[md.ft];
+  const cat = MD_ERAS[md.era][0] || TEAM_THEMES[team][3];
+  return { cat, filters: { teams: [team], ...MD_WHOS[md.who][0] } };
+}
+/** Cuántas saldrían: el mismo motor de filtros de la rejilla (matchesFilter). */
+function mdFindCount() {
+  const { cat, filters } = mdFindQuery();
+  const saved = activeFilters;
+  clearActiveFilters();
+  for (const [g, vals] of Object.entries(filters)) vals.forEach(v => activeFilters[g].add(v));
+  const n = allProducts.filter(p => p.img && inCategory(p, cat) && matchesFilter(p)).length;
+  activeFilters = saved;
+  return n;
+}
+function mdRenderFind() {
+  const box = document.getElementById('md-find');
+  const seg = (id, items, sel, w) => `<div class="md-seg blue" id="${id}" role="radiogroup" style="--w:${w}px;--i:${sel}"><span class="md-thumb" aria-hidden="true"></span>${
+    items.map((it, i) => `<button type="button" role="radio" data-i="${i}" aria-checked="${i === sel}">${escHtml(mdEs() ? it[1] : it[2])}</button>`).join('')}</div>`;
+  box.innerHTML = `
+    <h2 class="md-h2">${mdT('Encuéntrala en 3 toques.', 'Find it in 3 taps.')}</h2>
+    <p class="md-lead" style="margin-top:10px">${mdT('Los mismos filtros de la tienda, en una frase.', 'The store filters, in one line.')}</p>
+    <div class="md-find">
+      <div class="md-fteams">${MD_FIND_TEAMS.filter(tm => TEAM_THEMES[tm]).map((tm, i) =>
+        `<button type="button" class="md-press" data-i="${i}" aria-pressed="${i === md.ft}"><img src="${mdCrest(tm)}" alt="">${escHtml(mdShort(tm))}</button>`).join('')}</div>
+      <div class="md-find-row">
+        ${seg('md-era', MD_ERAS, md.era, 96)}
+        ${seg('md-who', MD_WHOS, md.who, 84)}
+        <button type="button" class="md-btn md-btn-red md-go md-press" id="md-go"></button>
+      </div>
+    </div>`;
+  box.querySelectorAll('.md-fteams button').forEach(b => b.onclick = () => { md.ft = +b.dataset.i; mdFindSync(); });
+  box.querySelectorAll('#md-era button').forEach(b => b.onclick = () => { md.era = +b.dataset.i; mdFindSync(); });
+  box.querySelectorAll('#md-who button').forEach(b => b.onclick = () => { md.who = +b.dataset.i; mdFindSync(); });
+  document.getElementById('md-go').onclick = () => { const q = mdFindQuery(); mdGo(q.cat, q.filters); };
+  mdFindSync();
+}
+function mdFindSync() {
+  document.querySelectorAll('.md-fteams button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === md.ft)));
+  for (const [id, sel] of [['md-era', md.era], ['md-who', md.who]]) {
+    const s = document.getElementById(id);
+    s.style.setProperty('--i', sel);
+    s.querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', String(+b.dataset.i === sel)));
+  }
+  const n = mdFindCount();
+  const go = document.getElementById('md-go');
+  go.textContent = n ? mdT(`Ver ${mdN(n)} ${n === 1 ? 'camiseta' : 'camisetas'}`, `See ${mdN(n)} ${n === 1 ? 'jersey' : 'jerseys'}`)
+                     : mdT('Pídenosla', 'Ask us for it');
+}
+
+function mdRenderWhy() {
+  const box = document.getElementById('md-why');
+  const tiers = (QTY_DISCOUNT.tiers || []).map(tr => `−${Math.round(tr.pct * 100)} % ${mdT('con', 'with')} ${tr.min}`);
+  const deal = isPromo()
+    ? [`${promoLabel().replace('-', '−')} ${mdT('en todo', 'on everything')}`, mdT(`${PROMO.name}, en toda la tienda.`, 'Store-wide, for a limited time.')]
+    : [mdT('Cuantas más, más barato', 'The more, the cheaper'), tiers.join(' · ') + '.'];
+  const cards = [
+    ['M4 7l4-3h8l4 3-2 3h-2v10H8V10H6z', mdT('Nombre y dorsal', 'Name and number'), mdT('En cualquier camiseta. Pruébalo arriba antes de elegir.', 'On any shirt. Try it above before you choose.')],
+    ['M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z', mdT(`Envío gratis desde ${SHIPPING_FREE_AT}`, `Free shipping from ${SHIPPING_FREE_AT}`), mdT('La bolsa te va diciendo cuánto te falta.', 'Your bag tells you how many to go.')],
+    ['M5 19L19 5M7 9a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z', deal[0], deal[1]],
+    ['M4 6h16M4 12h10M4 18h6', mdT('Tallas S a 4XL', 'Sizes S to 4XL'), mdT('Y tallas de niño en las camisetas infantiles.', 'And kids sizes on kids shirts.')],
+    ['M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6zM9 12l2 2 4-4', mdT('Reembolso del 100 %', '100% refund'), mdT('Si tu paquete se pierde, te devolvemos todo.', 'If your parcel gets lost, you get everything back.')],
+  ];
+  box.innerHTML = `
+    <h2 class="md-h2">${mdT('Comprar aquí.', 'Buying here.')} <span>${mdT('Sin sustos.', 'No surprises.')}</span></h2>
+    <div class="md-why">${cards.map(([d, b, s]) => `<div>${mdIcon(d)}<b>${escHtml(b)}</b><span>${escHtml(s)}</span></div>`).join('')}</div>`;
+}
+
+// ── Bolsa flotante y contador de la cabecera ─────────────────────────────────
+function mdBagSync() {
+  if (!MATCHDAY_V) return;
+  const qty = cartQty();
+  const count = document.getElementById('md-bag-count');
+  if (count) { count.hidden = !qty; count.textContent = qty; }
+  const bag = document.getElementById('md-bag');
+  if (!bag) return;
+  bag.classList.toggle('on', qty > 0);
+  if (!qty) return;
+  const goal = SHIPPING_FREE_AT, left = Math.max(0, goal - qty);
+  const C = 94.2, off = C * (1 - Math.min(qty, goal) / goal);
+  const total = fmtEur(cartTotalEur());
+  bag.setAttribute('aria-label', mdT(`Ver bolsa, ${qty} camisetas`, `View bag, ${qty} items`));
+  bag.innerHTML = `
+    <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="3"/><circle cx="18" cy="18" r="15" fill="none" stroke="#e8173c" stroke-width="3" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 18 18)"/><text x="18" y="22" text-anchor="middle" fill="#fff" style="font:600 11px Inter,sans-serif">${Math.min(qty, goal)}/${goal}</text></svg>
+    <span class="txt"><span>${left ? mdT(`Te faltan <b>${left}</b> para el envío gratis`, `<b>${left}</b> more for free shipping`) : mdT('<b>Envío gratis</b> conseguido', '<b>Free shipping</b> unlocked')}</span><span>${mdT('Bolsa', 'Bag')} · ${qty} ${mdT(qty === 1 ? 'camiseta' : 'camisetas', qty === 1 ? 'item' : 'items')} · ${escHtml(total)}</span></span>
+    <span class="go">${mdT('Ver bolsa', 'View bag')}</span>`;
+}
+
+// ── Montaje y sincronía (se llama desde renderAll) ──────────────────────────
+function mdRenderHome() {
+  mdRenderCrests(); mdRenderCols(); mdRenderTime(); mdRenderFind(); mdRenderWhy();
+}
+let mdHomeKey = '';
+function mdSync() {
+  if (!MATCHDAY_V) return;
+  const isHome = activeCat === 'all' && !searchQuery;
+  document.documentElement.classList.toggle('md-home', isHome);
+  if (searchQuery) document.documentElement.classList.add('md-search-open');
+  if (!allProducts.length) return;
+  if (!mdReady) {
+    mdReady = true;
+    if (!document.querySelector('link[data-md-font]')) {
+      const l = document.createElement('link');
+      l.rel = 'stylesheet'; l.dataset.mdFont = '1';
+      l.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap';
+      document.head.appendChild(l);
+    }
+    document.getElementById('md-lead').textContent = mdT(
+      `Más de ${mdN(Math.floor(allProducts.filter(p => p.img).length / 1000) * 1000)} camisetas de fútbol y NBA. Escribe tu nombre y mírala con tu dorsal antes de comprarla.`,
+      `Over ${mdN(Math.floor(allProducts.filter(p => p.img).length / 1000) * 1000)} football and NBA shirts. Type your name and see it with your number before you buy.`);
+    document.getElementById('md-h1').innerHTML = mdT('TU ESCUDO.<br><span>TU NOMBRE.</span><br>TU DORSAL.', 'YOUR CREST.<br><span>YOUR NAME.</span><br>YOUR NUMBER.');
+    document.getElementById('md-note').textContent = mdT(
+      `Tallas S–4XL · Envío gratis desde ${SHIPPING_FREE_AT} · Reembolso del 100 % si se pierde`,
+      `Sizes S–4XL · Free shipping from ${SHIPPING_FREE_AT} · 100% refund if lost`);
+    mdInitHero();
+  }
+  mdPromoText();
+  mdHeroSync();
+  mdBagSync();
+  const key = `${lang}|${allProducts.length}|${socioMode}|${isPromo()}`;
+  if (isHome && key !== mdHomeKey) { mdHomeKey = key; mdRenderHome(); }
+}
+// ═══ /MATCHDAY ═══════════════════════════════════════════════════════════════
+
 // ─── Flash Events ────────────────────────────────────────────────────────
 const UCL_DISCOUNT   = 0.10; // 10 %
 // Todas las fuentes de descuento flash — usada para unificar la lógica del carrito
@@ -9258,6 +10079,7 @@ function renderAll() {
   if (mainGrid) mainGrid.style.display = '';
 
   hero.style.display = (activeCat === 'all' && !searchQuery) ? 'block' : 'none';
+  mdSync(); // MATCHDAY
   syncPromo(); // PROMO: barra, hero y título según el modo actual
   vtRenderPrice(); // socio/admin cambian el precio mostrado
 
@@ -11290,6 +12112,7 @@ function updateCartBadge() {
   badge.style.display = totalQty ? 'flex' : 'none';
   badge.textContent   = totalQty;
   updateVestuarioShip();
+  window.mdBagSync?.(); // MATCHDAY
 }
 
 function cartTotalUsd() {
