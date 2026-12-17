@@ -4236,7 +4236,16 @@
     .md-eyebrow { font: 600 14px var(--md-ui); color: var(--md-link); }
     .md-h1 { margin: 0; font: 400 112px/.88 'Bebas Neue', 'md-bebas-fb', sans-serif; color: #f5f5f5; }
     .md-h1 span { color: var(--md-red); }
-    .md-hero-copy .md-lead { max-width: 440px; font-size: 18px; color: #b0b0b0; }
+    .md-hero-copy .md-lead { max-width: 520px; font: 400 22px/1.35 'Barlow', sans-serif; color: #9a9a9a; }
+    .md-rot { display: grid; color: #f5f5f5; font-weight: 500; }
+    .md-rot b { grid-area: 1 / 1; font-weight: inherit; opacity: 0; transform: translateY(.45em); filter: blur(4px);
+      transition: opacity .3s var(--md-eo), transform .4s var(--md-eo), filter .3s var(--md-eo); }
+    .md-rot b.on { opacity: 1; transform: none; filter: none; }
+    .md-rot b.off { opacity: 0; transform: translateY(-.45em); filter: blur(4px); }
+    @media (prefers-reduced-motion: reduce) {
+      .md-rot { display: block; } .md-rot b { display: inline; opacity: 1; transform: none; filter: none; transition: none; }
+      .md-rot b + b::before { content: ' · '; color: #9a9a9a; font-weight: 400; }
+    }
     .md-fields { display: flex; gap: 10px; flex-wrap: wrap; }
     .md-fields label { display: flex; flex-direction: column; gap: 6px; font: 500 12px var(--md-ui); color: #9a9a9a; }
     html.md-on .md-fields .vt-input {
@@ -4530,6 +4539,7 @@
       html.md-loading #md-home .md-sec:empty::before { left: 20px; height: 40px; }
       html.md-loading #md-home .md-sec:empty::after { left: 20px; right: 20px; top: 160px; }
       html.md-loading #md-lead:empty { height: 81px; }
+      .md-hero-copy .md-lead { font-size: 19px; }
       html.md-loading #md-note:empty { height: 32px; }
       html.md-loading #md-team-link:empty { width: 241px; }
       html.md-on #search-wrap { left: 12px; width: auto; }
@@ -10032,14 +10042,39 @@ function mdSync() {
   else if (isHome) requestAnimationFrame(() => mdTabsPill(false));
   document.documentElement.classList.remove('md-loading');
 }
+// Entradilla corta y viva: «Somos una tienda pequeña con…» + frase que rota (sin mover nada: todas ocupan la misma celda)
+const MD_LEAD = {
+  es: ['Somos una tienda pequeña con', ['calidad que se nota.', 'precio justo.', 'una persona de verdad al otro lado.']],
+  en: ['A small shop with', ['quality you can feel.', 'fair prices.', 'a real person on the other side.']],
+};
+let mdLeadTimer = 0, mdLeadI = 0;
+function mdLeadRender() {
+  const el = document.getElementById('md-lead');
+  if (!el) return;
+  const [pre, items] = MD_LEAD[mdEs() ? 'es' : 'en'];
+  if (el.dataset.lang === lang) return;
+  el.dataset.lang = lang;
+  mdLeadI = 0;
+  el.innerHTML = `<span class="md-sr">${escHtml(pre)} ${escHtml(items.slice(0, -1).join(', ').replace(/\./g, ''))} ${mdT('y', 'and')} ${escHtml(items[items.length - 1])}</span>` +
+    `<span aria-hidden="true">${escHtml(pre)}<span class="md-rot">${items.map((it, i) => `<b class="${i ? '' : 'on'}">${escHtml(it)}</b>`).join('')}</span></span>`;
+  clearInterval(mdLeadTimer);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  mdLeadTimer = setInterval(() => {
+    if (document.hidden) return;
+    const bs = el.querySelectorAll('.md-rot b');
+    bs[mdLeadI].classList.replace('on', 'off');
+    const prev = bs[mdLeadI];
+    setTimeout(() => prev.classList.remove('off'), 400);
+    mdLeadI = (mdLeadI + 1) % bs.length;
+    bs[mdLeadI].classList.add('on');
+  }, 2800);
+}
 // Antes de que llegue el catálogo: titular y aviso promo ya pintados (no dependen de products.json)
 function mdPrepaint() {
   if (!MATCHDAY_V) return;
   // Voz de la marca (brief §8): cercanía y honestidad, nada de tienda genérica
   document.getElementById('md-h1').innerHTML = mdT('DE <span>AFICIONADO</span><br>A <span>AFICIONADO.</span>', 'FROM <span>FAN</span><br>TO <span>FAN.</span>');
-  document.getElementById('md-lead').textContent = mdT(
-    'Somos una tienda pequeña y la llevamos como nos gustaría que nos trataran: calidad que se nota, precio justo y una persona de verdad al otro lado si necesitas algo.',
-    "We're a small shop and we run it the way we'd like to be treated: quality you can feel, a fair price and a real person on the other side if you need anything.");
+  mdLeadRender();
   document.getElementById('md-note').textContent = mdT(
     `Tallas S–4XL · Envío gratis desde ${SHIPPING_FREE_AT} · Reembolso del 100 % si se pierde`,
     `Sizes S–4XL · Free shipping from ${SHIPPING_FREE_AT} · 100% refund if lost`);
