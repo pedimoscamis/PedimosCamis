@@ -5830,7 +5830,7 @@
 </button>
 
 <!-- ─── Toast ──────────────────────────────────────────────────────────── -->
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <!-- ─── App Script ─────────────────────────────────────────────────────── -->
 <script>
@@ -10278,11 +10278,13 @@ function mdPulse(el) {
 let mdBagQty = null, mdFlyPending = false;
 // La camiseta vuela de la ficha a la bolsa de abajo; la cifra sube cuando llega
 function mdFlyToBag() {
+  window.mdFlew = false;
   if (!MATCHDAY_V) return false;
   const src = document.querySelector('#modal-img-col .modal-carousel-track img') || document.querySelector('#modal-img-col img');
   const r = src?.getBoundingClientRect();
   if (!src || !r?.width || matchMedia('(prefers-reduced-motion: reduce)').matches || !document.body.animate) return true;
   const bag = document.getElementById('md-bag');
+  window.mdFlew = true;
   mdFlyPending = bag.classList.contains('on');
   const clone = document.createElement('img');
   clone.src = src.currentSrc || src.src; clone.alt = '';
@@ -12647,7 +12649,8 @@ function addToCart() {
   flyToCart();
   saveCart();
   closeModal();
-  if (typeof MATCHDAY_V === 'undefined' || !MATCHDAY_V) showToast(t().added_cart); // MATCHDAY: sin aviso, la bolsa ya lo cuenta
+  if (!window.mdFlew) showToast(t().added_cart); // MATCHDAY: si la camiseta vuela a la bolsa, sobra el aviso
+  window.mdFlew = false;
 }
 
 function flyToCart() {
