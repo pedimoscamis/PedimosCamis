@@ -1145,6 +1145,82 @@
       #hero-teams { margin-top: 14px; }
     }
 
+    /* ─── Buscador de inicio «¿De qué equipo eres?» (HOME_FINDER) ───────────
+       Primer bloque de la portada: lleva directo a lo fuerte de la tienda
+       (equipo + filtros + fondo con sus colores) y enseña a usar el buscador.
+       Se apaga con HOME_FINDER = false y la portada vuelve a ser la de antes. */
+    #home-finder {
+      display: none; position: relative; z-index: 2;
+      max-width: 1120px; margin: 0 auto; padding: 22px 16px 20px;
+      font-family: var(--ui-font); text-align: center;
+    }
+    #home-finder.on { display: block; }
+    html.hf-on #hero-teams { display: none; }
+    .hf-eyebrow {
+      font-size: 12px; font-weight: 600; letter-spacing: .02em;
+      color: rgba(255,255,255,.55); margin-bottom: 4px;
+    }
+    .hf-eyebrow b { color: #fff; font-weight: 700; }
+    .hf-title {
+      font-family: var(--ui-font); font-size: 26px; font-weight: 700;
+      letter-spacing: -.02em; line-height: 1.1; color: #fff; margin: 0 0 16px;
+    }
+    .hf-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 6px;
+      max-width: 420px; margin: 0 auto;
+    }
+    .hf-team {
+      display: flex; flex-direction: column; align-items: center; gap: 7px;
+      background: none; border: 0; padding: 0; cursor: pointer; color: #fff;
+      font-family: var(--ui-font); -webkit-tap-highlight-color: transparent;
+    }
+    .hf-crest {
+      position: relative; width: 62px; height: 62px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: radial-gradient(circle at 50% 30%, rgba(255,255,255,.13), rgba(255,255,255,.035) 70%);
+      border: 1px solid var(--ui-line);
+      transition: transform .35s var(--ui-spring), border-color .25s, box-shadow .25s;
+    }
+    .hf-crest img { width: 60%; height: 60%; object-fit: contain; }
+    .hf-crest svg { width: 24px; height: 24px; color: rgba(255,255,255,.8); }
+    .hf-team:hover .hf-crest, .hf-team:focus-visible .hf-crest {
+      transform: translateY(-3px); border-color: var(--c, #fff);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--c, #fff) 30%, transparent),
+                  0 12px 28px -12px var(--c, #fff);
+    }
+    .hf-team:active .hf-crest { transform: scale(.94); }
+    .hf-name {
+      font-size: 12px; font-weight: 600; color: rgba(255,255,255,.82);
+      max-width: 84px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .hf-team.fav .hf-crest { border-color: var(--c, #fff); }
+    .hf-team.fav .hf-name::before { content: '★ '; color: var(--promo-gold, #f5c451); }
+    .hf-team.more .hf-crest { background: var(--ui-fill); border-style: dashed; }
+    .hf-team.hf-pc { display: none; }
+    .hf-try {
+      display: flex; flex-wrap: nowrap; gap: 8px; align-items: center;
+      margin: 18px -16px 0; padding: 0 16px; overflow-x: auto; scrollbar-width: none;
+    }
+    .hf-try::-webkit-scrollbar { display: none; }
+    .hf-try-label { flex: 0 0 auto; font-size: 12px; color: rgba(255,255,255,.5); }
+    .hf-q {
+      flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 13px; border-radius: 999px; cursor: pointer;
+      background: var(--ui-fill); border: 1px solid var(--ui-line); color: #fff;
+      font: 600 13px/1 var(--ui-font); transition: background .2s, transform .2s;
+    }
+    .hf-q svg { width: 13px; height: 13px; opacity: .6; }
+    .hf-q:hover { background: var(--ui-fill-hi); }
+    .hf-q:active { transform: scale(.96); }
+    @media (min-width: 701px) {
+      #home-finder { padding: 34px 24px 26px; }
+      .hf-title { font-size: 34px; margin-bottom: 22px; }
+      .hf-grid { grid-template-columns: repeat(12, 1fr); max-width: none; gap: 10px; }
+      .hf-team.hf-pc { display: flex; }
+      .hf-crest { width: 70px; height: 70px; }
+      .hf-try { justify-content: center; flex-wrap: wrap; margin: 22px 0 0; padding: 0; }
+    }
+
     /* ─── Grid ──────────────────────────────────────────────── */
     #main {
       max-width: 1440px; margin: 0 auto;
@@ -4160,6 +4236,9 @@
     <!-- buildCatBar() lo rellena dinámicamente junto con las pills del desktop -->
   </ul>
 </div>
+
+<!-- ─── Buscador de inicio (HOME_FINDER; lo rellena renderHomeFinder) ─── -->
+<section id="home-finder" aria-label="Encuentra tu camiseta"></section>
 
 <!-- ─── Hero ──────────────────────────────────────────────────────────── -->
 <section id="hero">
@@ -8975,6 +9054,82 @@ function leagueHubPick(team) {
   }
 }
 
+// ─── Buscador de inicio «¿De qué equipo eres?» ─────────────────────────────
+// Primer bloque de la portada: escudos de los equipos más pedidos (llevan a su
+// página con filtros y fondo) + búsquedas de ejemplo. Sustituye a la fila
+// «Ve directo a tu equipo» del hero. HOME_FINDER = false → portada de antes.
+const HOME_FINDER = true;
+// En móvil se ven los 7 primeros + «Otro equipo»; en PC los 11 + «Otro equipo».
+const HF_TEAMS = ['Real Madrid', 'Barcelona', 'Atlético Madrid', 'España', 'Manchester United',
+  'Liverpool', 'Manchester City', 'Arsenal', 'PSG', 'Bayern Munich', 'Juventus', 'AC Milan', 'Chelsea'];
+const HF_QUERIES = [
+  ['barcelona retro', 'Barça retro', 'Barça retro'],
+  ['messi', 'Messi', 'Messi'],
+  ['real madrid niño', 'Real Madrid niño', 'Real Madrid kids'],
+  ['lakers', 'Lakers', 'Lakers'],
+  ['españa 2026', 'España Mundial 2026', 'Spain World Cup 2026'],
+];
+function hfCrest(tm) {
+  // Reutiliza el escudo incrustado de la fila antigua del hero si existe (carga
+  // al instante); si no, el del CDN.
+  const chip = [...document.querySelectorAll('#hero-teams-row .hero-team-chip')]
+    .find(c => (c.getAttribute('onclick') || '').includes(`'${tm}')`));
+  const m = chip && (chip.getAttribute('style') || '').match(/url\('([^']+)'\)/);
+  return m ? m[1] : `${TEAM_LOGO_BASE}${TEAM_THEMES[tm][2]}.webp`;
+}
+function renderHomeFinder() {
+  const box = document.getElementById('home-finder');
+  if (!box) return;
+  const on = HOME_FINDER && activeCat === 'all' && !searchQuery && allProducts.length > 0;
+  document.documentElement.classList.toggle('hf-on', HOME_FINDER);
+  box.classList.toggle('on', on);
+  if (!on || box.dataset.built === lang) return;
+  const es = lang !== 'en';
+  let fav = null;
+  try { fav = localStorage.getItem(FAV_TEAM_KEY); } catch (e) {}
+  let teams = HF_TEAMS.filter(tm => TEAM_THEMES[tm]);
+  if (fav && TEAM_THEMES[fav]) teams = [fav].concat(teams.filter(tm => tm !== fav));
+  teams = teams.slice(0, 11);
+  const total = allProducts.filter(p => p.img).length;
+  const roundN = Math.floor(total / 1000) * 1000;
+  const fmt = (n) => n.toLocaleString(es ? 'es-ES' : 'en-GB');
+  const tile = (tm, i) => {
+    const th = TEAM_THEMES[tm];
+    return `<button class="hf-team${tm === fav ? ' fav' : ''}${i >= 7 ? ' hf-pc' : ''}" type="button" style="--c:${th[0]}"
+      data-team="${escHtml(tm)}" data-cat="${th[3]}" aria-label="${escHtml(tm)}">
+      <span class="hf-crest"><img src="${hfCrest(tm)}" alt="" onerror="this.style.visibility='hidden'"></span>
+      <span class="hf-name">${escHtml(LH_SHORT[tm] || tm)}</span></button>`;
+  };
+  const lens = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
+  box.innerHTML = `
+    <div class="hf-eyebrow">${roundN ? (es ? `Más de <b>${fmt(roundN)}</b> camisetas` : `Over <b>${fmt(roundN)}</b> jerseys`) : ''}</div>
+    <h2 class="hf-title">${es ? '¿De qué equipo eres?' : 'Which team do you support?'}</h2>
+    <div class="hf-grid">${teams.map(tile).join('')}
+      <button class="hf-team more" type="button" data-more="1">
+        <span class="hf-crest">${lens}</span><span class="hf-name">${es ? 'Otro equipo' : 'Other team'}</span></button>
+    </div>
+    <div class="hf-try"><span class="hf-try-label">${es ? 'Prueba a buscar' : 'Try searching'}</span>
+      ${HF_QUERIES.map(q => `<button class="hf-q" type="button" data-q="${escHtml(q[0])}">${lens}${escHtml(es ? q[1] : q[2])}</button>`).join('')}
+    </div>`;
+  box.dataset.built = lang;
+  box.querySelectorAll('.hf-team').forEach(b => b.onclick = () => {
+    if (b.dataset.more) { hfFocusSearch(''); return; }
+    box.dataset.built = ''; // el favorito cambia: rehacer al volver a la portada
+    filterToTeam(b.dataset.cat, b.dataset.team);
+  });
+  box.querySelectorAll('.hf-q').forEach(b => b.onclick = () => hfFocusSearch(b.dataset.q));
+}
+function hfFocusSearch(q) {
+  const input = document.getElementById('search');
+  if (!input) return;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  input.focus({ preventScroll: true });
+  if (q) {
+    input.value = q;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+}
+
 // ─── Flash Events ────────────────────────────────────────────────────────
 const UCL_DISCOUNT   = 0.10; // 10 %
 // Todas las fuentes de descuento flash — usada para unificar la lógica del carrito
@@ -9211,6 +9366,7 @@ function renderAll() {
   if (isGallery) {
     hero.style.display        = 'none';
     gallerySect.style.display = 'block';
+    document.getElementById('home-finder')?.classList.remove('on');
     if (filterBar) filterBar.style.display = 'none';
     if (mainGrid)  mainGrid.style.display  = 'none';
     // Ocultar todas las secciones del home que renderHomeRow/renderFeatured
@@ -9229,6 +9385,7 @@ function renderAll() {
   if (mainGrid) mainGrid.style.display = '';
 
   hero.style.display = (activeCat === 'all' && !searchQuery) ? 'block' : 'none';
+  renderHomeFinder(); // buscador de inicio (HOME_FINDER)
   syncPromo(); // PROMO: barra, hero y título según el modo actual
   vtRenderPrice(); // socio/admin cambian el precio mostrado
 
