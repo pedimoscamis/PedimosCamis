@@ -4594,7 +4594,7 @@
   </div>
   <div class="header-actions">
     <button id="md-search-btn" class="md-ico md-only" type="button" onclick="mdToggleSearch()" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
-    <button id="md-bag-btn" class="md-ico md-only" type="button" onclick="openCart()" aria-label="Bolsa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5.5 8h13l-1 12.5h-11z"/><path d="M9 10V7a3 3 0 016 0v3"/></svg><span class="md-count" id="md-bag-count" hidden></span></button>
+    <button id="md-bag-btn" class="md-ico md-only" type="button" onclick="openCart()" aria-label="Bolsa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4.75 7.75h14.5v10.5a2.5 2.5 0 01-2.5 2.5h-9.5a2.5 2.5 0 01-2.5-2.5z" stroke-linejoin="round"/><path d="M8.75 10.25V7a3.25 3.25 0 016.5 0v3.25" stroke-linecap="round"/></svg><span class="md-count" id="md-bag-count" hidden></span></button>
     <button id="lang-toggle" onclick="toggleLang()">EN</button>
     <button id="account-btn" onclick="openAccount()" title="Mi cuenta">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
@@ -10076,8 +10076,8 @@ function mdPrepaint() {
   document.getElementById('md-h1').innerHTML = mdT('DE <span>AFICIONADO</span><br>A <span>AFICIONADO.</span>', 'FROM <span>FAN</span><br>TO <span>FAN.</span>');
   mdLeadRender();
   document.getElementById('md-note').textContent = mdT(
-    `Tallas S–4XL · Envío gratis desde ${SHIPPING_FREE_AT} · Reembolso del 100 % si se pierde`,
-    `Sizes S–4XL · Free shipping from ${SHIPPING_FREE_AT} · 100% refund if lost`);
+    `Envío gratis desde ${SHIPPING_FREE_AT} · Reembolso del 100\u00a0% si se pierde · Asistencia 24/7`,
+    `Free shipping from ${SHIPPING_FREE_AT} · 100% refund if lost · 24/7 support`);
   mdPromoText();
 }
 if (MATCHDAY_V) {
