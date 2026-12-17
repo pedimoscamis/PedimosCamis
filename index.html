@@ -4517,7 +4517,7 @@
     html.md-loading #md-home .md-sec:empty { position: relative; min-height: var(--skh, 560px); box-sizing: content-box; }
     html.md-loading #md-home .md-sec:empty::before { content: ''; position: absolute; top: 96px; left: 40px; width: min(520px, 60%); height: 58px; }
     html.md-loading #md-home .md-sec:empty::after { content: ''; position: absolute; top: 190px; left: 40px; right: 40px; bottom: 24px; border-radius: 28px; }
-    #md-crests { --skh: 406px; } #md-cols { --skh: 542px; } #md-time { --skh: 548px; } #md-find { --skh: 241px; } #md-why { --skh: 259px; }
+    #md-crests { --skh: 406px; } #md-cols { --skh: 894px; } #md-time { --skh: 716px; } #md-find { --skh: 241px; } #md-why { --skh: 259px; }
     /* Al llegar, el contenido y las fotos se funden (200 ms) en lugar de aparecer de golpe */
     @keyframes md-fade { from { opacity: 0; } }
     html.md-on:not(.md-loading) #md-home .md-sec > *, html.md-on:not(.md-loading) .md-wall > * { animation: md-fade .2s var(--md-eo) both; }
@@ -4538,7 +4538,7 @@
     @starting-style { html.md-on #md-bag.on { opacity: 0; translate: 0 16px; } }
 
     @media (max-width: 760px) {
-      #md-crests { --skh: 768px; } #md-cols { --skh: 827px; } #md-time { --skh: 780px; } #md-find { --skh: 387px; } #md-why { --skh: 705px; }
+      #md-crests { --skh: 768px; } #md-cols { --skh: 1311px; } #md-time { --skh: 990px; } #md-find { --skh: 387px; } #md-why { --skh: 705px; }
       html.md-loading #md-home .md-sec:empty::before { left: 20px; height: 40px; }
       html.md-loading #md-home .md-sec:empty::after { left: 20px; right: 20px; top: 160px; }
       html.md-loading #md-lead:empty { height: 81px; }
@@ -4563,6 +4563,221 @@
     @media (prefers-reduced-transparency: reduce) {
       html.md-on #sticky-wrapper, #md-bag, .md-seg { background: #0d0d0d; -webkit-backdrop-filter: none; backdrop-filter: none; }
     }
+
+    /* ═══ FASE 2 · Liquid glass (poca transparencia) y pulido de interacción ═══ */
+    html.md-on {
+      --g-bg: rgba(30,30,33,.80); --g-bg-hi: rgba(46,46,50,.84);
+      --g-blur: blur(18px) saturate(170%);
+      --g-edge: inset 0 1px 0 rgba(255,255,255,.10), inset 0 0 0 1px rgba(255,255,255,.055), inset 0 -1px 0 rgba(0,0,0,.28);
+      --g-shine: radial-gradient(120px circle at var(--mx, 50%) var(--my, -70%), rgba(255,255,255,.13), transparent 70%);
+      --g-white: rgba(246,246,248,.94);
+      --g-spring: cubic-bezier(.34,1.32,.5,1);
+    }
+    /* Controles pequeños de cristal: brillo que sigue al dedo/ratón y presión elástica */
+    html.md-on .fchip, html.md-on .md-fteams button, html.md-on .md-btn-line, html.md-on .md-hero-teams button,
+    html.md-on .card-fav-btn, html.md-on #modal-fav-btn, html.md-on #modal-share-btn, html.md-on #fab-top,
+    html.md-on #buy-flow .size-btn, html.md-on #buy-flow .bs-choice {
+      background: var(--g-shine), var(--g-bg) !important; box-shadow: var(--g-edge);
+      -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur);
+      transition: transform .32s var(--g-spring), background-color .2s ease, color .2s ease, box-shadow .2s ease;
+    }
+    html.md-on .fchip:hover, html.md-on .md-fteams button:hover, html.md-on .md-btn-line:hover,
+    html.md-on #buy-flow .size-btn:hover, html.md-on #buy-flow .bs-choice:hover {
+      background: var(--g-shine), var(--g-bg-hi) !important;
+    }
+    html.md-on .fchip:active, html.md-on .md-fteams button:active, html.md-on .md-btn-line:active,
+    html.md-on #buy-flow .size-btn:active, html.md-on #buy-flow .bs-choice:active, html.md-on .card-fav-btn:active,
+    html.md-on #modal-fav-btn:active, html.md-on #modal-share-btn:active { transform: scale(.95); transition-duration: .12s; }
+    html.md-on .fchip.on { background: var(--g-shine), var(--g-white) !important; }
+    html.md-on .md-fteams button[aria-pressed="true"] { box-shadow: var(--g-edge), 0 0 0 2px #2997ff; }
+    html.md-on .md-seg { background: var(--g-shine), var(--g-bg); box-shadow: var(--g-edge); }
+    html.md-on .md-seg.blue { background: var(--g-shine), rgba(24,24,26,.86); }
+    html.md-on .md-thumb { box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 2px 8px rgba(0,0,0,.25); }
+    html.md-on .md-tabs button::before { background: var(--g-shine), var(--g-bg); box-shadow: var(--g-edge); }
+    html.md-on .md-tpill { background: var(--g-white); box-shadow: inset 0 1px 0 #fff, 0 4px 14px rgba(0,0,0,.35); }
+    html.md-on #md-bag, html.md-on #fab-top { background: var(--g-shine), rgba(30,30,33,.84) !important; box-shadow: var(--g-edge), 0 12px 40px rgba(0,0,0,.5); border: 0; }
+    html.md-on #sticky-wrapper { background: rgba(10,10,11,.82); }
+    html.md-on #toast {
+      background: var(--g-bg); box-shadow: var(--g-edge), 0 12px 40px rgba(0,0,0,.5); border: 0; border-radius: 999px;
+      -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur); font-family: var(--md-ui);
+    }
+    html.md-on #ui-sheet { background: rgba(28,28,30,.92); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 -10px 50px rgba(0,0,0,.6); }
+
+    /* 1 · Píldoras de categorías: la tinta de cristal fluye de una a otra */
+    html.md-on.nav-v2 #cat-bar .cat-ink { display: block; z-index: 1; top: 12px; height: 38px;
+      background: var(--g-shine), var(--g-white); box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(0,0,0,.08), 0 4px 16px rgba(0,0,0,.4);
+      transition: transform .5s var(--g-spring), width .38s var(--md-eo), opacity .2s; }
+    html.md-on.nav-v2 #cat-bar .cat-ink.no-anim { transition: none; }
+    html.md-on.nav-v2 .cat-btn { z-index: auto; background: transparent !important; }
+    html.md-on.nav-v2 .cat-btn::before { content: ''; position: absolute; inset: 0; z-index: 0; border-radius: inherit;
+      background: var(--g-shine), var(--g-bg); box-shadow: var(--g-edge); transition: opacity .25s ease, background-color .2s; }
+    html.md-on.nav-v2 .cat-btn > * { position: relative; z-index: 2; }
+    html.md-on.nav-v2 .cat-btn:hover { background: transparent !important; }
+    html.md-on.nav-v2 .cat-btn:hover::before { background: var(--g-shine), var(--g-bg-hi); }
+    html.md-on.nav-v2 .cat-btn.active { background: transparent !important; transition: color .3s ease .08s; }
+    html.md-on.nav-v2 .cat-btn.active::before { opacity: 0; }
+    html.md-on.nav-v2 .cat-btn.cat-nuevatemporada:not(.active) { background: transparent !important; color: #080808 !important; }
+    html.md-on.nav-v2 .cat-btn.cat-nuevatemporada:not(.active)::before { background: var(--g-shine), var(--g-white); }
+    html.md-on.nav-v2 .cat-btn:active { transform: scale(.95); transition: transform .12s ease; }
+
+    /* 3 · Ficha: entra suave y las selecciones responden con un pequeño rebote */
+    @keyframes md-modal-in { from { opacity: 0; transform: translateY(18px) scale(.98); } }
+    @keyframes md-fade-in { from { opacity: 0; } }
+    html.md-on #modal-overlay.open { animation: md-fade-in .22s ease both; }
+    html.md-on #modal-overlay.open #modal { animation: md-modal-in .34s var(--md-eo) both; }
+    html.md-on #modal { background: rgba(20,20,22,.96); border: 0; box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 30px 80px rgba(0,0,0,.6); }
+    @keyframes md-pick { 40% { transform: scale(1.05); } }
+    html.md-on #buy-flow .size-btn.selected, html.md-on #buy-flow .bs-choice.selected {
+      background: var(--g-shine), rgba(41,151,255,.16) !important; box-shadow: inset 0 0 0 1.5px #2997ff, 0 0 0 4px rgba(41,151,255,.14);
+      animation: md-pick .3s var(--md-eo);
+    }
+    html.md-on .buy-step-body { transition: grid-template-rows .36s var(--md-eo); }
+    html.md-on .buy-step.is-open .buy-step-inner { transition: opacity .28s var(--md-eo) .06s; }
+    html.md-on .bs-num { transition: background-color .25s, border-color .25s, color .25s, transform .3s var(--g-spring); }
+    html.md-on .buy-step.is-done .bs-num { transform: scale(1.06); }
+
+    /* 8 · Favoritos: corazón dibujado (no cambia de tamaño) que late al marcarlo */
+    html.md-on .card-fav-btn, html.md-on #modal-fav-btn {
+      font-size: 0 !important; color: #e6e6e6; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 999px;
+      display: inline-grid; place-items: center; flex: none;
+    }
+    html.md-on .card-fav-btn { width: 34px; height: 34px; }
+    html.md-on .card-fav-btn::before, html.md-on #modal-fav-btn::before {
+      content: ''; width: 18px; height: 18px; background: currentColor;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M12 20s-7.2-4.4-9.2-8.7C1.4 8.3 3.2 5 6.6 5c1.9 0 3.3 1 4.1 2.3h2.6C14.1 6 15.5 5 17.4 5c3.4 0 5.2 3.3 3.8 6.3C19.2 15.6 12 20 12 20z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M12 20s-7.2-4.4-9.2-8.7C1.4 8.3 3.2 5 6.6 5c1.9 0 3.3 1 4.1 2.3h2.6C14.1 6 15.5 5 17.4 5c3.4 0 5.2 3.3 3.8 6.3C19.2 15.6 12 20 12 20z'/%3E%3C/svg%3E") center / contain no-repeat;
+      transition: background-color .2s ease, transform .35s var(--g-spring);
+    }
+    html.md-on .card-fav-btn.active, html.md-on #modal-fav-btn.active { color: #ff2d55; }
+    html.md-on .card-fav-btn.active::before, html.md-on #modal-fav-btn.active::before {
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Cpath d='M12 20s-7.2-4.4-9.2-8.7C1.4 8.3 3.2 5 6.6 5c1.9 0 3.3 1 4.1 2.3h2.6C14.1 6 15.5 5 17.4 5c3.4 0 5.2 3.3 3.8 6.3C19.2 15.6 12 20 12 20z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Cpath d='M12 20s-7.2-4.4-9.2-8.7C1.4 8.3 3.2 5 6.6 5c1.9 0 3.3 1 4.1 2.3h2.6C14.1 6 15.5 5 17.4 5c3.4 0 5.2 3.3 3.8 6.3C19.2 15.6 12 20 12 20z'/%3E%3C/svg%3E"); animation: md-heart .45s var(--g-spring);
+    }
+    @keyframes md-heart { 0% { transform: scale(.6); } 55% { transform: scale(1.25); } 100% { transform: scale(1); } }
+    @media (hover: hover) { html.md-on .card-fav-btn:hover, html.md-on #modal-fav-btn:hover { color: #ff2d55; } }
+    html.md-on #modal-share-btn { width: 38px; height: 38px; border: 0; border-radius: 999px; color: #e6e6e6; }
+
+    /* 10 · Carrito: en móvil ocupa toda la pantalla; en PC, panel de cristal */
+    html.md-on #cart-drawer { background: rgba(16,16,18,.97); border-left: 0; box-shadow: inset 1px 0 0 rgba(255,255,255,.06), -20px 0 60px rgba(0,0,0,.5);
+      transition: transform .42s var(--md-eo); }
+    html.md-on #cart-overlay.open { animation: md-fade-in .25s ease both; }
+    @media (max-width: 760px) {
+      html.md-on.nav-v2 #cat-bar .cat-ink { top: 8px; height: 32px; }
+      html.md-on #cart-drawer { width: 100vw; height: 100dvh; border-radius: 0; box-shadow: none; background: #0e0e10;
+        padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); box-sizing: border-box; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html.md-on #modal-overlay.open, html.md-on #modal-overlay.open #modal, html.md-on #buy-flow .selected,
+      html.md-on .card-fav-btn.active::before, html.md-on #modal-fav-btn.active::before { animation: none !important; }
+      html.md-on.nav-v2 #cat-bar .cat-ink { transition: opacity .2s; }
+    }
+
+    /* 4 · Preguntas frecuentes: tarjetas de cristal que se despliegan suaves */
+    html.md-on #faq-modal-overlay { background: rgba(0,0,0,.6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+    html.md-on #faq-modal-overlay.open { animation: md-fade-in .22s ease both; }
+    html.md-on #faq-modal-overlay.open #faq-modal { animation: md-modal-in .36s var(--md-eo) both; }
+    html.md-on #faq-modal {
+      max-width: 680px; padding: 40px 36px 32px; border: 0; border-radius: 28px; font-family: var(--md-ui);
+      background: rgba(18,18,20,.96); box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 30px 80px rgba(0,0,0,.6);
+      scrollbar-width: thin; scrollbar-color: #333 transparent; interpolate-size: allow-keywords;
+    }
+    html.md-on #faq-modal h2 { font: 400 48px/.95 'Bebas Neue', 'md-bebas-fb', sans-serif; letter-spacing: 0; margin: 0 0 10px; padding-right: 48px; }
+    html.md-on #faq-modal .faq-lead { margin: 0 0 22px; font: 400 16px/1.5 'Barlow', sans-serif; color: #a8a8a8; }
+    html.md-on #faq-modal .faq-facts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+    html.md-on #faq-modal .faq-facts span {
+      padding: 9px 14px; border-radius: 999px; font-size: 13px; color: #cfcfcf;
+      background: var(--g-bg); box-shadow: var(--g-edge);
+    }
+    html.md-on #faq-modal .faq-facts b { color: #fff; font-weight: 600; }
+    html.md-on #faq-modal details {
+      border: 0; padding: 0; margin-bottom: 8px; border-radius: 18px; overflow: hidden;
+      background: var(--g-bg); box-shadow: var(--g-edge); transition: background-color .2s;
+    }
+    html.md-on #faq-modal details[open] { background: var(--g-bg-hi); }
+    html.md-on #faq-modal summary {
+      list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 18px 20px; font-size: 15.5px; font-weight: 600; letter-spacing: -.01em; -webkit-tap-highlight-color: transparent;
+    }
+    html.md-on #faq-modal summary::-webkit-details-marker { display: none; }
+    html.md-on #faq-modal summary::after {
+      content: ''; flex: none; width: 28px; height: 28px; border-radius: 999px; background-color: rgba(255,255,255,.08);
+      background-image: linear-gradient(#fff,#fff), linear-gradient(#fff,#fff); background-size: 12px 1.6px, 1.6px 12px;
+      background-position: center; background-repeat: no-repeat; transition: transform .35s var(--g-spring), background-color .2s;
+    }
+    html.md-on #faq-modal details[open] summary::after { transform: rotate(135deg); background-color: #2997ff; }
+    html.md-on #faq-modal details::details-content { block-size: 0; overflow: hidden; transition: block-size .34s var(--md-eo), content-visibility .34s allow-discrete; }
+    html.md-on #faq-modal details[open]::details-content { block-size: auto; }
+    html.md-on #faq-modal details p { margin: 0; padding: 0 20px 20px; font-size: 14.5px; line-height: 1.6; color: #b4b4b4; }
+    html.md-on #faq-modal .faq-contact { display: none; }
+    html.md-on #faq-modal .faq-cta {
+      display: flex; align-items: center; justify-content: center; height: 52px; margin-top: 20px; border-radius: 999px;
+      background: var(--md-red); color: #fff; font: 600 15px var(--md-ui); text-decoration: none; transition: transform .14s var(--md-eo);
+    }
+    html.md-on #faq-modal .faq-cta:active { transform: scale(.97); }
+    html.md-on #faq-modal-close {
+      top: 20px; right: 20px; width: 40px; height: 40px; border-radius: 999px; font-size: 16px; color: #e6e6e6;
+      background: var(--g-bg); box-shadow: var(--g-edge); display: grid; place-items: center;
+    }
+    @media (max-width: 760px) {
+      html.md-on #faq-modal-overlay { padding: 0; align-items: flex-end; }
+      html.md-on #faq-modal { max-height: 92dvh; border-radius: 28px 28px 0 0; padding: 30px 18px calc(22px + env(safe-area-inset-bottom)); }
+      html.md-on #faq-modal-overlay.open #faq-modal { animation: md-sheet-in .4s var(--md-eo) both; }
+      html.md-on #faq-modal h2 { font-size: 40px; }
+    }
+    @keyframes md-sheet-in { from { transform: translateY(100%); } }
+    @media (prefers-reduced-motion: reduce) {
+      html.md-on #faq-modal-overlay.open, html.md-on #faq-modal-overlay.open #faq-modal { animation: none !important; }
+      html.md-on #faq-modal details::details-content { transition: none; }
+    }
+
+    /* 6-7 · ¿Qué pedimos?: baldosa grande con ligas (PC) y baldosas de icono */
+    .md-tile.big { cursor: pointer; }
+    .md-tile .md-hit { position: absolute; inset: 0; z-index: 1; border: 0; padding: 0; background: none; border-radius: inherit; cursor: pointer; }
+    .md-tile .md-big-copy { position: relative; z-index: 1; pointer-events: none; }
+    .md-lpills { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; max-width: 46%; }
+    .md-lpills button {
+      height: 36px; padding: 0 14px; border-radius: 999px; border: 0; color: #fff; cursor: pointer;
+      font: 600 13px var(--md-ui); background: rgba(255,255,255,.1); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), inset 0 1px 0 rgba(255,255,255,.12);
+      -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%);
+      transition: background-color .2s, transform .3s var(--g-spring, ease);
+    }
+    @media (hover: hover) { .md-lpills button:hover { background: rgba(255,255,255,.2); } }
+    .md-lpills button:active { transform: scale(.94); }
+    .md-tile .ic { position: absolute; right: -18px; bottom: -22px; width: 140px; height: 140px; color: var(--tint); opacity: .55; pointer-events: none;
+      transition: transform .5s var(--g-spring, ease), opacity .3s; }
+    .md-tile .ic svg { width: 100%; height: 100%; stroke-width: 1; }
+    @media (hover: hover) { .md-tile:hover .ic { transform: rotate(-6deg) scale(1.05); opacity: .8; } }
+    @media (max-width: 760px) {
+      .md-lpills { display: none; }
+      .md-tile .ic { width: 78px; height: 78px; right: -10px; bottom: -12px; }
+    }
+
+    /* 9 · Máquina del tiempo: filtro por liga y vitrina decorada */
+    .md-tm-f { display: flex; flex-wrap: wrap; gap: 8px; }
+    .md-tm-f .fchip { height: 34px; padding: 0 14px; font-size: 13px; }
+    .md-tmbox {
+      border-radius: 28px; isolation: isolate;
+      background:
+        radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--c, #e8173c) 16%, transparent), transparent 70%),
+        linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), inset 0 1px 0 rgba(255,255,255,.1);
+      transition: background .4s ease;
+    }
+    .md-tmbox::after { /* foco de vitrina */
+      content: ''; position: absolute; left: 50%; top: 0; width: 60%; height: 2px; transform: translateX(-50%); border-radius: 2px; z-index: 1;
+      background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--c, #e8173c) 80%, #fff), transparent); opacity: .7;
+    }
+    .md-tm-c { position: absolute; width: 22px; height: 22px; border: 0 solid color-mix(in srgb, var(--c, #e8173c) 70%, #fff); opacity: .6; z-index: 1; transition: border-color .4s ease; }
+    .md-tm-c.tl { top: 14px; left: 14px; border-top-width: 1.5px; border-left-width: 1.5px; border-top-left-radius: 10px; }
+    .md-tm-c.tr { top: 14px; right: 14px; border-top-width: 1.5px; border-right-width: 1.5px; border-top-right-radius: 10px; }
+    .md-tm-c.bl { bottom: 14px; left: 14px; border-bottom-width: 1.5px; border-left-width: 1.5px; border-bottom-left-radius: 10px; }
+    .md-tm-c.br { bottom: 14px; right: 14px; border-bottom-width: 1.5px; border-right-width: 1.5px; border-bottom-right-radius: 10px; }
+    .md-tm-plate {
+      position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 2; display: flex; align-items: center; gap: 10px;
+      height: 34px; padding: 0 14px; border-radius: 999px; white-space: nowrap; font: 500 12px var(--md-ui); color: #d8d8d8;
+      background: rgba(18,18,20,.7); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    }
+    .md-tm-plate b { font: 400 18px/1 'Bebas Neue', 'md-bebas-fb', sans-serif; letter-spacing: .04em; color: #fff; }
+    .md-tm-plate em { font-style: normal; color: #7c7c7c; font-variant-numeric: tabular-nums; }
+    .md-tmbox button { margin-bottom: 30px; }
     /* ═══ /MATCHDAY ═══ */
   </style>
 </head>
@@ -5500,6 +5715,8 @@
   <div id="faq-modal" role="dialog" aria-modal="true" aria-labelledby="faq-title">
     <button id="faq-modal-close" onclick="closeFaq()" aria-label="Cerrar">✕</button>
     <h2 id="faq-title">PREGUNTAS FRECUENTES</h2>
+    <p class="faq-lead md-only">Lo que más nos preguntáis, contado claro. Si falta algo, escríbenos y te contesta una persona.</p>
+    <div class="faq-facts md-only" aria-hidden="true"><span><b>2–3</b> semanas a domicilio</span><span>Envío gratis desde <b class="faq-free-at">5</b></span><span><b>100&nbsp;%</b> reembolso si se pierde</span></div>
     <details><summary>¿Cuánto tarda mi pedido?</summary><p>A domicilio, unas 2-3 semanas. En entrega en mano, entre 2 y 6 semanas.</p></details>
     <details><summary>¿Cuánto cuesta el envío?</summary><p>El envío es gratis a partir de <span class="faq-free-at">5</span> camisetas. Si tu pedido tiene menos, el coste del envío corre de tu cuenta y se te muestra en el carrito antes de pagar.</p></details>
     <details><summary>¿Puedo cambiar la talla?</summary><p>Sí, si el error ha sido nuestro (por ejemplo, te enviamos una talla distinta a la que pediste), te la cambiamos sin coste. Si la talla era la que elegiste, no se admiten cambios. Por eso te recomendamos mirar la guía de tallas y, ante la duda, subir una talla.</p></details>
@@ -5509,6 +5726,7 @@
     <details><summary>¿Cómo sigo mi pedido?</summary><p>Entra en «Mi cuenta» &gt; «Mis pedidos»: verás el estado y, cuando salga, el código de seguimiento. También te avisamos por email en cada paso.</p></details>
     <details><summary>¿No encuentras la camiseta que buscas?</summary><p>Escríbenos con el equipo y la temporada (y una foto si la tienes) y te la buscamos.</p></details>
     <p class="faq-contact">¿Más dudas? <a href="mailto:contacto@pedimoscamis.com" style="color:inherit">contacto@pedimoscamis.com</a></p>
+    <a class="faq-cta md-only" href="mailto:contacto@pedimoscamis.com">Escríbenos · contacto@pedimoscamis.com</a>
   </div>
 </div>
 
@@ -8295,6 +8513,7 @@ function catInkSync(animate) {
   if (animate && catInkPrev && catInkPrev.cat !== activeCat) {
     ink.classList.add('no-anim'); move(catInkPrev); void ink.offsetWidth; ink.classList.remove('no-anim');
     requestAnimationFrame(() => move({ x, w }));
+    window.mdInkGoo?.(ink); // MATCHDAY: estirón líquido
   } else { ink.classList.add('no-anim'); move({ x, w }); void ink.offsetWidth; ink.classList.remove('no-anim'); }
   catInkPrev = { cat: activeCat, x, w };
   // Centrar la activa en el carril (solo si hay scroll)
@@ -9566,7 +9785,7 @@ const mdEs = () => lang !== 'en';
 const mdT  = (es, en) => (mdEs() ? es : en);
 const mdN  = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, mdEs() ? '.' : ',');
 let mdReady = false;
-const md = { lg: '', yi: -1, ft: 0, era: 0, who: 0, legs: null };
+const md = { lg: '', yi: -1, tf: '', ft: 0, era: 0, who: 0, legs: null };
 
 // Escudo de un equipo: el incrustado de siempre si existe (carga al instante), si no el del CDN
 function mdCrest(team) {
@@ -9780,16 +9999,27 @@ function mdRenderCols() {
     return it ? `img/hero/${it.productId}.webp?v=${HERO_IMG_V}` : '';
   };
   const nNew = count('nuevatemporada'), nRetro = count('retro'), nNba = count('nba'), nKids = count('kids');
+  // Accesos a liga dentro de la baldosa grande (solo PC): 26/27 filtrada por liga
+  const ligas = [['laliga', 'LaLiga'], ['premier', 'Premier'], ['seriea', 'Serie A'], ['bundesliga', 'Bundesliga'], ['ligue1', 'Ligue 1']]
+    .filter(([c]) => allProducts.some(p => p.img && inCategory(p, 'nuevatemporada') && inLeague(p, c)));
+  // Baldosas de icono (CAT_ICONS): mujer, chándals, chaquetas, selecciones
+  const icoTile = (cat, tint, es, en, mEs, mEn) => `
+      <button type="button" class="md-tile" data-cat="${cat}" style="--tint:${tint}">
+        <div class="t">${mdT(es, en)}</div><div class="m">${mdN(count(cat))} ${mdT(mEs, mEn)}</div>
+        <span class="ic" aria-hidden="true">${CAT_ICONS[cat] || ''}</span>
+      </button>`;
   box.innerHTML = `
-    <h2 class="md-h2">${mdT('Elige tu próxima.', 'Pick your next one.')} <span>${mdT('Por colecciones.', 'By collection.')}</span></h2>
+    <h2 class="md-h2">${mdT('¿Qué pedimos?', 'What are we ordering?')} <span>${mdT('Elige por colección.', 'Pick a collection.')}</span></h2>
     <div class="md-bento">
-      <button type="button" class="md-tile big" data-cat="nuevatemporada" style="--tint:#e8173c">
-        <div style="position:relative;z-index:1"><span class="k">${mdT('Nueva', 'New')}</span>
+      <div class="md-tile big" style="--tint:#e8173c">
+        <button type="button" class="md-hit" data-cat="nuevatemporada" aria-label="${mdT('Temporada 26/27', 'Season 26/27')}"></button>
+        <div class="md-big-copy"><span class="k">${mdT('Nueva', 'New')}</span>
           <div class="t">${mdT('Temporada', 'Season')}<br>26/27</div>
           <div class="m">${mdN(nNew)} ${mdT('modelos de todas las ligas', 'kits from every league')}</div></div>
+        ${ligas.length > 1 ? `<div class="md-lpills">${ligas.map(([c, n]) => `<button type="button" data-liga="${c}">${n}</button>`).join('')}</div>` : ''}
         <img class="s" src="${heroImg('Real Madrid')}" alt="" style="right:120px;bottom:-30px;height:78%;transform:rotate(-8deg)">
         <img class="s" src="${heroImg('Barcelona')}" alt="" style="right:-10px;bottom:-40px;height:82%;transform:rotate(7deg)">
-      </button>
+      </div>
       <button type="button" class="md-tile" data-cat="mundial2026" style="--tint:#c8102e">
         <div class="t">${mdT('Mundial', 'World Cup')}<br>2026</div><div class="m">${mdN(mundial)} ${mdT('de selecciones', 'national kits')}</div>
         <img class="s" src="${heroImg('España')}" alt="" style="right:-14px;bottom:-24px;height:88%">
@@ -9806,8 +10036,13 @@ function mdRenderCols() {
         <div class="t">${mdT('Niño', 'Kids')}</div><div class="m">${mdN(nKids)} ${mdT('para los peques', 'for the little ones')}</div>
         <img class="s" src="${heroImg('Bayern Munich')}" alt="" style="right:-6px;bottom:-20px;height:62%">
       </button>
+      ${icoTile('women', '#ff5c8a', 'Mujer', 'Women', 'con su corte', 'women\'s fit')}
+      ${icoTile('chandals', '#30d158', 'Chándals', 'Tracksuits', 'conjuntos', 'sets')}
+      ${icoTile('chaquetas', '#bf5af2', 'Chaquetas', 'Jackets', 'para el frío', 'for the cold')}
+      ${icoTile('selecciones', '#ffd60a', 'Selecciones', 'National teams', 'de todo el mundo', 'from everywhere')}
     </div>`;
-  box.querySelectorAll('.md-tile').forEach(b => b.onclick = () => setCategory(b.dataset.cat));
+  box.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => setCategory(b.dataset.cat));
+  box.querySelectorAll('[data-liga]').forEach(b => b.onclick = () => mdGo('nuevatemporada', { liga: [b.dataset.liga] }));
 }
 
 // Camisetas legendarias: solo salen las que tienen una retro de verdad en el catálogo
@@ -9818,62 +10053,113 @@ const MD_LEGENDS = [
   [1988, 'Países Bajos', 'La Euro de Van Basten', 'Van Basten\'s Euro'],
   [1992, 'Arsenal', 'La «bruised banana»', 'The bruised banana'],
   [1993, 'AC Milan', 'Rossoneri', 'Rossoneri'],
-  [1998, 'Real Madrid', 'La Séptima', 'The Seventh'],
+  [1998, 'Real Madrid', 'La Séptima', 'The Seventh', 1997],
   [1999, 'Barcelona', 'El Centenario', 'The Centenary'],
   [2002, 'Brasil', 'El Penta', 'The fifth star'],
-  [2005, 'Liverpool', 'Estambul', 'Istanbul'],
-  [2009, 'Barcelona', 'El sextete', 'The sextuple'],
+  [2005, 'Liverpool', 'Estambul', 'Istanbul', 2004],
+  [2009, 'Barcelona', 'El sextete', 'The sextuple', 2008],
   [2010, 'España', 'Campeones del mundo', 'World champions'],
-  [2017, 'Real Madrid', 'La Duodécima', 'The Twelfth'],
+  [2017, 'Real Madrid', 'La Duodécima', 'The Twelfth', 2016],
   [2022, 'Argentina', 'Tercera estrella', 'Third star'],
+  // 5.º dato = año de inicio exacto de la temporada (las de club se dicen por el año de la final)
+  [1990, 'AC Milan', 'Los inmortales de Sacchi', 'Sacchi\'s immortals', 1989],
+  [1992, 'Barcelona', 'El Dream Team', 'The Dream Team', 1992],
+  [1994, 'Brasil', 'El Tetra', 'The fourth star', 1994],
+  [1999, 'Manchester United', 'El triplete del Camp Nou', 'The treble', 1998],
+  [2000, 'Francia', 'Campeones de Europa', 'European champions', 2000],
+  [2001, 'Valencia', 'Dos finales seguidas', 'Two finals in a row', 2000],
+  [2002, 'Bayern Munich', 'Campeones en Milán', 'Champions in Milan', 2001],
+  [2003, 'AC Milan', 'Old Trafford', 'Old Trafford', 2003],
+  [2004, 'Arsenal', 'Los Invencibles', 'The Invincibles', 2003],
+  [2004, 'Grecia', 'El milagro griego', 'The Greek miracle', 2004],
+  [2006, 'Italia', 'Campeones en Berlín', 'Champions in Berlin', 2006],
+  [2006, 'Barcelona', 'París', 'Paris', 2005],
+  [2007, 'AC Milan', 'Atenas', 'Athens', 2006],
+  [2008, 'Manchester United', 'Moscú', 'Moscow', 2007],
+  [2008, 'España', 'La Euro de Viena', 'The Vienna Euro', 2008],
+  [2010, 'Inter Milan', 'El triplete', 'The treble', 2009],
+  [2012, 'Chelsea', 'Múnich', 'Munich', 2011],
+  [2012, 'España', 'Bicampeones de Europa', 'Back-to-back Euros', 2012],
+  [2014, 'Alemania', 'Campeones en Maracaná', 'Champions at the Maracanã', 2014],
+  [2014, 'Atlético Madrid', 'La Liga del Cholo', 'Simeone\'s title', 2013],
+  [2016, 'Leicester', 'El milagro', 'The miracle', 2015],
+  [2016, 'Portugal', 'Campeones de Europa', 'European champions', 2016],
+  [2018, 'Francia', 'Segunda estrella', 'Second star', 2018],
 ];
+// Filtros de la máquina del tiempo: por liga del equipo (TEAM_THEMES[team][3])
+const MD_TM_FILTERS = [['', 'Todas', 'All'], ['selecciones', 'Selecciones', 'National teams'], ['laliga', 'LaLiga', 'LaLiga'],
+  ['premier', 'Premier', 'Premier'], ['seriea', 'Serie A', 'Serie A'], ['bundesliga', 'Bundesliga', 'Bundesliga']];
 function mdLegends() {
   if (md.legs && md.legs.n === allProducts.length) return md.legs.list;
   const list = [];
-  for (const [year, team, es, en] of MD_LEGENDS) {
-    const pool = allProducts.filter(p => p.img && (p.cats || []).includes('retro') && teamOf(p) === team && !isKidsSized(p)
+  for (const [year, team, es, en, start] of MD_LEGENDS) {
+    const pool = allProducts.filter(p => p.img && (p.cats || []).includes('retro') && teamOf(p) === team && !isKidsSized(p) && !isShortProduct(p) && !/shorts?\b/i.test(p.nameEn || '')
       && !WOMEN_RE.test(p.nameEn || ''));
     const byYear = (y) => pool.filter(p => seasonStartYear(extractSeason(p.nameEn || '') || '') === y);
-    let cands = byYear(year);
-    if (!cands.length) cands = byYear(year - 1);
+    let cands = start ? byYear(start) : byYear(year);
+    if (!cands.length && !start) cands = byYear(year - 1);
     if (!cands.length) continue;
-    const home = cands.find(p => /\bhome\b/i.test(p.nameEn)) || cands[0];
-    list.push({ year, team, note: [es, en], p: home });
+    const home = cands.find(p => /\bhome\b/i.test(p.nameEn) && !/long|sleeve/i.test(p.nameEn))
+      || cands.find(p => /\bhome\b/i.test(p.nameEn)) || cands[0];
+    list.push({ year, team, note: [es, en], p: home, lg: (TEAM_THEMES[team] || [])[3] || '' });
   }
+  list.sort((a, b) => a.year - b.year);
   md.legs = { n: allProducts.length, list };
   return list;
 }
+function mdTmList() {
+  const legs = mdLegends();
+  return md.tf ? legs.filter(l => l.lg === md.tf) : legs;
+}
 function mdRenderTime() {
   const box = document.getElementById('md-time');
-  const legs = mdLegends();
-  if (!legs.length) { box.innerHTML = ''; box.hidden = true; return; }
+  const all = mdLegends();
+  if (!all.length) { box.innerHTML = ''; box.hidden = true; return; }
   box.hidden = false;
+  const filters = MD_TM_FILTERS.filter(([lg]) => !lg || all.filter(l => l.lg === lg).length >= 2);
+  if (!filters.some(f => f[0] === md.tf)) md.tf = '';
+  const legs = mdTmList();
   if (md.yi < 0) md.yi = Math.max(0, legs.findIndex(l => l.year >= 1998));
   if (md.yi >= legs.length) md.yi = legs.length - 1;
   const nRetro = allProducts.filter(p => p.img && inCategory(p, 'retro')).length;
-  const ticks = [legs[0], legs[Math.round((legs.length - 1) / 3)], legs[Math.round((legs.length - 1) * 2 / 3)], legs[legs.length - 1]]
-    .map(l => `<span>${l.year}</span>`).join('');
   box.innerHTML = `
     <div class="md-tm">
       <div class="md-tm-copy">
         <h2 class="md-h2">${mdT('Máquina del tiempo.', 'Time machine.')}</h2>
         <p class="md-lead">${mdT(`Arrastra hasta el año en que fuiste feliz. ${mdN(nRetro)} camisetas retro.`, `Drag to the year you were happiest. ${mdN(nRetro)} retro shirts.`)}</p>
+        ${filters.length > 2 ? `<div class="md-tm-f" role="group" aria-label="${mdT('Filtrar', 'Filter')}">${filters.map(([lg, es, en]) =>
+          `<button type="button" class="fchip${lg === md.tf ? ' on' : ''}" data-tf="${lg}" aria-pressed="${lg === md.tf}">${mdT(es, en)}</button>`).join('')}</div>` : ''}
         <div class="md-year" id="md-year"></div>
         <div class="md-tm-name" id="md-tm-name"></div>
-        <input class="md-yr" id="md-yr" type="range" min="0" max="${legs.length - 1}" step="1" value="${md.yi}" aria-label="${mdT('Año', 'Year')}">
-        <div class="md-ticks">${ticks}</div>
+        <input class="md-yr" id="md-yr" type="range" min="0" max="${Math.max(0, legs.length - 1)}" step="1" value="${md.yi}" aria-label="${mdT('Año', 'Year')}"${legs.length < 2 ? ' disabled' : ''}>
+        <div class="md-ticks" id="md-ticks"></div>
         <button type="button" class="md-link" id="md-tm-link"></button>
       </div>
-      <div class="md-tmbox" id="md-tmbox"><button type="button" id="md-tm-shirt"><img alt="" id="md-tm-img"></button></div>
+      <div class="md-tmbox" id="md-tmbox">
+        <span class="md-tm-c tl"></span><span class="md-tm-c tr"></span><span class="md-tm-c bl"></span><span class="md-tm-c br"></span>
+        <button type="button" id="md-tm-shirt"><img alt="" id="md-tm-img"></button>
+        <div class="md-tm-plate" id="md-tm-plate"></div>
+      </div>
     </div>`;
   const yr = document.getElementById('md-yr');
   yr.oninput = () => { md.yi = +yr.value; mdTimeSync(); };
-  document.getElementById('md-tm-shirt').onclick = () => openModal(legs[md.yi].p);
-  document.getElementById('md-tm-link').onclick = () => mdGo('retro', { teams: [legs[md.yi].team] });
+  document.getElementById('md-tm-shirt').onclick = () => { const l = mdTmList()[md.yi]; if (l) openModal(l.p); };
+  document.getElementById('md-tm-link').onclick = () => { const l = mdTmList()[md.yi]; if (l) mdGo('retro', { teams: [l.team] }); };
+  box.querySelectorAll('[data-tf]').forEach(b => b.onclick = () => {
+    if (b.dataset.tf === md.tf) return;
+    const was = (mdTmList()[md.yi] || {}).year || 1998;
+    md.tf = b.dataset.tf;
+    const nl = mdTmList();
+    // se queda en el año más cercano al que estabas mirando
+    md.yi = nl.reduce((bi, l, i) => Math.abs(l.year - was) < Math.abs(nl[bi].year - was) ? i : bi, 0);
+    box.querySelectorAll('[data-tf]').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+    yr.max = Math.max(0, nl.length - 1); yr.value = md.yi; yr.disabled = nl.length < 2;
+    mdTimeSync();
+  });
   mdTimeSync();
 }
 function mdTimeSync() {
-  const legs = mdLegends(), l = legs[md.yi];
+  const legs = mdTmList(), l = legs[md.yi];
   if (!l) return;
   const th = TEAM_THEMES[l.team];
   document.getElementById('md-tmbox').style.setProperty('--c', th ? th[0] : '#e8173c');
@@ -9881,8 +10167,12 @@ function mdTimeSync() {
   document.getElementById('md-tm-name').innerHTML = `${escHtml(l.team)} <span>· ${escHtml(l.note[mdEs() ? 0 : 1])}</span>`;
   const yr = document.getElementById('md-yr');
   yr.style.setProperty('--p', (md.yi / Math.max(1, legs.length - 1) * 100) + '%');
+  const t = legs.length > 3 ? [0, Math.round((legs.length - 1) / 3), Math.round((legs.length - 1) * 2 / 3), legs.length - 1] : legs.map((_, i) => i);
+  document.getElementById('md-ticks').innerHTML = [...new Set(t)].map(i => `<span>${legs[i].year}</span>`).join('');
   const img = document.getElementById('md-tm-img');
-  img.src = l.p.img; img.alt = l.p[mdEs() ? 'nameEs' : 'nameEn'] || l.team;
+  if (img.getAttribute('src') !== l.p.img) { img.src = l.p.img; }
+  img.alt = l.p[mdEs() ? 'nameEs' : 'nameEn'] || l.team;
+  document.getElementById('md-tm-plate').innerHTML = `<b>${l.year}</b><span>${escHtml(l.team)}</span><em>${md.yi + 1}/${legs.length}</em>`;
   document.getElementById('md-tm-link').textContent = mdT(`Ver las retro de ${l.team} ›`, `See ${l.team} retro shirts ›`);
 }
 
@@ -9977,9 +10267,42 @@ function mdPulse(el) {
   if (!el) return;
   el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse');
 }
-let mdBagQty = null;
+let mdBagQty = null, mdFlyPending = false;
+// La camiseta vuela de la ficha a la bolsa de abajo; la cifra sube cuando llega
+function mdFlyToBag() {
+  if (!MATCHDAY_V) return false;
+  const src = document.querySelector('#modal-img-col .modal-carousel-track img') || document.querySelector('#modal-img-col img');
+  const r = src?.getBoundingClientRect();
+  if (!src || !r?.width || matchMedia('(prefers-reduced-motion: reduce)').matches || !document.body.animate) return true;
+  const bag = document.getElementById('md-bag');
+  mdFlyPending = bag.classList.contains('on');
+  const clone = document.createElement('img');
+  clone.src = src.currentSrc || src.src; clone.alt = '';
+  clone.style.cssText = `position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;object-fit:cover;` +
+    'border-radius:18px;z-index:99999;pointer-events:none;transform-origin:0 0;box-shadow:0 20px 50px rgba(0,0,0,.5)';
+  document.body.appendChild(clone);
+  let done = false;
+  const finish = () => {
+    if (done) return; done = true; clone.remove(); mdFlyPending = false;
+    mdBagSync(); mdPulse(bag);
+  };
+  setTimeout(finish, 1400);
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const tgtEl = bag.classList.contains('on') ? bag.querySelector('svg') : document.getElementById('md-bag-btn');
+    const t = tgtEl?.getBoundingClientRect();
+    if (!t?.width) return finish();
+    const size = 34, sc = size / r.width;
+    const tx = t.left + t.width / 2 - size / 2 - r.left, ty = t.top + t.height / 2 - (r.height * sc) / 2 - r.top;
+    clone.animate([
+      { transform: 'translate(0,0) scale(1)', opacity: 1 },
+      { transform: `translate(${tx * .45}px, ${ty * .45 - 70}px) scale(${(1 + sc) / 2.2})`, opacity: 1, offset: .5 },
+      { transform: `translate(${tx}px, ${ty}px) scale(${sc})`, opacity: .15 },
+    ], { duration: 680, easing: 'cubic-bezier(.45,0,.2,1)' }).onfinish = finish;
+  }));
+  return true;
+}
 function mdBagSync() {
-  if (!MATCHDAY_V) return;
+  if (!MATCHDAY_V || mdFlyPending) return;
   const qty = cartQty();
   const grew = mdBagQty !== null && qty > mdBagQty;
   mdBagQty = qty;
@@ -10091,6 +10414,23 @@ if (MATCHDAY_V) {
   addEventListener('resize', () => mdTabsPill(false), { passive: true });
   document.fonts?.ready.then(() => mdTabsPill(false));
   document.fonts?.addEventListener('loadingdone', () => mdTabsPill(false));
+}
+// ── Fase 2 · Liquid glass: brillo que sigue al puntero y estirón de la tinta ──
+const MD_GLASS_SEL = '.cat-btn, .fchip, .md-tabs button, .md-fteams button, .md-btn-line, .md-hero-teams button, .md-seg, ' +
+  '.card-fav-btn, #modal-fav-btn, #modal-share-btn, #fab-top, #md-bag, #buy-flow .size-btn, #buy-flow .bs-choice, .md-tile';
+if (MATCHDAY_V && matchMedia('(hover: hover)').matches) {
+  document.addEventListener('pointermove', e => {
+    const el = e.target.closest?.(MD_GLASS_SEL);
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, { passive: true });
+}
+function mdInkGoo(ink) {
+  if (!MATCHDAY_V || matchMedia('(prefers-reduced-motion: reduce)').matches || !ink.animate) return;
+  ink.animate([{ scale: '1 1' }, { scale: '1.06 .84', offset: .3 }, { scale: '.98 1.05', offset: .7 }, { scale: '1 1' }],
+    { duration: 520, easing: 'ease-out' });
 }
 // ═══ /MATCHDAY ═══════════════════════════════════════════════════════════════
 
@@ -12299,10 +12639,11 @@ function addToCart() {
   flyToCart();
   saveCart();
   closeModal();
-  showToast(t().added_cart);
+  if (typeof MATCHDAY_V === 'undefined' || !MATCHDAY_V) showToast(t().added_cart); // MATCHDAY: sin aviso, la bolsa ya lo cuenta
 }
 
 function flyToCart() {
+  if (window.mdFlyToBag?.()) return; // MATCHDAY: vuela a la bolsa de abajo
   const fabCart = document.getElementById('fab-cart');
   const srcImg  = document.querySelector('#modal-img-col .modal-carousel-track img')
                 || document.querySelector('#modal-img-col img');
