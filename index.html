@@ -10044,8 +10044,12 @@ function mdSync() {
 }
 // Entradilla viva: «…Nosotros hacemos el resto:» + frase que rota (sin mover nada: todas ocupan la misma celda)
 const MD_LEAD = {
-  es: ['Siempre hay uno en el grupo que lo propone. Nosotros hacemos el resto:', ['la mejor calidad.', 'precio justo.', 'una persona de verdad al otro lado.']],
-  en: ["There's always one in the group who suggests it. We do the rest:", ['top quality.', 'a fair price.', 'a real person on the other side.']],
+  es: ['Siempre hay uno en el grupo que lo propone. Nosotros hacemos el resto.', [
+    'Camis de calidad. Precio justo.', 'Pides una cami. Te llevas la emoción.',
+    'No es una camiseta. Es un sentimiento.', 'Y una persona de verdad al otro lado.']],
+  en: ["There's always one in the group who suggests it. We do the rest.", [
+    'Quality shirts. Fair prices.', 'You order a shirt. You get the feeling.',
+    "It's not just a shirt. It's a feeling.", 'And a real person on the other side.']],
 };
 let mdLeadTimer = 0, mdLeadI = 0;
 function mdLeadRender() {
@@ -10055,7 +10059,7 @@ function mdLeadRender() {
   if (el.dataset.lang === lang) return;
   el.dataset.lang = lang;
   mdLeadI = 0;
-  el.innerHTML = `<span class="md-sr">${escHtml(pre)} ${escHtml(items.slice(0, -1).join(', ').replace(/\./g, ''))} ${mdT('y', 'and')} ${escHtml(items[items.length - 1])}</span>` +
+  el.innerHTML = `<span class="md-sr">${escHtml(pre)} ${escHtml(items.join(' '))}</span>` +
     `<span aria-hidden="true">${escHtml(pre).replace(/\. /, '. <br class="md-pcbr">')}<span class="md-rot">${items.map((it, i) => `<b class="${i ? '' : 'on'}">${escHtml(it)}</b>`).join('')}</span></span>`;
   clearInterval(mdLeadTimer);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
