@@ -6993,6 +6993,7 @@ function setCategory(cat) {
   document.getElementById('search').value = '';
   // Retro, LaLiga y Nueva Temporada → default relevance; el resto → temporada más reciente primero
   seasonSortDir = RELEVANCE_CATS.has(cat) ? 'relevance' : 'desc';
+  if (cat === 'nuevatemporada') activeFilters.temporada.add(NT_SEASON);   // prefiltro (relevancia + temporada), borrable
   buildCatBar();
   buildFilterBar();
   renderAll();
@@ -7964,6 +7965,9 @@ function isSpecialProduct(p) {
 }
 
 // Pertenencia a categoría, incluidas las virtuales (shorts, especiales).
+// «Temporada 26/27» es el catálogo entero con el filtro de temporada puesto de entrada (se puede borrar)
+const NT_SEASON = '26/27';
+const inActiveCat = p => activeCat === 'nuevatemporada' || inCategory(p, activeCat);
 function inCategory(p, cat) {
   if (cat === 'shorts')     return isShortProduct(p);
   if (cat === 'especiales') return isSpecialProduct(p);
@@ -8127,7 +8131,7 @@ function makeSelectRow(label, group, items, placeholder) {
 // pero NO el filtro de temporada — base para construir opciones dinámicas de temporada.
 function getProductsForSeasonFilter() {
   return allProducts.filter(p => {
-    if (activeCat !== 'all' && !inCategory(p, activeCat)) return false;
+    if (activeCat !== 'all' && !inActiveCat(p)) return false;
     if (!matchesSearch(p)) return false;
     if (!matchesTalla(p)) return false;
     const f = activeFilters;
@@ -8268,6 +8272,11 @@ const UI_ICONS = {
 };
 
 function buildFilterBar() {
+  // Temporada 26/27: al borrar el prefiltro de temporada, el orden vuelve a «Más recientes»
+  if (activeCat === 'nuevatemporada') {
+    if (window.ntHadSeason && !activeFilters.temporada.size && seasonSortDir === 'relevance') seasonSortDir = 'desc';
+    window.ntHadSeason = activeFilters.temporada.size > 0;
+  } else window.ntHadSeason = false;
   const bar = document.getElementById('filter-bar');
   const row = document.getElementById('filter-chips');
 
@@ -8279,11 +8288,11 @@ function buildFilterBar() {
   const mundialBase = p => isMundial2026(p) && !(p.cats || []).includes('retro');
   const catProducts = isSearchMode ? getFiltered()
     : activeCat === 'mundial2026' ? allProducts.filter(mundialBase)
-    : allProducts.filter(p => inCategory(p, activeCat));
+    : allProducts.filter(inActiveCat);
   if (catProducts.length === 0) { bar.style.display = 'none'; filterFacets = []; return; }
 
   // En vistas temáticas (Mundial 2026 y Nueva Temp) → sin Temporada ni Ordenar
-  filterSortHidden = activeCat === 'mundial2026' || activeCat === 'nuevatemporada';
+  filterSortHidden = activeCat === 'mundial2026';
   filterFacets = computeFilterFacets(catProducts, isSearchMode);
   bar.style.display = '';
   navScroll.reset();
@@ -8768,7 +8777,7 @@ function getFiltered() {
   }
 
   let result = allProducts.filter(p => {
-    if (activeCat !== 'all' && !inCategory(p, activeCat)) return false;
+    if (activeCat !== 'all' && !inActiveCat(p)) return false;
     // En 'otros', usuarios no-socio sólo ven camisetas de fútbol (sin streetwear/windbreaker/NBA)
     if (activeCat === 'otros' && !socioMode) {
       const cats = p.cats || [];
@@ -9991,7 +10000,10 @@ function mdGo(cat, filters = {}) {
   clearActiveFilters();
   for (const [g, vals] of Object.entries(filters)) vals.forEach(v => activeFilters[g].add(v));
   document.getElementById('search').value = '';
-  seasonSortDir = hasActiveFilters() ? 'desc' : (RELEVANCE_CATS.has(cat) ? 'relevance' : 'desc');
+  const bare = !hasActiveFilters();
+  if (cat === 'nuevatemporada' && !activeFilters.temporada.size) activeFilters.temporada.add(NT_SEASON);
+  seasonSortDir = (bare || (cat === 'nuevatemporada' && activeFilters.temporada.size === 1 && !activeFilters.teams.size && !activeFilters.liga.size && !activeFilters.tipos.size && !activeFilters.equipacion.size && !activeFilters.talla.size && bare))
+    ? (RELEVANCE_CATS.has(cat) ? 'relevance' : 'desc') : 'desc';
   buildCatBar();
   buildFilterBar();
   renderAll();
