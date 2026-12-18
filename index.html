@@ -4575,51 +4575,31 @@
       --g-white: rgba(246,246,248,.94);
       --g-spring: cubic-bezier(.34,1.32,.5,1);
     }
-    /* Controles pequeños de cristal: brillo que sigue al dedo/ratón y presión elástica */
+    /* Controles: mismo aspecto de antes (Alfonso 18/12), solo la presión elástica */
     html.md-on .fchip, html.md-on .md-fteams button, html.md-on .md-btn-line, html.md-on .md-hero-teams button,
-    html.md-on .card-fav-btn, html.md-on #modal-fav-btn, html.md-on #modal-share-btn, html.md-on #fab-top,
+    html.md-on .card-fav-btn, html.md-on #modal-fav-btn, html.md-on #modal-share-btn,
     html.md-on #buy-flow .size-btn, html.md-on #buy-flow .bs-choice {
-      background: var(--g-shine), var(--g-bg) !important; box-shadow: var(--g-edge);
-      -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur);
-      transition: transform .32s var(--g-spring), background-color .2s ease, color .2s ease, box-shadow .2s ease;
-    }
-    html.md-on .fchip:hover, html.md-on .md-fteams button:hover, html.md-on .md-btn-line:hover,
-    html.md-on #buy-flow .size-btn:hover, html.md-on #buy-flow .bs-choice:hover {
-      background: var(--g-shine), var(--g-bg-hi) !important;
+      transition: transform .32s var(--g-spring), background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease;
     }
     html.md-on .fchip:active, html.md-on .md-fteams button:active, html.md-on .md-btn-line:active,
     html.md-on #buy-flow .size-btn:active, html.md-on #buy-flow .bs-choice:active, html.md-on .card-fav-btn:active,
     html.md-on #modal-fav-btn:active, html.md-on #modal-share-btn:active { transform: scale(.95); transition-duration: .12s; }
-    html.md-on .fchip.on { background: var(--g-shine), var(--g-white) !important; }
-    html.md-on .md-fteams button[aria-pressed="true"] { box-shadow: var(--g-edge), 0 0 0 2px #2997ff; }
-    html.md-on .md-seg { background: var(--g-shine), var(--g-bg); box-shadow: var(--g-edge); }
-    html.md-on .md-seg.blue { background: var(--g-shine), rgba(24,24,26,.86); }
-    html.md-on .md-thumb { box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 2px 8px rgba(0,0,0,.25); }
-    html.md-on .md-tabs button::before { background: var(--g-shine), var(--g-bg); box-shadow: var(--g-edge); }
-    html.md-on .md-tpill { background: var(--g-white); box-shadow: inset 0 1px 0 #fff, 0 4px 14px rgba(0,0,0,.35); }
-    html.md-on #md-bag, html.md-on #fab-top { background: var(--g-shine), rgba(30,30,33,.84) !important; box-shadow: var(--g-edge), 0 12px 40px rgba(0,0,0,.5); border: 0; }
-    html.md-on #sticky-wrapper { background: rgba(10,10,11,.82); }
-    html.md-on #toast {
-      background: var(--g-bg); box-shadow: var(--g-edge), 0 12px 40px rgba(0,0,0,.5); border: 0; border-radius: 999px;
-      -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur); font-family: var(--md-ui);
-    }
-    html.md-on #ui-sheet { background: rgba(28,28,30,.92); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 -10px 50px rgba(0,0,0,.6); }
 
     /* 1 · Píldoras de categorías: la tinta de cristal fluye de una a otra */
     html.md-on.nav-v2 #cat-bar .cat-ink { display: block; z-index: 1; top: 12px; height: 38px;
-      background: var(--g-shine), var(--g-white); box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(0,0,0,.08), 0 4px 16px rgba(0,0,0,.4);
+      background: #f2f2f2; box-shadow: none;
       transition: transform .5s var(--g-spring), width .38s var(--md-eo), opacity .2s; }
     html.md-on.nav-v2 #cat-bar .cat-ink.no-anim { transition: none; }
     html.md-on.nav-v2 .cat-btn { z-index: auto; background: transparent !important; }
     html.md-on.nav-v2 .cat-btn::before { content: ''; position: absolute; inset: 0; z-index: 0; border-radius: inherit;
-      background: var(--g-shine), var(--g-bg); box-shadow: var(--g-edge); transition: opacity .25s ease, background-color .2s; }
+      background: rgba(255,255,255,.07); transition: opacity .25s ease, background-color .2s; }
     html.md-on.nav-v2 .cat-btn > * { position: relative; z-index: 2; }
     html.md-on.nav-v2 .cat-btn:hover { background: transparent !important; }
-    html.md-on.nav-v2 .cat-btn:hover::before { background: var(--g-shine), var(--g-bg-hi); }
+    html.md-on.nav-v2 .cat-btn:hover::before { background: rgba(255,255,255,.12); }
     html.md-on.nav-v2 .cat-btn.active { background: transparent !important; transition: color .3s ease .08s; }
     html.md-on.nav-v2 .cat-btn.active::before { opacity: 0; }
     html.md-on.nav-v2 .cat-btn.cat-nuevatemporada:not(.active) { background: transparent !important; color: #080808 !important; }
-    html.md-on.nav-v2 .cat-btn.cat-nuevatemporada:not(.active)::before { background: var(--g-shine), var(--g-white); }
+    html.md-on.nav-v2 .cat-btn.cat-nuevatemporada:not(.active)::before { background: #f2f2f2; }
     html.md-on.nav-v2 .cat-btn:active { transform: scale(.95); transition: transform .12s ease; }
 
     /* 3 · Ficha: entra suave y las selecciones responden con un pequeño rebote */
@@ -4629,10 +4609,7 @@
     html.md-on #modal-overlay.open #modal { animation: md-modal-in .34s var(--md-eo) both; }
     html.md-on #modal { background: rgba(20,20,22,.96); border: 0; box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 30px 80px rgba(0,0,0,.6); }
     @keyframes md-pick { 40% { transform: scale(1.05); } }
-    html.md-on #buy-flow .size-btn.selected, html.md-on #buy-flow .bs-choice.selected {
-      background: var(--g-shine), rgba(41,151,255,.16) !important; box-shadow: inset 0 0 0 1.5px #2997ff, 0 0 0 4px rgba(41,151,255,.14);
-      animation: md-pick .3s var(--md-eo);
-    }
+    html.md-on #buy-flow .size-btn.selected, html.md-on #buy-flow .bs-choice.selected { animation: md-pick .3s var(--md-eo); }
     html.md-on .buy-step-body { transition: grid-template-rows .36s var(--md-eo); }
     html.md-on .buy-step.is-open .buy-step-inner { transition: opacity .28s var(--md-eo) .06s; }
     html.md-on .bs-num { transition: background-color .25s, border-color .25s, color .25s, transform .3s var(--g-spring); }
@@ -4730,25 +4707,15 @@
       html.md-on #faq-modal details::details-content { transition: none; }
     }
 
-    /* 6-7 · ¿Qué pedimos?: baldosa grande con ligas (PC) y baldosas de icono */
+    /* 7 · ¿Qué pedimos?: baldosa grande y baldosas de icono */
     .md-tile.big { cursor: pointer; }
     .md-tile .md-hit { position: absolute; inset: 0; z-index: 1; border: 0; padding: 0; background: none; border-radius: inherit; cursor: pointer; }
     .md-tile .md-big-copy { position: relative; z-index: 1; pointer-events: none; }
-    .md-lpills { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; max-width: 46%; }
-    .md-lpills button {
-      height: 36px; padding: 0 14px; border-radius: 999px; border: 0; color: #fff; cursor: pointer;
-      font: 600 13px var(--md-ui); background: rgba(255,255,255,.1); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), inset 0 1px 0 rgba(255,255,255,.12);
-      -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%);
-      transition: background-color .2s, transform .3s var(--g-spring, ease);
-    }
-    @media (hover: hover) { .md-lpills button:hover { background: rgba(255,255,255,.2); } }
-    .md-lpills button:active { transform: scale(.94); }
     .md-tile .ic { position: absolute; right: -18px; bottom: -22px; width: 140px; height: 140px; color: var(--tint); opacity: .55; pointer-events: none;
       transition: transform .5s var(--g-spring, ease), opacity .3s; }
     .md-tile .ic svg { width: 100%; height: 100%; stroke-width: 1; }
     @media (hover: hover) { .md-tile:hover .ic { transform: rotate(-6deg) scale(1.05); opacity: .8; } }
     @media (max-width: 760px) {
-      .md-lpills { display: none; }
       .md-tile .ic { width: 78px; height: 78px; right: -10px; bottom: -12px; }
     }
 
@@ -4780,6 +4747,23 @@
     .md-tm-plate b { font: 400 18px/1 'Bebas Neue', 'md-bebas-fb', sans-serif; letter-spacing: .04em; color: #fff; }
     .md-tm-plate em { font-style: normal; color: #7c7c7c; font-variant-numeric: tabular-nums; }
     .md-tmbox button { margin-bottom: 30px; }
+
+    /* 6 · PC ancho: las píldoras de categorías suben al hueco libre de la cabecera (una fila menos) */
+    @media (min-width: 1200px) {
+      html.md-on.nav-v2 #sticky-wrapper { display: grid; grid-template-columns: minmax(0, 1fr); }
+      html.md-on.nav-v2 #promo-bar { grid-row: 1; }
+      html.md-on.nav-v2 #header { grid-row: 2; grid-column: 1; }
+      html.md-on.nav-v2 #cat-bar { grid-row: 2; grid-column: 1; position: relative; z-index: 11; align-self: center; margin: 0 178px 0 196px;
+        padding: 9px 0; gap: 5px; border-bottom: 0;
+        -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 18px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 18px), transparent); }
+      html.md-on.nav-v2 #cat-bar .cat-btn { padding: 0 11px; }
+      html.md-on.nav-v2 #cat-bar .cat-btn:has(.cat-icon-logo) { padding-left: 7px; }
+      html.md-on.nav-v2 #cat-bar .cat-ink { top: 9px; }
+      html.md-on.nav-v2 #filter-bar { grid-row: 3; }
+      html.md-on.nav-v2 #sticky-wrapper { border-bottom: 1px solid rgba(255,255,255,.06); }
+      html.md-on.nav-v2.md-search-open #cat-bar { opacity: 0; pointer-events: none; }
+      html.md-on.nav-v2 #cat-bar { transition: opacity .15s ease; }
+    }
     /* ═══ /MATCHDAY ═══ */
   </style>
 </head>
@@ -10007,9 +9991,6 @@ function mdRenderCols() {
     return it ? `img/hero/${it.productId}.webp?v=${HERO_IMG_V}` : '';
   };
   const nNew = count('nuevatemporada'), nRetro = count('retro'), nNba = count('nba'), nKids = count('kids');
-  // Accesos a liga dentro de la baldosa grande (solo PC): 26/27 filtrada por liga
-  const ligas = [['laliga', 'LaLiga'], ['premier', 'Premier'], ['seriea', 'Serie A'], ['bundesliga', 'Bundesliga'], ['ligue1', 'Ligue 1']]
-    .filter(([c]) => allProducts.some(p => p.img && inCategory(p, 'nuevatemporada') && inLeague(p, c)));
   // Baldosas de icono (CAT_ICONS): mujer, chándals, chaquetas, selecciones
   const icoTile = (cat, tint, es, en, mEs, mEn) => `
       <button type="button" class="md-tile" data-cat="${cat}" style="--tint:${tint}">
@@ -10024,7 +10005,6 @@ function mdRenderCols() {
         <div class="md-big-copy"><span class="k">${mdT('Nueva', 'New')}</span>
           <div class="t">${mdT('Temporada', 'Season')}<br>26/27</div>
           <div class="m">${mdN(nNew)} ${mdT('modelos de todas las ligas', 'kits from every league')}</div></div>
-        ${ligas.length > 1 ? `<div class="md-lpills">${ligas.map(([c, n]) => `<button type="button" data-liga="${c}">${n}</button>`).join('')}</div>` : ''}
         <img class="s" src="${heroImg('Real Madrid')}" alt="" style="right:120px;bottom:-30px;height:78%;transform:rotate(-8deg)">
         <img class="s" src="${heroImg('Barcelona')}" alt="" style="right:-10px;bottom:-40px;height:82%;transform:rotate(7deg)">
       </div>
@@ -10050,7 +10030,6 @@ function mdRenderCols() {
       ${icoTile('selecciones', '#ffd60a', 'Selecciones', 'National teams', 'de todo el mundo', 'from everywhere')}
     </div>`;
   box.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => setCategory(b.dataset.cat));
-  box.querySelectorAll('[data-liga]').forEach(b => b.onclick = () => mdGo('nuevatemporada', { liga: [b.dataset.liga] }));
 }
 
 // Camisetas legendarias: solo salen las que tienen una retro de verdad en el catálogo
