@@ -1339,7 +1339,7 @@
     .lh-team.on .lh-crest { box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), 0 0 0 2px #080808, 0 0 0 4px var(--lh-ring, #fff); }
     .lh-rail { position: relative; }
     .lh-ring { position: absolute; left: 0; top: 0; width: 56px; height: 56px; border-radius: 50%; pointer-events: none; z-index: 2;
-      box-shadow: 0 0 0 2px #080808, 0 0 0 4px var(--lh-ring, #fff); transition: transform .5s cubic-bezier(.34,1.4,.5,1); will-change: transform; }
+      box-shadow: 0 0 0 2px #080808, 0 0 0 4px var(--lh-ring, #fff); transition: transform .62s cubic-bezier(.22,1,.36,1), opacity .62s ease; will-change: transform, opacity; }
     html.md-on .lh-rail.has-ring .lh-team.on .lh-crest { box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
     @media (prefers-reduced-motion: reduce) { .lh-ring { transition: none; } }
     .lh-arrow {
@@ -9784,8 +9784,10 @@ function renderLeagueHub() {
       if (old && old.cat === activeCat && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         ringEl.style.transition = 'none';
         ringEl.style.transform = `translate(${old.x}px,${old.y}px)`;
+        ringEl.style.opacity = '.3';
         void ringEl.offsetWidth;
         ringEl.style.transition = '';
+        ringEl.style.opacity = '';
       }
       ringEl.style.transform = `translate(${nx}px,${ny}px)`;
       window.mdRingPrev = { cat: activeCat, x: nx, y: ny };
