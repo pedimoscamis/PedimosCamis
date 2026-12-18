@@ -62091,7 +62091,7 @@
     "nameEn": "Retro 2010 New York Red Bulls Home Jersey S-XXL",
     "cats": [
       "retro",
-      "nba"
+      "otros"
     ],
     "type": "retro",
     "priceUsd": 13,
@@ -80011,7 +80011,7 @@
     "nameEs": "2025/26 FC Shakhtar Donetsk Home Jersey S-XXL",
     "nameEn": "2025/26 FC Shakhtar Donetsk Home Jersey S-XXL",
     "cats": [
-      "nba"
+      "otros"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -108125,7 +108125,7 @@
     "nameEs": "25/26 Saklzbury Red Bulls Away Jersey  S-XXL",
     "nameEn": "25/26 Saklzbury Red Bulls Away Jersey  S-XXL",
     "cats": [
-      "nba"
+      "otros"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -171111,7 +171111,7 @@
     "nameEs": "Japan 2024/25 Sunset Version Jersey Player Version",
     "nameEn": "Japan 2024/25 Sunset Version Jersey Player Version",
     "cats": [
-      "nba"
+      "otros"
     ],
     "type": "normal",
     "priceUsd": 8,
@@ -180409,8 +180409,8 @@
     "nameEs": "New York Red Bulls 2024/25 Away Kids Kit",
     "nameEn": "New York Red Bulls 2024/25 Away Kids Kit",
     "cats": [
-      "nba",
-      "kids"
+      "kids",
+      "otros"
     ],
     "type": "normal",
     "priceUsd": 8,

@@ -4289,7 +4289,8 @@
     html.md-on .md-stage #vt-beam, html.md-on .md-stage #vt-glow, html.md-on .md-stage .vt-arrow,
     html.md-on .md-stage #vt-progress { display: none; }
     html.md-on .md-stage #vt-floor { bottom: 2px; width: 260px; height: 22px; background: radial-gradient(closest-side, rgba(0,0,0,.75), transparent); filter: blur(6px); }
-    html.md-on .md-stage .vt-card { width: min(400px, 78%); transition: transform .5s var(--md-eio), opacity .3s var(--md-eo); }
+    /* Sin ruleta: las camisetas no se desplazan ni giran entre sí, solo funden */
+    html.md-on .md-stage .vt-card { width: min(400px, 78%); transform: translate(-50%, -50%); transition: opacity .3s var(--md-eo); }
     html.md-on .md-stage .vt-card:not(.active) { opacity: 0; pointer-events: none; }
     html.md-on .md-stage .vt-card.active .vt-par { animation: none; }
     /* El escenario sale de #vestuario: el giro se apoya en #md-hero.flipped */
