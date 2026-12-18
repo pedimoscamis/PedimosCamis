@@ -4765,6 +4765,17 @@
       html.md-on.nav-v2.md-search-open #cat-bar { opacity: 0; pointer-events: none; }
       html.md-on.nav-v2 #cat-bar { transition: opacity .15s ease; }
     }
+
+    /* Cambio de equipo: fundido suave de la página (View Transitions) */
+    html.md-on::view-transition-old(root) { animation: md-vt-out .26s cubic-bezier(.4,0,1,1) both; }
+    html.md-on::view-transition-new(root) { animation: md-vt-in .42s cubic-bezier(.16,1,.3,1) both; }
+    @keyframes md-vt-out { to { opacity: 0; } }
+    /* La cabecera no se mueve durante el fundido */
+    html.md-on #sticky-wrapper { view-transition-name: md-head; }
+    html.md-on::view-transition-group(md-head) { animation: none; }
+    html.md-on::view-transition-old(md-head) { display: none; }
+    html.md-on::view-transition-new(md-head) { animation: none; }
+    @keyframes md-vt-in { from { opacity: 0; transform: translateY(10px); } }
     /* ═══ /MATCHDAY ═══ */
   </style>
 </head>
@@ -7261,21 +7272,35 @@ function vtRestartTimer() {
     const root = document.getElementById('vestuario');
     // Sin avanzar si el usuario está mirando/escribiendo o el hero no se ve
     if (vt.hover || vt.flipped || document.hidden || !root || root.offsetParent === null) return;
-    vtGoTo(vt.active + 1);
+    vtNext();
   }, VT_INTERVAL_MS);
 }
 
-function vtGoTo(idx) {
+function vtGoTo(idx, dir) {
   const n = VESTUARIO_DATA.length;
   const next = ((idx % n) + n) % n;
   if (next === vt.active) return;
+  const prev = vt.active;
+  if (typeof MATCHDAY_V !== 'undefined' && MATCHDAY_V && !dir) {
+    const ids = mdHeroIdx();
+    dir = ids.indexOf(next) >= ids.indexOf(prev) ? 1 : -1;
+  }
   vt.active  = next;
   vt.flipped = false;
   vtRender();
+  window.mdHeroSwap?.(prev, next, dir || 1); // MATCHDAY
   vtRestartTimer(); // el auto-avance nunca se desactiva tras una navegación manual
 }
-function vtNext() { vtGoTo(vt.active + 1); }
-function vtPrev() { vtGoTo(vt.active - 1); }
+/** Paso adelante/atrás; con Matchday solo recorre las camisetas del hero. */
+function vtStep(d) {
+  if (typeof MATCHDAY_V !== 'undefined' && MATCHDAY_V) {
+    const ids = mdHeroIdx(), i = ids.indexOf(vt.active);
+    if (ids.length) return vtGoTo(ids[(((i < 0 ? 0 : i + d)) % ids.length + ids.length) % ids.length], d);
+  }
+  vtGoTo(vt.active + d, d);
+}
+function vtNext() { vtStep(1); }
+function vtPrev() { vtStep(-1); }
 
 /** Abre la ficha; si la camiseta está girada con nombre/dorsal, los pasa al modal. */
 function vtOpenProduct() {
@@ -9555,6 +9580,7 @@ function applyTeamTheme() {
 }
 
 function filterToTeam(cat, teamName) {
+  if (window.mdSmooth?.(() => filterToTeam(cat, teamName))) return; // MATCHDAY: cambio de equipo con fundido
   try { localStorage.setItem(FAV_TEAM_KEY, teamName); } catch (e) {}
   markFavTeamChip(teamName);
   activeCat    = cat;
@@ -9724,6 +9750,7 @@ function renderLeagueHub() {
 }
 
 function leagueHubPick(team) {
+  if (window.mdSmooth?.(() => leagueHubPick(team))) return; // MATCHDAY: cambio de equipo con fundido
   const was = [...activeFilters.teams];
   activeFilters.teams.clear();
   if (team && !(was.length === 1 && was[0] === team)) {
@@ -9860,7 +9887,10 @@ function mdPromoText() {
 }
 
 // ── Hero: reutiliza el Vestuario (fotos recortadas, giro, nombre y dorsal) ────
-const MD_HERO_TEAMS = ['Real Madrid', 'Barcelona', 'Atlético Madrid', 'Bayern Munich', 'Juventus', 'Arsenal'];
+// Camisetas del hero (Alfonso 18/12): sin Bayern, con España. Por productId porque España tiene dos.
+// Deslizar, flechas y auto-avance solo pasan por estas.
+const MD_HERO_IDS = ['231561209', '249539957', '251838618', '257707363', '235297734', '249544896'];
+const mdHeroIdx = () => MD_HERO_IDS.map(id => VESTUARIO_DATA.findIndex(it => it.productId === id)).filter(i => i >= 0);
 function mdInitHero() {
   const fields = document.getElementById('md-fields');
   const stage  = document.getElementById('md-stage');
@@ -9880,9 +9910,8 @@ function mdInitHero() {
     `<button type="button" role="radio" data-s="0">${mdT('Delante', 'Front')}</button><button type="button" role="radio" data-s="1">${mdT('Con tu nombre', 'With your name')}</button>`);
   side.querySelectorAll('button').forEach(b => b.onclick = () => { if (+b.dataset.s !== +vt.flipped) vtToggleFlip(); });
   const teams = document.getElementById('md-hero-teams');
-  teams.innerHTML = MD_HERO_TEAMS.map(tm => {
-    const idx = VESTUARIO_DATA.findIndex(it => it.teamKey === tm);
-    if (idx < 0) return '';
+  teams.innerHTML = mdHeroIdx().map(idx => {
+    const tm = VESTUARIO_DATA[idx].teamKey;
     return `<button type="button" class="md-press" role="radio" data-i="${idx}" aria-label="${escHtml(tm)}" style="--c:${VESTUARIO_DATA[idx].color}"><img src="${mdCrest(tm)}" alt=""></button>`;
   }).join('');
   teams.querySelectorAll('button').forEach(b => b.onclick = () => vtGoTo(+b.dataset.i));
@@ -9891,10 +9920,42 @@ function mdInitHero() {
     filterToTeam(TEAM_THEMES[it.teamKey] ? TEAM_THEMES[it.teamKey][3] : 'all', it.teamKey);
   };
   // El hero de Matchday empieza en un equipo con espalda (Real Madrid si no hay favorito)
-  if (!VESTUARIO_DATA[vt.active].back || VESTUARIO_DATA[vt.active].teamKey === 'España') {
+  if (!mdHeroIdx().includes(vt.active) || !VESTUARIO_DATA[vt.active].back || VESTUARIO_DATA[vt.active].teamKey === 'España') {
     const rm = VESTUARIO_DATA.findIndex(it => it.teamKey === 'Real Madrid');
-    if (rm >= 0) vtGoTo(rm);
+    if (rm >= 0) { mdHeroQuiet = true; vtGoTo(rm); mdHeroQuiet = false; }
   }
+  mdHeroEnter();
+}
+
+// Movimiento del hero (sin ruleta): la camiseta entra subiendo al cargar y, al cambiar,
+// la que se va sale hacia el lado del gesto y la nueva entra desde el otro con un muelle.
+let mdHeroQuiet = false;
+const mdHeroCard = (i) => document.querySelector(`#md-stage .vt-card[data-index="${i}"]`);
+const mdHeroCalm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || !document.body.animate;
+function mdHeroEnter() {
+  const card = mdHeroCard(vt.active);
+  if (!card || mdHeroCalm()) return;
+  const img = card.querySelector('img');
+  const go = () => card.animate([
+    { opacity: 0, transform: 'translate(-50%, -50%) translateY(56px) scale(.9)' },
+    { opacity: 1, transform: 'translate(-50%, -50%)' }
+  ], { duration: 900, delay: 120, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+  if (img && !img.complete && img.decode) img.decode().then(go, go); else go();
+}
+function mdHeroSwap(from, to, dir) {
+  if (mdHeroQuiet || mdHeroCalm()) return;
+  const out = mdHeroCard(from), inn = mdHeroCard(to);
+  const d = dir > 0 ? 1 : -1;
+  // Deslizar varias veces seguidas: se cortan los movimientos anteriores para que no se acumulen
+  document.querySelectorAll('#md-stage .vt-card').forEach(c => c.getAnimations().forEach(a => a.cancel()));
+  out?.animate([
+    { opacity: 1, transform: 'translate(-50%, -50%)' },
+    { opacity: 0, transform: `translate(-50%, -50%) translateX(${-d * 22}%) scale(.92) rotate(${-d * 4}deg)` }
+  ], { duration: 340, easing: 'cubic-bezier(.4,0,1,1)' });
+  inn?.animate([
+    { opacity: 0, transform: `translate(-50%, -50%) translateX(${d * 26}%) scale(.94) rotate(${d * 5}deg)` },
+    { opacity: 1, transform: 'translate(-50%, -50%)' }
+  ], { duration: 620, delay: 90, easing: 'cubic-bezier(.34,1.25,.5,1)', fill: 'backwards' });
 }
 
 function mdHeroSync() {
@@ -10254,6 +10315,18 @@ function mdOdo(el, value) {
 function mdPulse(el) {
   if (!el) return;
   el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse');
+}
+// Cambio de equipo suave en cualquier selector (escudos de portada, equipos de liga…):
+// la página funde de un equipo a otro con View Transitions; sin soporte, cambio directo.
+let mdSmoothing = false;
+function mdSmooth(fn) {
+  if (mdSmoothing || !MATCHDAY_V || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+  mdSmoothing = true;
+  try {
+    const vtx = document.startViewTransition(() => { try { fn(); } finally { mdSmoothing = false; } });
+    vtx.finished.catch(() => {});
+  } catch (e) { mdSmoothing = false; return false; }
+  return true;
 }
 let mdBagQty = null, mdFlyPending = false;
 // La camiseta vuela de la ficha a la bolsa de abajo; la cifra sube cuando llega
