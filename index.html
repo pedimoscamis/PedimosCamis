@@ -4292,7 +4292,7 @@
     /* Escenario propio (mdShirt*): las .vt-card del Vestuario no se pintan en Matchday */
     html.md-on .md-stage .vt-card { visibility: hidden; pointer-events: none; }
     .md-shirts { position: absolute; inset: 0; perspective: 1400px; }
-    .md-shirt { position: absolute; left: 50%; top: 50%; width: min(400px, 78%); aspect-ratio: 5 / 6; transform: translate(-50%, -50%);
+    .md-shirt { position: absolute; left: 50%; top: 50%; width: min(400px, 78%); aspect-ratio: 5 / 6; transform: translate(-50%, -50%); will-change: transform, opacity;
       cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
     .md-turn { position: absolute; inset: 0; }
     .md-face { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
@@ -9932,6 +9932,8 @@ function mdInitHero() {
 var sh = { box: null, cur: null, out: null, idx: -1, flipped: false, dir: 1 }; // var: vtGoTo lo consulta con typeof
 const mdShirtCalm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || !document.body.animate;
 const MD_SHIRT_HOME = 'translate(-50%, -50%)';
+// Un solo movimiento para todos los cambios (deslizar, escudos, flechas, auto): misma duración y curva
+const MD_SWAP = { ms: 460, ease: 'cubic-bezier(.22,1,.36,1)', dx: 14 };
 function mdShirtEl(idx) {
   const it = VESTUARIO_DATA[idx];
   const el = document.createElement('div');
@@ -9967,6 +9969,13 @@ function mdShirtInit() {
   sh.cur.classList.toggle('show-back', vt.flipped);
   sh.box.appendChild(sh.cur);
   vtRenderPrint();
+  // Fotos de las 6 camisetas decodificadas de antemano: el primer cambio a cada una no da tirón
+  setTimeout(() => mdHeroIdx().forEach(i => {
+    const it = VESTUARIO_DATA[i];
+    [it.productId, it.back ? it.productId + '_back' : null].filter(Boolean).forEach(f => {
+      const im = new Image(); im.src = `img/hero/${f}.webp?v=${HERO_IMG_V}`; im.decode?.().catch(() => {});
+    });
+  }), 1200);
   if (mdShirtCalm()) return;
   // Entrada al cargar: solo si esa camiseta sigue siendo la de delante cuando su foto está lista
   const el = sh.cur, img = el.querySelector('img');
@@ -10003,16 +10012,16 @@ function mdShirtSwap() {
       mdFreeze(old);
       old.style.pointerEvents = 'none';
       sh.out = old;
-      const a = old.animate([{ opacity: 0, transform: `${MD_SHIRT_HOME} translateX(${-d * 18}%) scale(.94)` }],
-        { duration: 240, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' });
+      const a = old.animate([{ opacity: 0, transform: `${MD_SHIRT_HOME} translateX(${-d * MD_SWAP.dx}%) scale(.96)` }],
+        { duration: MD_SWAP.ms, easing: MD_SWAP.ease, fill: 'forwards' });
       const bye = () => { old.remove(); if (sh.out === old) sh.out = null; };
-      a.onfinish = bye; setTimeout(bye, 400); // red de seguridad: nunca se queda colgada
+      a.onfinish = bye; setTimeout(bye, MD_SWAP.ms + 200); // red de seguridad: nunca se queda colgada
     }
   }
   if (!calm) sh.cur.animate([
-    { opacity: 0, transform: `${MD_SHIRT_HOME} translateX(${d * 22}%) scale(.94)` },
+    { opacity: 0, transform: `${MD_SHIRT_HOME} translateX(${d * MD_SWAP.dx}%) scale(.96)` },
     { opacity: 1, transform: MD_SHIRT_HOME }
-  ], { duration: 560, delay: 60, easing: 'cubic-bezier(.34,1.2,.5,1)', fill: 'backwards' });
+  ], { duration: MD_SWAP.ms, easing: MD_SWAP.ease });
 }
 function mdShirtTurn() {
   const el = sh.cur, turn = el.querySelector('.md-turn'), to = vt.flipped;
