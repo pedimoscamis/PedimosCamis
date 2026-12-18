@@ -1337,6 +1337,11 @@
     }
     .lh-team.on { color: #fff; font-weight: 700; }
     .lh-team.on .lh-crest { box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), 0 0 0 2px #080808, 0 0 0 4px var(--lh-ring, #fff); }
+    .lh-rail { position: relative; }
+    .lh-ring { position: absolute; left: 0; top: 0; width: 56px; height: 56px; border-radius: 50%; pointer-events: none; z-index: 2;
+      box-shadow: 0 0 0 2px #080808, 0 0 0 4px var(--lh-ring, #fff); transition: transform .5s cubic-bezier(.34,1.4,.5,1); will-change: transform; }
+    html.md-on .lh-rail.has-ring .lh-team.on .lh-crest { box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+    @media (prefers-reduced-motion: reduce) { .lh-ring { transition: none; } }
     .lh-arrow {
       display: none; position: absolute; top: 22px; z-index: 2;
       width: 34px; height: 34px; border-radius: 50%; border: 0; cursor: pointer;
@@ -4787,21 +4792,6 @@
     @media (prefers-reduced-motion: reduce) { .md-tile, .md-tile > img { animation: none !important; } }
 
     /* Cambio de equipo dentro de la categoría: rejilla y banner entran en cascada */
-    @keyframes md-card-in { from { opacity: 0; transform: translateY(14px); } }
-    html.md-on #grid.md-regrid > * { animation: md-card-in .5s var(--md-eo) both; animation-delay: 420ms; }
-    html.md-on #grid.md-regrid > :nth-child(1)  { animation-delay: 0ms; }
-    html.md-on #grid.md-regrid > :nth-child(2)  { animation-delay: 40ms; }
-    html.md-on #grid.md-regrid > :nth-child(3)  { animation-delay: 80ms; }
-    html.md-on #grid.md-regrid > :nth-child(4)  { animation-delay: 120ms; }
-    html.md-on #grid.md-regrid > :nth-child(5)  { animation-delay: 160ms; }
-    html.md-on #grid.md-regrid > :nth-child(6)  { animation-delay: 200ms; }
-    html.md-on #grid.md-regrid > :nth-child(7)  { animation-delay: 240ms; }
-    html.md-on #grid.md-regrid > :nth-child(8)  { animation-delay: 280ms; }
-    html.md-on #grid.md-regrid > :nth-child(9)  { animation-delay: 320ms; }
-    html.md-on #grid.md-regrid > :nth-child(10) { animation-delay: 360ms; }
-    html.md-on #grid.md-regrid > :nth-child(11) { animation-delay: 390ms; }
-    html.md-on #team-banner.md-regrid, html.md-on #league-hub.md-regrid { animation: md-card-in .5s var(--md-eo) both; }
-    @media (prefers-reduced-motion: reduce) { html.md-on .md-regrid, html.md-on .md-regrid > * { animation: none !important; } }
 
     /* Fondo de equipo/liga sin cortes: las barras de arriba dejan de ser bandas oscuras con borde.
        El cristal oscuro va en un ::before que se desvanece por abajo, y las líneas de separación desaparecen. */
@@ -9635,7 +9625,6 @@ function filterToTeam(cat, teamName) {
   // deja el banner del equipo visible justo bajo la barra fija (scrollIntoView
   // sobre #main lo dejaba tapado por ella en escritorio).
   window.scrollTo({ top: 0, behavior: 'smooth' });
-  window.mdRegrid?.(); // MATCHDAY
 }
 
 // ─── Fondo de página por equipo / liga ─────────────────────────────────────
@@ -9783,6 +9772,25 @@ function renderLeagueHub() {
   next.onclick = () => page(1);
   rail.addEventListener('scroll', syncArrows, { passive: true });
   rail.scrollLeft = prevScroll;
+  // Aro deslizante: se desplaza desde el equipo anterior al nuevo
+  if (typeof MATCHDAY_V !== 'undefined' && MATCHDAY_V) {
+    const onBtn = rail.querySelector('.lh-team.on .lh-crest');
+    if (onBtn) {
+      const ringEl = document.createElement('span'); ringEl.className = 'lh-ring';
+      const rr = rail.getBoundingClientRect(), cr = onBtn.getBoundingClientRect();
+      const nx = cr.left - rr.left + rail.scrollLeft, ny = cr.top - rr.top + rail.scrollTop;
+      const old = window.mdRingPrev;
+      rail.appendChild(ringEl); rail.classList.add('has-ring');
+      if (old && old.cat === activeCat && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        ringEl.style.transition = 'none';
+        ringEl.style.transform = `translate(${old.x}px,${old.y}px)`;
+        void ringEl.offsetWidth;
+        ringEl.style.transition = '';
+      }
+      ringEl.style.transform = `translate(${nx}px,${ny}px)`;
+      window.mdRingPrev = { cat: activeCat, x: nx, y: ny };
+    }
+  }
   // Que el equipo elegido quede a la vista dentro del carril
   const on = rail.querySelector('.lh-team.on');
   if (on && on.dataset.team) {
@@ -9806,7 +9814,6 @@ function leagueHubPick(team) {
   }
   buildFilterBar();
   renderAll();
-  window.mdRegrid?.(); // MATCHDAY
   // Si la tarjeta quedó por encima de la pantalla, volver a ella
   const hub = document.getElementById('league-hub');
   const sticky = document.getElementById('sticky-wrapper');
@@ -10436,16 +10443,6 @@ function mdOdo(el, value) {
 function mdPulse(el) {
   if (!el) return;
   el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse');
-}
-// Cambio de equipo dentro de una categoría: la rejilla y el banner entran en cascada (se llama tras renderAll)
-function mdRegrid() {
-  if (!MATCHDAY_V || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  ['grid', 'team-banner', 'league-hub'].forEach(id => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.classList.remove('md-regrid'); void el.offsetWidth; el.classList.add('md-regrid');
-    setTimeout(() => el.classList.remove('md-regrid'), 1100);
-  });
 }
 let mdBagQty = null, mdFlyPending = false;
 // La camiseta vuela de la ficha a la bolsa de abajo; la cifra sube cuando llega
