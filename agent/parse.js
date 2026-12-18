@@ -111,6 +111,10 @@ function detectSizes(name, isKids) {
 
 // ─── Atributos por palabras clave ────────────────────────────────────────────
 const NON_JERSEY_RE = /\b(windbreaker|windbraker|wind\s*breaker|jackets?|tracksuits?|track\s+suits?|shorts?|pants|trousers|hoodies?|sweatshirts?|sweaters?|vests?|polos?|socks?|caps?|hats?|scarf|bags?|backpacks?|bottoms?|raincoat|coats?|singlets?|tank\s+tops?|basketball|nba|nfl|mlb|f1|formula|umbrella|training|trainng|traing|warm[\s-]*up|coach|sweat|fleece|anthem|presentation|leaked|swingman|round\s+neck|v[\s-]*neck|city\s+edition|icon\s+edition|statement\s+edition|association\s+edition)\b/i;
+// Moda/ropa urbana que el proveedor mezcla con las camisetas: nunca entra al catálogo.
+const NON_SPORT_RE = /\b(palm\s*ang\w*|palm\s+(we|bra|npan|lec)\b|ami\s*(paris|\d)|off[\s-]*white\s+(hoodie|sweat\w*|t-?shirt|tee)|stone\s+island\s+(hoodie|jacket)|size\s+table|belt|sports?\s+shoes|football\s+boots|pure\s+cotton)\b/i;
+// Códigos de catálogo de ropa de calle: "WMN-725 #", "FH-8207", "7CM-3818 #", "2041 S-XL"
+const NON_SPORT_CODE_RE = /^\s*(?:[A-Z]{2,4}-\d{2,5}\b|\d{3,5}\s*#?\s*(?:size|s-)|(?:nike|adidas)\s*#\d)/i;
 const BABY_RE = /\bbaby\b|\b9\s*[-–]\s*12\b/i;
 const CROP_RE = /\bcrop\b/i;
 const PREMATCH_RE = /\bpre[\s-]*match\b/i;
@@ -163,6 +167,9 @@ function parseTitle(title, cfg = {}) {
     longSleeve: false, player: false, goalkeeper: false, special: false, specialTag: '',
     variant: null, residual: [],
   };
+
+  // 0) Moda y ropa no deportiva (Palm Angels, AMI, códigos tipo "ABC-1234#"…) fuera, aunque lleve talla
+  if (NON_SPORT_RE.test(raw) || NON_SPORT_CODE_RE.test(raw)) { t.reason = 'no-deportiva'; return t; }
 
   // 1) No-camisetas fuera (chaquetas, shorts, entrenamiento, baloncesto…)
   if (NON_JERSEY_RE.test(raw)) { t.reason = 'no-camiseta'; return t; }
