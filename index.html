@@ -4292,8 +4292,16 @@
     /* Escenario propio (mdShirt*): las .vt-card del Vestuario no se pintan en Matchday */
     html.md-on .md-stage .vt-card { visibility: hidden; pointer-events: none; }
     .md-shirts { position: absolute; inset: 0; perspective: 1400px; }
-    .md-shirt { position: absolute; left: 50%; top: 50%; width: min(400px, 78%); aspect-ratio: 5 / 6; transform: translate(-50%, -50%); will-change: transform, opacity;
+    .md-shirt { position: absolute; left: 50%; top: 50%; width: min(400px, 78%); aspect-ratio: 5 / 6; will-change: transform, opacity;
+      /* mismas tres funciones en todos los estados: la interpolación es idéntica en cualquier navegador */
+      transform: translate(-50%, -50%) translate(0%, 0%) scale(1); opacity: 1;
+      transition: opacity .46s cubic-bezier(.22,1,.36,1), transform .46s cubic-bezier(.22,1,.36,1);
       cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
+    .md-shirt.at-r { opacity: 0; transform: translate(-50%, -50%) translate(14%, 0%) scale(.96); }
+    .md-shirt.at-l { opacity: 0; transform: translate(-50%, -50%) translate(-14%, 0%) scale(.96); }
+    .md-shirt.rise { opacity: 0; transform: translate(-50%, -50%) translate(0%, 56px) scale(.9); }
+    .md-shirt.slow { transition-duration: .9s; transition-timing-function: cubic-bezier(.16,1,.3,1); }
+    .md-shirt.fast { transition-duration: .14s; }
     .md-turn { position: absolute; inset: 0; }
     .md-face { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
     .md-shirt .md-back, .md-shirt.show-back .md-front { display: none; }
@@ -4431,7 +4439,7 @@
     .md-btn.md-go { height: 50px; }
 
     /* 10 · Comprar aquí. Sin sustos. */
-    .md-why { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 12px; margin-top: 32px; }
+    .md-why { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-top: 32px; }
     .md-why > div { display: flex; flex-direction: column; gap: 14px; padding: 26px 22px; border-radius: 24px; background: var(--md-s2); }
     .md-why svg { width: 28px; height: 28px; color: var(--md-link); }
     .md-why b { font: 600 16px/1.3 var(--md-ui); color: #f5f5f5; }
@@ -4523,7 +4531,7 @@
     html.md-loading #md-home .md-sec:empty { position: relative; min-height: var(--skh, 560px); box-sizing: content-box; }
     html.md-loading #md-home .md-sec:empty::before { content: ''; position: absolute; top: 96px; left: 40px; width: min(520px, 60%); height: 58px; }
     html.md-loading #md-home .md-sec:empty::after { content: ''; position: absolute; top: 190px; left: 40px; right: 40px; bottom: 24px; border-radius: 28px; }
-    #md-crests { --skh: 406px; } #md-cols { --skh: 894px; } #md-time { --skh: 716px; } #md-find { --skh: 241px; } #md-why { --skh: 259px; }
+    #md-crests { --skh: 406px; } #md-cols { --skh: 894px; } #md-time { --skh: 716px; } #md-find { --skh: 241px; } #md-why { --skh: 359px; }
     /* Al llegar, el contenido y las fotos se funden (200 ms) en lugar de aparecer de golpe */
     @keyframes md-fade { from { opacity: 0; } }
     html.md-on:not(.md-loading) #md-home .md-sec > *, html.md-on:not(.md-loading) .md-wall > * { animation: md-fade .2s var(--md-eo) both; }
@@ -4544,7 +4552,7 @@
     @starting-style { html.md-on #md-bag.on { opacity: 0; translate: 0 16px; } }
 
     @media (max-width: 760px) {
-      #md-crests { --skh: 768px; } #md-cols { --skh: 1311px; } #md-time { --skh: 990px; } #md-find { --skh: 387px; } #md-why { --skh: 705px; }
+      #md-crests { --skh: 768px; } #md-cols { --skh: 1311px; } #md-time { --skh: 990px; } #md-find { --skh: 387px; } #md-why { --skh: 603px; }
       html.md-loading #md-home .md-sec:empty::before { left: 20px; height: 40px; }
       html.md-loading #md-home .md-sec:empty::after { left: 20px; right: 20px; top: 160px; }
       html.md-loading #md-lead:empty { height: 81px; }
@@ -4772,6 +4780,23 @@
     html.md-on::view-transition-old(md-head) { display: none; }
     html.md-on::view-transition-new(md-head) { animation: none; }
     @keyframes md-vt-in { from { opacity: 0; transform: translateY(10px); } }
+
+    /* Brillo al hacer scroll en «¿Qué pedimos?» (táctil): cada baldosa se enciende con su color al pasar por el centro */
+    @supports (animation-timeline: view()) {
+      @keyframes md-tile-lit {
+        0%, 100% { background: #121212; }
+        50% { background: color-mix(in srgb, var(--tint) 16%, #121212); }
+      }
+      @keyframes md-tile-img-lit {
+        0%, 100% { filter: brightness(.78) saturate(.75) drop-shadow(0 20px 24px rgba(0,0,0,.5)); }
+        50% { filter: brightness(1.04) saturate(1.05) drop-shadow(0 20px 24px rgba(0,0,0,.5)); }
+      }
+      @media (hover: none) {
+        .md-tile { animation: md-tile-lit linear both; animation-timeline: view(); animation-range: cover 20% cover 80%; }
+        .md-tile > img { animation: md-tile-img-lit linear both; animation-timeline: view(); animation-range: cover 20% cover 80%; }
+      }
+    }
+    @media (prefers-reduced-motion: reduce) { .md-tile, .md-tile > img { animation: none !important; } }
     /* ═══ /MATCHDAY ═══ */
   </style>
 </head>
@@ -9798,12 +9823,15 @@ let mdReady = false;
 const md = { lg: '', yi: -1, tf: '', ft: 0, era: 0, who: 0, legs: null };
 
 // Escudo de un equipo: el incrustado de siempre si existe (carga al instante), si no el del CDN
+// Escudo de un equipo: SIEMPRE el webp de img.pedimoscamis.com (el mismo que ya se ve bien en «Tu escudo»
+// al filtrar por liga). Antes los equipos principales tomaban la miniatura incrustada de 48 px de los chips
+// de la portada antigua, que se veía pixelada al ampliarla; solo queda de reserva si el equipo no tiene logo.
 function mdCrest(team) {
+  if (TEAM_THEMES[team]) return `${TEAM_LOGO_BASE}${TEAM_THEMES[team][2]}.webp`;
   const chip = [...document.querySelectorAll('#hero-teams-row .hero-team-chip')]
     .find(c => (c.getAttribute('onclick') || '').includes(`'${team}')`));
   const m = chip && (chip.getAttribute('style') || '').match(/url\('([^']+)'\)/);
-  if (m) return m[1];
-  return TEAM_THEMES[team] ? `${TEAM_LOGO_BASE}${TEAM_THEMES[team][2]}.webp` : '';
+  return m ? m[1] : '';
 }
 function mdTeamCount(team) {
   const th = TEAM_THEMES[team];
@@ -9925,15 +9953,15 @@ function mdInitHero() {
 
 // ── Escenario del hero, hecho de cero (18/12) ──────────────────────────────
 // Fuente de verdad: vt.active y vt.flipped. En pantalla hay UNA camiseta (sh.cur) y, como mucho
-// durante un cambio, la que se va (sh.out). Las camisetas ocultas no existen: se quitan del DOM,
+// durante un cambio, la que se va (sh.outs). Las camisetas ocultas no existen: se quitan del DOM,
 // no se esconden con opacidad (Safari del iPhone seguía pintando capas 3D con opacidad 0).
 // Todo es plano: el giro para ver la espalda es un rotateY de un solo elemento que cambia de cara
 // a mitad de vuelta, sin preserve-3d.
-var sh = { box: null, cur: null, out: null, idx: -1, flipped: false, dir: 1 }; // var: vtGoTo lo consulta con typeof
+var sh = { box: null, cur: null, outs: [], idx: -1, flipped: false, dir: 1 }; // var: vtGoTo lo consulta con typeof
 const mdShirtCalm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || !document.body.animate;
-const MD_SHIRT_HOME = 'translate(-50%, -50%)';
-// Un solo movimiento para todos los cambios (deslizar, escudos, flechas, auto): misma duración y curva
-const MD_SWAP = { ms: 460, ease: 'cubic-bezier(.22,1,.36,1)', dx: 14 };
+// Cambio de camiseta con TRANSICIONES CSS dirigidas por clases (no WAAPI): Safari de iPhone
+// trata igual cada cambio y reencamina solo si llega otro a medias. Duración/curva: .md-shirt en CSS.
+const MD_SWAP_MS = 460;
 function mdShirtEl(idx) {
   const it = VESTUARIO_DATA[idx];
   const el = document.createElement('div');
@@ -9954,9 +9982,19 @@ function mdShirtEl(idx) {
   });
   return el;
 }
-/** Corta cualquier movimiento dejando el elemento donde se ve ahora mismo. */
-function mdFreeze(el) {
-  el.getAnimations({ subtree: true }).forEach(a => { try { a.commitStyles(); } catch (e) {} a.cancel(); });
+/** Pone la camiseta en su estado de partida, la inserta y, tras fijar ese estado, la suelta hacia su sitio. */
+function mdShirtIn(el, startCls) {
+  el.classList.add(...startCls.split(' '));
+  sh.box.appendChild(el);
+  void el.offsetWidth; // fija el estado de partida (sin destello del final)
+  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove(...startCls.split(' '))));
+}
+function mdShirtOut(el, leaveCls) {
+  el.style.pointerEvents = 'none';
+  el.classList.remove('slow');
+  el.classList.add(leaveCls);
+  const bye = () => { el.remove(); sh.outs = sh.outs.filter(x => x !== el); };
+  setTimeout(bye, MD_SWAP_MS + 120);
 }
 function mdShirtInit() {
   const stage = document.getElementById('vt-stage');
@@ -9967,27 +10005,20 @@ function mdShirtInit() {
   sh.idx = vt.active; sh.flipped = vt.flipped;
   sh.cur = mdShirtEl(vt.active);
   sh.cur.classList.toggle('show-back', vt.flipped);
-  sh.box.appendChild(sh.cur);
   vtRenderPrint();
-  // Fotos de las 6 camisetas decodificadas de antemano: el primer cambio a cada una no da tirón
+  // Fotos de las 6 camisetas decodificadas de antemano
   setTimeout(() => mdHeroIdx().forEach(i => {
     const it = VESTUARIO_DATA[i];
     [it.productId, it.back ? it.productId + '_back' : null].filter(Boolean).forEach(f => {
       const im = new Image(); im.src = `img/hero/${f}.webp?v=${HERO_IMG_V}`; im.decode?.().catch(() => {});
     });
   }), 1200);
-  if (mdShirtCalm()) return;
-  // Entrada al cargar: solo si esa camiseta sigue siendo la de delante cuando su foto está lista
+  if (mdShirtCalm()) { sh.box.appendChild(sh.cur); return; }
+  // Entrada al cargar: sube desde abajo cuando su foto está lista
   const el = sh.cur, img = el.querySelector('img');
-  el.style.opacity = '0';
-  const go = () => {
-    el.style.opacity = '';
-    if (el !== sh.cur) return;
-    el.animate([
-      { opacity: 0, transform: `${MD_SHIRT_HOME} translateY(56px) scale(.9)` },
-      { opacity: 1, transform: MD_SHIRT_HOME }
-    ], { duration: 900, delay: 80, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
-  };
+  el.classList.add('slow');
+  const go = () => { mdShirtIn(el, 'rise'); setTimeout(() => el.classList.remove('slow'), 1000); };
+  el.classList.add('rise'); sh.box.appendChild(el);
   if (img.complete) go(); else img.decode().then(go, go);
 }
 /** Lleva la pantalla al estado de vt (se llama en cada vtRender). */
@@ -9997,47 +10028,35 @@ function mdShirtSync() {
   if (vt.flipped !== sh.flipped) mdShirtTurn();
 }
 function mdShirtSwap() {
-  const d = sh.dir > 0 ? 1 : -1, calm = mdShirtCalm();
-  // Cambios seguidos: la que ya se iba desaparece del todo; la de delante pasa a «se va»
-  if (sh.out) { sh.out.remove(); sh.out = null; }
+  const calm = mdShirtCalm(), right = sh.dir > 0;
   const old = sh.cur;
   sh.cur = mdShirtEl(vt.active);
   sh.idx = vt.active; sh.flipped = vt.flipped;
   sh.cur.classList.toggle('show-back', vt.flipped);
-  sh.box.appendChild(sh.cur);
   vtRenderPrint();
-  if (old) {
-    if (calm) old.remove();
-    else {
-      mdFreeze(old);
-      old.style.pointerEvents = 'none';
-      sh.out = old;
-      const a = old.animate([{ opacity: 0, transform: `${MD_SHIRT_HOME} translateX(${-d * MD_SWAP.dx}%) scale(.96)` }],
-        { duration: MD_SWAP.ms, easing: MD_SWAP.ease, fill: 'forwards' });
-      const bye = () => { old.remove(); if (sh.out === old) sh.out = null; };
-      a.onfinish = bye; setTimeout(bye, MD_SWAP.ms + 200); // red de seguridad: nunca se queda colgada
-    }
-  }
-  if (!calm) sh.cur.animate([
-    { opacity: 0, transform: `${MD_SHIRT_HOME} translateX(${d * MD_SWAP.dx}%) scale(.96)` },
-    { opacity: 1, transform: MD_SHIRT_HOME }
-  ], { duration: MD_SWAP.ms, easing: MD_SWAP.ease });
+  if (calm) { sh.outs.forEach(o => o.remove()); sh.outs = []; old?.remove(); sh.box.appendChild(sh.cur); return; }
+  // Cambios seguidos: las que ya se iban terminan rápido; la de delante pasa a irse con el movimiento normal
+  sh.outs.forEach(o => o.classList.add('fast'));
+  while (sh.outs.length > 1) sh.outs.shift().remove();
+  if (old) { sh.outs.push(old); mdShirtOut(old, right ? 'at-l' : 'at-r'); }
+  mdShirtIn(sh.cur, right ? 'at-r' : 'at-l');
 }
 function mdShirtTurn() {
-  const el = sh.cur, turn = el.querySelector('.md-turn'), to = vt.flipped;
+  const el = sh.cur, turn = el.querySelector('.md-turn'), to = vt.flipped, d = to ? 1 : -1;
   sh.flipped = to;
-  turn.getAnimations().forEach(a => a.cancel());
+  const token = turn._tk = (turn._tk || 0) + 1;
   if (mdShirtCalm()) { el.classList.toggle('show-back', to); return; }
-  const d = to ? 1 : -1;
-  const half = turn.animate([{ transform: 'rotateY(0deg)' }, { transform: `rotateY(${d * 90}deg)` }],
-    { duration: 210, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' });
-  half.onfinish = () => {
-    if (sh.cur !== el || sh.flipped !== to) return; // otro cambio llegó antes
+  turn.style.transition = 'transform 210ms cubic-bezier(.4,0,1,1)';
+  turn.style.transform = `rotateY(${d * 90}deg)`;
+  setTimeout(() => {
+    if (turn._tk !== token) return; // otro giro llegó antes
     el.classList.toggle('show-back', to);
-    half.cancel();
-    turn.animate([{ transform: `rotateY(${-d * 90}deg)` }, { transform: 'rotateY(0deg)' }],
-      { duration: 320, easing: 'cubic-bezier(.16,1,.3,1)' });
-  };
+    turn.style.transition = 'none';
+    turn.style.transform = `rotateY(${-d * 90}deg)`;
+    void turn.offsetWidth;
+    turn.style.transition = 'transform 320ms cubic-bezier(.16,1,.3,1)';
+    turn.style.transform = 'rotateY(0deg)';
+  }, 215);
 }
 
 function mdHeroSync() {
@@ -10163,11 +10182,11 @@ function mdRenderCols() {
       </button>
       <button type="button" class="md-tile" data-cat="nba" style="--tint:#f58426">
         <div class="t">NBA</div><div class="m">${mdN(nNba)}${mdT(', elige jugador gratis', ', free player name')}</div>
-        <div class="ball" aria-hidden="true"></div>
+        <img class="s cut" src="img/cols/231558922.webp?v=${HERO_IMG_V}" alt="" style="right:-8px;bottom:-34px;height:88%">
       </button>
       <button type="button" class="md-tile" data-cat="kids" style="--tint:#2997ff">
         <div class="t">${mdT('Niño', 'Kids')}</div><div class="m">${mdN(nKids)} ${mdT('para los peques', 'for the little ones')}</div>
-        <img class="s" src="${heroImg('Bayern Munich')}" alt="" style="right:-6px;bottom:-20px;height:62%">
+        <img class="s cut" src="img/cols/231561432.webp?v=${HERO_IMG_V}" alt="" style="right:-6px;bottom:-26px;height:82%">
       </button>
       ${icoTile('women', '#ff5c8a', 'Mujer', 'Women', 'con su corte', 'women\'s fit', '257707338', 'right:-8px;bottom:-26px;height:80%')}
       ${icoTile('chandals', '#30d158', 'Chándals', 'Tracksuits', 'conjuntos', 'sets', '259623721', 'right:-16px;bottom:-30px;height:78%;transform:rotate(-4deg)')}
@@ -10364,15 +10383,11 @@ function mdFindSync() {
 function mdRenderWhy() {
   const box = document.getElementById('md-why');
   const tiers = (QTY_DISCOUNT.tiers || []).map(tr => `−${Math.round(tr.pct * 100)} % ${mdT('con', 'with')} ${tr.min}`);
-  const deal = isPromo()
-    ? [`${promoLabel().replace('-', '−')} ${mdT('en todo', 'on everything')}`, mdT(`${PROMO.name}, en toda la tienda.`, 'Store-wide, for a limited time.')]
-    : [mdT('Cuantas más, más barato', 'The more, the cheaper'), tiers.join(' · ') + '.'];
+  // Alfonso 18/12: solo reembolso, descuento por cantidad y asistencia 24/7 (sin tallas, sin descuento navideño, sin nombre y dorsal)
   const cards = [
-    ['M4 7l4-3h8l4 3-2 3h-2v10H8V10H6z', mdT('Nombre y dorsal', 'Name and number'), mdT('En cualquier camiseta. Pruébalo arriba antes de elegir.', 'On any shirt. Try it above before you choose.')],
-    ['M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z', mdT(`Envío gratis desde ${SHIPPING_FREE_AT}`, `Free shipping from ${SHIPPING_FREE_AT}`), mdT('La bolsa te va diciendo cuánto te falta.', 'Your bag tells you how many to go.')],
-    ['M5 19L19 5M7 9a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z', deal[0], deal[1]],
-    ['M4 6h16M4 12h10M4 18h6', mdT('Tallas S a 4XL', 'Sizes S to 4XL'), mdT('Y tallas de niño en las camisetas infantiles.', 'And kids sizes on kids shirts.')],
-    ['M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6zM9 12l2 2 4-4', mdT('Reembolso del 100 %', '100% refund'), mdT('Si tu paquete se pierde, te devolvemos todo.', 'If your parcel gets lost, you get everything back.')],
+    ['M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6zM9 12l2 2 4-4', mdT('Reembolso del 100 %', '100% refund'), mdT('Si tu paquete se pierde, te devolvemos todo.', 'If your parcel gets lost, you get everything back.')],
+    ['M5 19L19 5M7 9a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z', mdT('Cuantas más, más barato', 'The more, the cheaper'), tiers.join(' · ') + '.'],
+    ['M4 13v-1a8 8 0 0116 0v1M4 13h3v5H5a1 1 0 01-1-1zM20 13h-3v5h2a1 1 0 001-1zM17 18c0 2-2 3-5 3', mdT('Asistencia 24/7 humana', '24/7 human support'), mdT('Escríbenos y te contesta una persona, no un robot.', 'Write to us and a real person answers, not a bot.')],
   ];
   box.innerHTML = `
     <h2 class="md-h2">${mdT('Comprar aquí.', 'Buying here.')} <span>${mdT('Sin sustos.', 'No surprises.')}</span></h2>
