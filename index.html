@@ -4569,7 +4569,7 @@
     @starting-style { html.md-on #md-bag.on { opacity: 0; translate: 0 16px; } }
 
     @media (max-width: 760px) {
-      #md-crests { --skh: 768px; } #md-cols { --skh: 1311px; } #md-time { --skh: 990px; } #md-find { --skh: 387px; } #md-why { --skh: 623px; }
+      #md-crests { --skh: 768px; } #md-cols { --skh: 1311px; } #md-time { --skh: 990px; } #md-find { --skh: 387px; } #md-why { --skh: 684px; }
       html.md-loading #md-home .md-sec:empty::before { left: 20px; height: 40px; }
       html.md-loading #md-home .md-sec:empty::after { left: 20px; right: 20px; top: 160px; }
       html.md-loading #md-lead:empty { height: 81px; }
@@ -7003,6 +7003,7 @@ function setCategory(cat) {
 }
 
 function goHome() {
+  document.documentElement.classList.remove('md-search-open');   // la lupa vuelve a su sitio
   activeCat = 'all';
   searchQuery = '';
   clearActiveFilters();
@@ -7970,10 +7971,20 @@ function isSpecialProduct(p) {
 // «Temporada 26/27» es el catálogo entero con el filtro de temporada puesto de entrada (se puede borrar)
 const NT_SEASON = '26/27';
 const inActiveCat = p => activeCat === 'nuevatemporada' || inCategory(p, activeCat);
+// Los conjuntos (chándals, chaquetas, capuchas, sudaderas) también salen en la liga o selección de su equipo
+const _tsLeague = new Map();
+function trackSetLeague(p) {
+  let l = _tsLeague.get(p.id);
+  if (l === undefined) { const th = TEAM_THEMES[teamOf(p)]; l = th ? th[3] : ''; _tsLeague.set(p.id, l); }
+  return l;
+}
 function inCategory(p, cat) {
   if (cat === 'shorts')     return isShortProduct(p);
   if (cat === 'especiales') return isSpecialProduct(p);
-  return (p.cats || []).includes(cat);
+  const cats = p.cats || [];
+  if (cats.includes(cat)) return true;
+  if (TEAM_LEAGUE_CATS.includes(cat) && TRACKSET_CATS.some(c => cats.includes(c))) return trackSetLeague(p) === cat;
+  return false;
 }
 
 /**
@@ -10104,11 +10115,9 @@ function mdInitHero() {
     const it = VESTUARIO_DATA[vt.active];
     filterToTeam(TEAM_THEMES[it.teamKey] ? TEAM_THEMES[it.teamKey][3] : 'all', it.teamKey);
   };
-  // El hero de Matchday empieza en un equipo con espalda (Real Madrid si no hay favorito)
-  if (!mdHeroIdx().includes(vt.active) || !VESTUARIO_DATA[vt.active].back || VESTUARIO_DATA[vt.active].teamKey === 'España') {
-    const rm = VESTUARIO_DATA.findIndex(it => it.teamKey === 'Real Madrid');
-    if (rm >= 0) vtGoTo(rm);
-  }
+  // El hero de Matchday empieza en una de las camisetas con espalda elegida al azar en cada visita (18/12)
+  const starters = mdHeroIdx().filter(i => VESTUARIO_DATA[i].back && VESTUARIO_DATA[i].teamKey !== 'España');
+  if (starters.length) vtGoTo(starters[Math.floor(Math.random() * starters.length)]);
   mdShirtInit();
 }
 
@@ -10561,8 +10570,8 @@ function mdRenderWhy() {
   // Alfonso 18/12: solo reembolso, descuento por cantidad y asistencia 24/7 (sin tallas, sin descuento navideño, sin nombre y dorsal)
   const cards = [
     ['M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6zM9 12l2 2 4-4', mdT('Reembolso del 100 %', '100% refund'), mdT('Si tu paquete se pierde, te devolvemos todo.', 'If your parcel gets lost, you get everything back.')],
-    ['M5 19L19 5M7 9a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z', mdT('Cuantas más, más barato', 'The more, the cheaper'), { steps: tiers, label: tiers.join(' · ') }],
     ['M4 13v-1a8 8 0 0116 0v1M4 13h3v5H5a1 1 0 01-1-1zM20 13h-3v5h2a1 1 0 001-1zM17 18c0 2-2 3-5 3', mdT('Asistencia 24/7 humana', '24/7 human support'), mdT('Escríbenos y te contesta una persona, no un robot.', 'Write to us and a real person answers, not a bot.')],
+    ['M5 19L19 5M7 9a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z', mdT('Cuantas más, más barato', 'The more, the cheaper'), { steps: tiers, label: tiers.join(' · ') }],
   ];
   box.innerHTML = `
     <h2 class="md-h2">${mdT('Comprar aquí.', 'Buying here.')} <span>${mdT('Sin sustos.', 'No surprises.')}</span></h2>
@@ -11855,7 +11864,8 @@ function setModalTeamChip(p) {
   if (!theme) return;
   const cats = p.cats || [];
   // Solo si el producto está realmente en la liga/selección de ese equipo.
-  const cat = TEAM_LEAGUE_CATS.find(c => c === theme[3] && cats.includes(c));
+  const cat = TEAM_LEAGUE_CATS.find(c => c === theme[3] && cats.includes(c))
+    || TRACKSET_CATS.find(c => cats.includes(c));   // conjuntos (chándals, chaquetas…): enlace a ese equipo dentro de su categoría
   if (!cat) return;
   chip.style.setProperty('--chip-a', theme[0]);
   chip.style.setProperty('--chip-logo', `url('${TEAM_LOGO_BASE}${theme[2]}.webp')`);
