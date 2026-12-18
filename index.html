@@ -4518,7 +4518,7 @@
       .md-year { font-size: 120px; }
       .md-tmbox { height: 280px; } .md-tmbox button { height: 260px; } .md-tmbox::before { width: 240px; height: 240px; }
       .md-why { grid-template-columns: repeat(2, minmax(0,1fr)); }
-      .md-why > div:last-child { grid-column: span 2; }
+      .md-why > div:nth-child(2) { grid-column: span 2; order: 3; }
       #md-bag { gap: 10px; padding-left: 12px; width: calc(100vw - 24px); }
       #md-bag .txt { font-size: 12px; }
       #md-bag .go { padding: 0 14px; }
@@ -10570,8 +10570,8 @@ function mdRenderWhy() {
   // Alfonso 18/12: solo reembolso, descuento por cantidad y asistencia 24/7 (sin tallas, sin descuento navideño, sin nombre y dorsal)
   const cards = [
     ['M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6zM9 12l2 2 4-4', mdT('Reembolso del 100 %', '100% refund'), mdT('Si tu paquete se pierde, te devolvemos todo.', 'If your parcel gets lost, you get everything back.')],
-    ['M4 13v-1a8 8 0 0116 0v1M4 13h3v5H5a1 1 0 01-1-1zM20 13h-3v5h2a1 1 0 001-1zM17 18c0 2-2 3-5 3', mdT('Asistencia 24/7 humana', '24/7 human support'), mdT('Escríbenos y te contesta una persona, no un robot.', 'Write to us and a real person answers, not a bot.')],
     ['M5 19L19 5M7 9a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z', mdT('Cuantas más, más barato', 'The more, the cheaper'), { steps: tiers, label: tiers.join(' · ') }],
+    ['M4 13v-1a8 8 0 0116 0v1M4 13h3v5H5a1 1 0 01-1-1zM20 13h-3v5h2a1 1 0 001-1zM17 18c0 2-2 3-5 3', mdT('Asistencia 24/7 humana', '24/7 human support'), mdT('Escríbenos y te contesta una persona, no un robot.', 'Write to us and a real person answers, not a bot.')],
   ];
   box.innerHTML = `
     <h2 class="md-h2">${mdT('Comprar aquí.', 'Buying here.')} <span>${mdT('Sin sustos.', 'No surprises.')}</span></h2>
