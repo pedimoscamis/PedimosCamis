@@ -4450,14 +4450,16 @@
     .md-why svg { width: 28px; height: 28px; color: var(--md-link); }
     .md-why b { font: 600 16px/1.3 var(--md-ui); color: #f5f5f5; }
     .md-why span { font: 400 14px/1.45 'Barlow', sans-serif; color: #9a9a9a; }
-    .md-steps { display: flex; align-items: flex-end; gap: 8px; margin-top: 2px; }
-    .md-steps .st { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-    .md-steps .bar { height: var(--h); border-radius: 12px; display: flex; align-items: flex-start; justify-content: center; padding-top: 8px;
+    .md-steps { display: flex; align-items: flex-end; gap: 6px; margin-top: 0; }
+    .md-steps .st { flex: 1; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .md-steps .tr { align-self: center; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: #f2f2f2; color: #080808; }
+    .md-steps .tr svg { width: 14px; height: 14px; }
+    .md-steps .bar { height: var(--h); border-radius: 12px; display: flex; align-items: flex-start; justify-content: center; padding-top: 4px;
       background: linear-gradient(180deg, color-mix(in srgb, var(--md-link) calc(var(--a) * 100%), transparent), color-mix(in srgb, var(--md-link) calc(var(--a) * 38%), transparent)); }
-    .md-steps em { font: normal 22px/1 'Bebas Neue', sans-serif; letter-spacing: .02em; color: #fff; white-space: nowrap; }
+    .md-steps em { font: normal 17px/1 'Bebas Neue', sans-serif; letter-spacing: .02em; color: #fff; white-space: nowrap; }
     .md-steps .qty { display: flex; align-items: center; justify-content: center; gap: 5px; color: #bdbdbd; }
     .md-steps .qty svg { width: 17px; height: 17px; }
-    @media (max-width: 700px) { .md-steps { gap: 6px; } .md-steps em { font-size: 15px; letter-spacing: 0; } .md-steps .qty { gap: 3px; } .md-steps .qty svg { width: 14px; height: 14px; } .md-steps .qty b { font-size: 13px; } }
+    @media (max-width: 700px) { .md-steps { gap: 4px; } .md-steps em { font-size: 13px; letter-spacing: 0; } .md-steps .qty { gap: 3px; } .md-steps .qty svg { width: 14px; height: 14px; } .md-steps .qty b { font-size: 13px; } }
     .md-steps .qty b { font: 600 14px/1 var(--md-ui); color: #f5f5f5; }
     #md-home { padding-bottom: 72px; }
 
@@ -4546,7 +4548,7 @@
     html.md-loading #md-home .md-sec:empty { position: relative; min-height: var(--skh, 560px); box-sizing: content-box; }
     html.md-loading #md-home .md-sec:empty::before { content: ''; position: absolute; top: 96px; left: 40px; width: min(520px, 60%); height: 58px; }
     html.md-loading #md-home .md-sec:empty::after { content: ''; position: absolute; top: 190px; left: 40px; right: 40px; bottom: 24px; border-radius: 28px; }
-    #md-crests { --skh: 406px; } #md-cols { --skh: 894px; } #md-time { --skh: 716px; } #md-find { --skh: 241px; } #md-why { --skh: 445px; }
+    #md-crests { --skh: 406px; } #md-cols { --skh: 894px; } #md-time { --skh: 716px; } #md-find { --skh: 241px; } #md-why { --skh: 422px; }
     /* Al llegar, el contenido y las fotos se funden (200 ms) en lugar de aparecer de golpe */
     @keyframes md-fade { from { opacity: 0; } }
     html.md-on:not(.md-loading) #md-home .md-sec > *, html.md-on:not(.md-loading) .md-wall > * { animation: md-fade .2s var(--md-eo) both; }
@@ -4567,7 +4569,7 @@
     @starting-style { html.md-on #md-bag.on { opacity: 0; translate: 0 16px; } }
 
     @media (max-width: 760px) {
-      #md-crests { --skh: 768px; } #md-cols { --skh: 1311px; } #md-time { --skh: 990px; } #md-find { --skh: 387px; } #md-why { --skh: 646px; }
+      #md-crests { --skh: 768px; } #md-cols { --skh: 1311px; } #md-time { --skh: 990px; } #md-find { --skh: 387px; } #md-why { --skh: 623px; }
       html.md-loading #md-home .md-sec:empty::before { left: 20px; height: 40px; }
       html.md-loading #md-home .md-sec:empty::after { left: 20px; right: 20px; top: 160px; }
       html.md-loading #md-lead:empty { height: 81px; }
@@ -8586,10 +8588,10 @@ function catInkSync(animate) {
   }
 }
 
-// MATCHDAY: en el primer clic sobre una píldora de categoría, el punto de la «?» del logo viaja hasta ella
+// MATCHDAY: cada vez que se sale de la portada a una píldora de categoría, el punto de la «?» del logo viaja hasta ella
 // (se estira con la velocidad, se la «come» al llegar y se vuelve blanco). Después el punto reaparece en el logo.
 (function () {
-  let used = false, busy = null;
+  let busy = null, seq = 0, mcache = null;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const ease = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
   const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -8609,13 +8611,17 @@ function catInkSync(animate) {
   }
   function fly(btn, bar) {
     const logo = document.getElementById('logo'), span = logo && logo.querySelector('span');
-    const tn = span && span.lastChild;
-    if (!tn || tn.nodeType !== 3 || tn.data.slice(-1) !== '?') return;
-    const m = measure(logo); if (!m) return;
-    const accent = getComputedStyle(span).color;
-    const qt = tn.splitText(tn.length - 1);
-    const q = document.createElement('i'); q.className = 'lg-q'; span.insertBefore(q, qt); q.appendChild(qt);
-    const probe = document.createElement('b'); probe.style.cssText = 'display:inline-block;width:0;height:0;font-weight:inherit'; span.insertBefore(probe, q);
+    if (!span) return;
+    let q = span.querySelector('.lg-q'), probe = span.querySelector('b.lg-pr');
+    if (!q) {
+      const tn = span.lastChild;
+      if (!tn || tn.nodeType !== 3 || tn.data.slice(-1) !== '?') return;
+      const qt = tn.splitText(tn.length - 1);
+      q = document.createElement('i'); q.className = 'lg-q'; span.insertBefore(q, qt); q.appendChild(qt);
+      probe = document.createElement('b'); probe.className = 'lg-pr'; probe.style.cssText = 'display:inline-block;width:0;height:0;font-weight:inherit'; span.insertBefore(probe, q);
+    }
+    const m = mcache || (mcache = measure(logo)); if (!m) return;
+    const accent = getComputedStyle(span).color, mine = ++seq;
     const dotRect = () => {
       const a = q.getBoundingClientRect(), p = probe.getBoundingClientRect();
       return { x: a.left + (m.L - m.bx) / m.S, y: p.bottom + (m.T - m.by) / m.S, w: (m.R - m.L + 1) / m.S, h: (m.B - m.T + 1) / m.S };
@@ -8637,13 +8643,13 @@ function catInkSync(animate) {
       back.style.cssText = `position:fixed;left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;background:${accent};z-index:3500;pointer-events:none;opacity:0;transform:scale(.3);transition:opacity .3s ease,transform .34s cubic-bezier(.22,1,.36,1)`;
       document.body.appendChild(back);
       requestAnimationFrame(() => requestAnimationFrame(() => { back.style.opacity = '1'; back.style.transform = 'scale(1)'; }));
-      setTimeout(() => { q.style.clipPath = ''; back.remove(); }, 380);
+      setTimeout(() => { if (mine === seq) q.style.clipPath = ''; back.remove(); }, 380);
     }
     function finish() {
       if (done) return; done = true; busy = null; window.mdDotBusy = false;
       bar.classList.remove('dot-flying', 'dot-landing');
       el.style.transition = 'opacity .22s ease'; el.style.opacity = '0'; setTimeout(() => el.remove(), 260);
-      setTimeout(restoreDot, 420);
+      setTimeout(() => { if (mine === seq) restoreDot(); }, 420);
     }
     busy = finish;
     function frame(now) {
@@ -8675,10 +8681,9 @@ function catInkSync(animate) {
   }
   document.addEventListener('click', ev => {
     if (busy) { busy(); return; }
-    if (used || typeof MATCHDAY_V === 'undefined' || !MATCHDAY_V) return;
+    if (typeof MATCHDAY_V === 'undefined' || !MATCHDAY_V) return;
     const btn = ev.target.closest && ev.target.closest('#cat-bar .cat-btn');
     if (!btn || btn.classList.contains('cat-group')) return;
-    used = true;
     const bar = document.getElementById('cat-bar');
     if (!bar || !isNavV2() || bar.querySelector('.cat-btn.active') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     try { fly(btn, bar); } catch (e) { window.mdDotBusy = false; bar.classList.remove('dot-flying', 'dot-landing'); }
@@ -10538,11 +10543,16 @@ function mdFindSync() {
 
 // Escalera de descuentos: cada barra es más alta cuanto mayor el descuento; debajo, cuántas camisetas hacen falta
 function mdTierSteps(s) {
-  const tr = QDISC_TIERS_FOR_WHY();
-  const max = Math.max(...tr.map(x => x.pct), .0001);
+  const tiers = QDISC_TIERS_FOR_WHY();
+  const pctAt = q => tiers.reduce((m, x) => (q >= x.min && x.pct > m ? x.pct : m), 0);
+  const qtys = [...new Set([...tiers.map(x => x.min), SHIPPING_FREE_AT])].sort((a, b) => a - b);
+  const steps = qtys.map(q => ({ q, pct: pctAt(q), ship: q === SHIPPING_FREE_AT }));
+  const max = Math.max(...steps.map(x => x.pct), .0001);
   const shirt = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M8 4L3 7l2 4 2-1v10h10V10l2 1 2-4-5-3a4 4 0 01-8 0z"/></svg>';
-  return `<div class="md-steps" role="img" aria-label="${escHtml(s.label)}">${tr.map((x, i) => `
-    <div class="st" style="--h:${Math.round(34 + (x.pct / max) * 46)}px;--a:${(.35 + .65 * (i + 1) / tr.length).toFixed(2)}"><div class="bar"><em>−${Math.round(x.pct * 100)} %</em></div><div class="qty">${shirt}<b>${x.min}</b></div></div>`).join('')}</div>`;
+  const truck = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v10H2zM14 9h4l3 3v4h-7M6.5 19a2 2 0 100-4 2 2 0 000 4zM17.5 19a2 2 0 100-4 2 2 0 000 4z"/></svg>';
+  const label = s.label + (lang === 'es' ? ' · ' + SHIPPING_FREE_AT + ' = envío gratis' : ' · ' + SHIPPING_FREE_AT + ' = free shipping');
+  return `<div class="md-steps" role="img" aria-label="${escHtml(label)}">${steps.map((x, i) => `
+    <div class="st${x.ship ? ' ship' : ''}" style="--h:${Math.round(22 + (x.pct / max) * 18)}px;--a:${(.35 + .65 * (i + 1) / steps.length).toFixed(2)}">${x.ship ? `<div class="tr">${truck}</div>` : ''}<div class="bar"><em>−${Math.round(x.pct * 100)} %</em></div><div class="qty">${shirt}<b>${x.q}</b></div></div>`).join('')}</div>`;
 }
 function QDISC_TIERS_FOR_WHY() { return (QTY_DISCOUNT.tiers || []).slice(0, 3); }
 function mdRenderWhy() {
