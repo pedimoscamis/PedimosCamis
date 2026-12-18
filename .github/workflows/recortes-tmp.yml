@@ -1,0 +1,22 @@
+name: Recortes temporales (diseño)
+on:
+  push:
+    branches: [claude/project-thread-r0yys8]
+    paths: [scripts/recortes/lista.json]
+permissions:
+  contents: write
+jobs:
+  recortar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm i --no-save --no-package-lock @imgly/background-removal-node sharp
+      - run: node scripts/recortes/recortar.mjs
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/recortes/out scripts/recortes/orig
+          git commit -m "Recortes de prueba para «¿Qué pedimos?»" || exit 0
+          git push
