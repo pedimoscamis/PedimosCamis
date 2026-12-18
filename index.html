@@ -4193,8 +4193,9 @@
     html.md-on.nav-v2 .cat-btn .cat-icon-logo {
       width: 22px; height: 22px; border-radius: 6px; background: #fff; padding: 2px; box-sizing: border-box;
     }
-    html.md-on.nav-v2 .cat-btn.cat-nuevatemporada,
     html.md-on.nav-v2 .cat-btn.active { background: #f2f2f2 !important; color: #080808 !important; font-weight: 600; }
+    html.md-on.nav-v2 .cat-btn.cat-nuevatemporada:not(.active) { color: #ddd; }
+    html.md-on.nav-v2 .cat-btn.cat-nuevatemporada:not(.active):hover { color: #fff; }
 
     /* Portada: fuera lo antiguo (hero de estadio, filas, rejilla) */
     html.md-on.md-home #featured-secondstar-section, html.md-on.md-home #featured-newseason-section,
@@ -4615,8 +4616,10 @@
     html.md-on.nav-v2 .cat-btn:hover::before { background: rgba(255,255,255,.12); }
     html.md-on.nav-v2 .cat-btn.active { background: transparent !important; transition: color .3s ease .08s; }
     html.md-on.nav-v2 .cat-btn.active::before { opacity: 0; }
-    html.md-on.nav-v2 .cat-btn.cat-nuevatemporada:not(.active) { background: transparent !important; color: #080808 !important; }
-    html.md-on.nav-v2 .cat-btn.cat-nuevatemporada:not(.active)::before { background: #f2f2f2; }
+    /* Primer clic: el punto de la «?» viaja a la píldora (mdDotFly); mientras tanto la tinta y el texto esperan */
+    html.md-on.nav-v2 #cat-bar.dot-flying .cat-ink, html.md-on.nav-v2 #cat-bar.dot-landing .cat-ink { opacity: 0 !important; transition: none !important; }
+    html.md-on.nav-v2 #cat-bar.dot-flying .cat-btn.active { color: #ddd !important; transition: none !important; }
+    #logo .lg-q { font-style: normal; }
     html.md-on.nav-v2 .cat-btn:active { transform: scale(.95); transition: transform .12s ease; }
 
     /* 3 · Ficha: entra suave y las selecciones responden con un pequeño rebote */
@@ -8549,6 +8552,7 @@ function catInkSync(animate) {
   rail.style.width = (last.offsetLeft + last.offsetWidth - first.offsetLeft) + 'px';
   const act = bar.querySelector('.cat-btn.active');
   if (!act) { ink.style.opacity = '0'; catInkPrev = null; return; }
+  if (window.mdDotBusy) animate = false;
   const x = act.offsetLeft, w = act.offsetWidth;
   const move = (to) => { ink.style.transform = `translateX(${to.x}px)`; ink.style.width = to.w + 'px'; };
   ink.style.opacity = '1';
@@ -8560,9 +8564,108 @@ function catInkSync(animate) {
   catInkPrev = { cat: activeCat, x, w };
   // Centrar la activa en el carril (solo si hay scroll)
   if (bar.scrollWidth > bar.clientWidth + 4) {
-    bar.scrollTo({ left: Math.max(0, x - (bar.clientWidth - w) / 2), behavior: animate ? 'smooth' : 'auto' });
+    bar.scrollTo({ left: Math.max(0, x - (bar.clientWidth - w) / 2), behavior: (animate || window.mdDotBusy) ? 'smooth' : 'auto' });
   }
 }
+
+// MATCHDAY: en el primer clic sobre una píldora de categoría, el punto de la «?» del logo viaja hasta ella
+// (se estira con la velocidad, se la «come» al llegar y se vuelve blanco). Después el punto reaparece en el logo.
+(function () {
+  let used = false, busy = null;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ease = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+  const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  function measure(logo) {
+    const cs = getComputedStyle(logo), fs = parseFloat(cs.fontSize), S = 6;
+    const cv = document.createElement('canvas'); cv.width = Math.ceil(fs * S * 1.6); cv.height = Math.ceil(fs * S * 2);
+    const g = cv.getContext('2d'); g.font = `${cs.fontWeight} ${fs * S}px ${cs.fontFamily}`; g.textBaseline = 'alphabetic';
+    const bx = fs * S * .2, by = fs * S * 1.4; g.fillText('?', bx, by);
+    const d = g.getImageData(0, 0, cv.width, cv.height).data, W = cv.width, H = cv.height;
+    const rowHas = y => { for (let x = 0; x < W; x++) if (d[(y * W + x) * 4 + 3] > 110) return true; return false; };
+    let B = H - 1; while (B > 0 && !rowHas(B)) B--;
+    let T = B; while (T > 0 && rowHas(T - 1)) T--;
+    let L = W, R = 0;
+    for (let y = T; y <= B; y++) for (let x = 0; x < W; x++) if (d[(y * W + x) * 4 + 3] > 110) { if (x < L) L = x; if (x > R) R = x; }
+    if (B <= 0 || R <= L || (B - T) > fs * S * .3) return null;   // no es un punto: no hacemos nada
+    return { S, bx, by, L, R, T, B };
+  }
+  function fly(btn, bar) {
+    const logo = document.getElementById('logo'), span = logo && logo.querySelector('span');
+    const tn = span && span.lastChild;
+    if (!tn || tn.nodeType !== 3 || tn.data.slice(-1) !== '?') return;
+    const m = measure(logo); if (!m) return;
+    const accent = getComputedStyle(span).color;
+    const qt = tn.splitText(tn.length - 1);
+    const q = document.createElement('i'); q.className = 'lg-q'; span.insertBefore(q, qt); q.appendChild(qt);
+    const probe = document.createElement('b'); probe.style.cssText = 'display:inline-block;width:0;height:0;font-weight:inherit'; span.insertBefore(probe, q);
+    const dotRect = () => {
+      const a = q.getBoundingClientRect(), p = probe.getBoundingClientRect();
+      return { x: a.left + (m.L - m.bx) / m.S, y: p.bottom + (m.T - m.by) / m.S, w: (m.R - m.L + 1) / m.S, h: (m.B - m.T + 1) / m.S };
+    };
+    const r0 = dotRect(), q0 = q.getBoundingClientRect();
+    q.style.clipPath = `inset(0 0 ${Math.max(0, q0.bottom - (r0.y - .6))}px 0)`;   // oculta el punto real
+    const el = document.createElement('div'); el.className = 'lg-fly';
+    el.style.cssText = 'position:fixed;left:0;top:0;z-index:3500;pointer-events:none;will-change:transform,width,height;transform-origin:50% 50%';
+    document.body.appendChild(el);
+    const ac = (accent.match(/\d+(\.\d+)?/g) || [232, 23, 60]).slice(0, 3).map(Number), wh = [242, 242, 242];
+    bar.classList.add('dot-flying'); window.mdDotBusy = true;
+    const t0 = performance.now();
+    const s0 = dotRect(), tr0 = btn.getBoundingClientRect();
+    const dist = Math.hypot(tr0.left + tr0.width / 2 - (s0.x + s0.w / 2), tr0.top + tr0.height / 2 - (s0.y + s0.h / 2));
+    const D = clamp(620 + dist * .22, 680, 1050);
+    let lx = null, ly = null, lt = t0, vs = 0, ang = 0, landed = false, done = false;
+    function restoreDot() {
+      const r = dotRect(), back = document.createElement('div');
+      back.style.cssText = `position:fixed;left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;background:${accent};z-index:3500;pointer-events:none;opacity:0;transform:scale(.3);transition:opacity .3s ease,transform .34s cubic-bezier(.22,1,.36,1)`;
+      document.body.appendChild(back);
+      requestAnimationFrame(() => requestAnimationFrame(() => { back.style.opacity = '1'; back.style.transform = 'scale(1)'; }));
+      setTimeout(() => { q.style.clipPath = ''; back.remove(); }, 380);
+    }
+    function finish() {
+      if (done) return; done = true; busy = null; window.mdDotBusy = false;
+      bar.classList.remove('dot-flying', 'dot-landing');
+      el.style.transition = 'opacity .22s ease'; el.style.opacity = '0'; setTimeout(() => el.remove(), 260);
+      setTimeout(restoreDot, 420);
+    }
+    busy = finish;
+    function frame(now) {
+      if (done) return;
+      const p = clamp((now - t0) / D, 0, 1), e = ease(p);
+      const s = dotRect(), tb = bar.querySelector('.cat-btn.active') || btn, tr = tb.getBoundingClientRect();
+      const sx = s.x + s.w / 2, sy = s.y + s.h / 2, ex = tr.left + tr.width / 2, ey = tr.top + tr.height / 2;
+      const dx = ex - sx, dy = ey - sy, len = Math.hypot(dx, dy) || 1;
+      let nx = -dy / len, ny = dx / len; if (ny > .2 || (Math.abs(ny) <= .2 && nx < 0)) { nx = -nx; ny = -ny; }
+      const arc = Math.sin(Math.PI * e) * Math.min(24, len * .1);
+      const cx = sx + dx * e + nx * arc, cy = sy + dy * e + ny * arc;
+      if (lx !== null && now > lt) {
+        const sp = Math.hypot(cx - lx, cy - ly) / (now - lt); vs = vs * .55 + sp * .45;
+        if (Math.hypot(cx - lx, cy - ly) > .15) ang = Math.atan2(cy - ly, cx - lx);
+      }
+      lx = cx; ly = cy; lt = now;
+      const eat = smooth(.6, 1, p);
+      const k = 1 + Math.min(vs * 1.25, 2.1) * (1 - eat);
+      const w0 = Math.max(s.w, 5), h0 = Math.max(s.h, 5);
+      const w = w0 + (tr.width - w0) * eat, h = h0 + (tr.height - h0) * eat;
+      const col = ac.map((c, i) => Math.round(c + (wh[i] - c) * smooth(.5, 1, p)));
+      el.style.width = w + 'px'; el.style.height = h + 'px'; el.style.borderRadius = (Math.min(w, h) / 2) + 'px';
+      el.style.background = `rgb(${col[0]},${col[1]},${col[2]})`;
+      el.style.transform = `translate(${cx - w / 2}px,${cy - h / 2}px) rotate(${ang * (1 - eat)}rad) scale(${k},${1 / Math.sqrt(k)})`;
+      if (p >= .72 && !landed) { landed = true; bar.classList.add('dot-landing'); bar.classList.remove('dot-flying'); }
+      if (p < 1) requestAnimationFrame(frame); else finish();
+    }
+    requestAnimationFrame(frame);
+  }
+  document.addEventListener('click', ev => {
+    if (busy) { busy(); return; }
+    if (used || typeof MATCHDAY_V === 'undefined' || !MATCHDAY_V) return;
+    const btn = ev.target.closest && ev.target.closest('#cat-bar .cat-btn');
+    if (!btn || btn.classList.contains('cat-group')) return;
+    used = true;
+    const bar = document.getElementById('cat-bar');
+    if (!bar || !isNavV2() || bar.querySelector('.cat-btn.active') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    try { fly(btn, bar); } catch (e) { window.mdDotBusy = false; bar.classList.remove('dot-flying', 'dot-landing'); }
+  }, true);
+})();
 window.addEventListener('resize', () => { applyNavV2(); catInkSync(false); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => catInkSync(false));
 
