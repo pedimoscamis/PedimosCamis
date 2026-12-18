@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
+  <script>/* Matchday: la clase llega antes del primer pintado (si no, se ve un instante el diseño anterior) */(function(){var h=document.documentElement;h.classList.add('md-on','md-loading');if(!location.search)h.classList.add('md-home')})()</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1" />
   <title>PedimosCamis</title>
   <meta name="description" content="¿Pedimos camis? Pedimos camis. Camis de calidad, precio justo y más de 14.000 productos de fútbol y NBA." />
@@ -593,6 +594,12 @@
       padding: 4px 7px 2px; border-radius: 4px; pointer-events: none;
       box-shadow: 0 2px 8px rgba(0,0,0,.35);
     }
+    /* Matchday: etiqueta del descuento limpia, una píldora blanca sin borde dorado ni sombra */
+    html.md-on body.promo-on .card-img-wrap::after {
+      font: 700 11px/1 var(--md-ui, 'Inter', sans-serif); letter-spacing: .02em; padding: 5px 8px; border: 0; border-radius: 999px;
+      background: rgba(242,242,242,.94); color: #080808; box-shadow: none; left: 10px; bottom: 10px;
+    }
+    html.md-on .badge-promo { border: 0; box-shadow: none; border-radius: 999px; background: var(--md-red, #e8173c); }
 
     @media (max-width: 700px) {
       #promo-bar { font-size: 11px; gap: 7px; padding: 6px 10px 8px; }
@@ -4103,6 +4110,7 @@
     html.md-on #promo-bar > :not(.md-promo-txt) { display: none !important; }
     .md-promo-txt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .md-promo-txt .s { display: none; }
+    .md-cd { font-style: normal; font-variant-numeric: tabular-nums; letter-spacing: .02em; margin-left: 4px; padding: 2px 7px; border-radius: 999px; background: rgba(0,0,0,.22); display: inline-block; min-width: 9.2ch; text-align: center; }
 
     /* 2 · Cabecera de cristal de 56 px: logo, lupa, cuenta y bolsa */
     html.md-on #sticky-wrapper {
@@ -4452,10 +4460,12 @@
     .md-why span { font: 400 14px/1.45 'Barlow', sans-serif; color: #9a9a9a; }
     .md-steps { display: flex; align-items: flex-end; gap: 6px; margin-top: 0; }
     .md-steps .st { flex: 1; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
-    .md-steps .tr { align-self: center; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: #f2f2f2; color: #080808; }
-    .md-steps .tr svg { width: 14px; height: 14px; }
-    .md-steps .bar { height: var(--h); border-radius: 12px; display: flex; align-items: flex-start; justify-content: center; padding-top: 4px;
-      background: linear-gradient(180deg, color-mix(in srgb, var(--md-link) calc(var(--a) * 100%), transparent), color-mix(in srgb, var(--md-link) calc(var(--a) * 38%), transparent)); }
+    .md-steps .qty svg { color: #8e8e8e; }
+    .md-steps .tr { display: inline-flex; margin-left: 2px; }
+    .md-steps .qty .tr svg { color: #f2f2f2; width: 16px; height: 16px; }
+    .md-steps .bar { height: var(--h); border-radius: 10px; display: flex; align-items: flex-start; justify-content: center; padding-top: 5px;
+      background: rgba(255,255,255,calc(.05 + var(--a) * .07)); }
+    .md-steps .st:last-child .bar { background: var(--md-red); }
     .md-steps em { font: normal 17px/1 'Bebas Neue', sans-serif; letter-spacing: .02em; color: #fff; white-space: nowrap; }
     .md-steps .qty { display: flex; align-items: center; justify-content: center; gap: 5px; color: #bdbdbd; }
     .md-steps .qty svg { width: 17px; height: 17px; }
@@ -4548,7 +4558,7 @@
     html.md-loading #md-home .md-sec:empty { position: relative; min-height: var(--skh, 560px); box-sizing: content-box; }
     html.md-loading #md-home .md-sec:empty::before { content: ''; position: absolute; top: 96px; left: 40px; width: min(520px, 60%); height: 58px; }
     html.md-loading #md-home .md-sec:empty::after { content: ''; position: absolute; top: 190px; left: 40px; right: 40px; bottom: 24px; border-radius: 28px; }
-    #md-crests { --skh: 406px; } #md-cols { --skh: 894px; } #md-time { --skh: 716px; } #md-find { --skh: 241px; } #md-why { --skh: 422px; }
+    #md-crests { --skh: 406px; } #md-cols { --skh: 894px; } #md-time { --skh: 716px; } #md-find { --skh: 241px; } #md-why { --skh: 400px; }
     /* Al llegar, el contenido y las fotos se funden (200 ms) en lugar de aparecer de golpe */
     @keyframes md-fade { from { opacity: 0; } }
     html.md-on:not(.md-loading) #md-home .md-sec > *, html.md-on:not(.md-loading) .md-wall > * { animation: md-fade .2s var(--md-eo) both; }
@@ -4569,7 +4579,7 @@
     @starting-style { html.md-on #md-bag.on { opacity: 0; translate: 0 16px; } }
 
     @media (max-width: 760px) {
-      #md-crests { --skh: 768px; } #md-cols { --skh: 1311px; } #md-time { --skh: 990px; } #md-find { --skh: 387px; } #md-why { --skh: 684px; }
+      #md-crests { --skh: 768px; } #md-cols { --skh: 1311px; } #md-time { --skh: 990px; } #md-find { --skh: 387px; } #md-why { --skh: 662px; }
       html.md-loading #md-home .md-sec:empty::before { left: 20px; height: 40px; }
       html.md-loading #md-home .md-sec:empty::after { left: 20px; right: 20px; top: 160px; }
       html.md-loading #md-lead:empty { height: 81px; }
@@ -4630,7 +4640,7 @@
     /* Primer clic: el punto de la «?» viaja a la píldora (mdDotFly); mientras tanto la tinta y el texto esperan */
     html.md-on.nav-v2 #cat-bar.dot-flying .cat-ink, html.md-on.nav-v2 #cat-bar.dot-landing .cat-ink { opacity: 0 !important; transition: none !important; }
     html.md-on.nav-v2 #cat-bar.dot-flying .cat-btn.active { color: #ddd !important; transition: none !important; }
-    #logo .lg-q { font-style: normal; }
+    #logo .lg-q { font-style: normal; display: inline-block; vertical-align: baseline; }
     html.md-on.nav-v2 .cat-btn:active { transform: scale(.95); transition: transform .12s ease; }
 
     /* 3 · Ficha: entra suave y las selecciones responden con un pequeño rebote */
@@ -6005,6 +6015,7 @@ function promoTick() {
   const parts = [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60];
   const pad = (n) => String(n).padStart(2, '0');
   const units = (PROMO_TEXT[lang] || PROMO_TEXT.es).units;
+  if (window.mdCdTick) mdCdTick();
   const bar = document.getElementById('promo-bar-count');
   if (bar) bar.textContent = `${parts[0]}d ${pad(parts[1])}:${pad(parts[2])}:${pad(parts[3])}`;
   const hero = document.getElementById('promo-hero-count');
@@ -8638,7 +8649,7 @@ function catInkSync(animate) {
       return { x: a.left + (m.L - m.bx) / m.S, y: p.bottom + (m.T - m.by) / m.S, w: (m.R - m.L + 1) / m.S, h: (m.B - m.T + 1) / m.S };
     };
     const r0 = dotRect(), q0 = q.getBoundingClientRect();
-    q.style.clipPath = `inset(0 0 ${Math.max(0, q0.bottom - (r0.y - .6))}px 0)`;   // oculta el punto real
+    q.style.webkitClipPath = q.style.clipPath = `inset(0 0 ${Math.max(0, q0.bottom - (r0.y - .6))}px 0)`;   // oculta el punto real
     const el = document.createElement('div'); el.className = 'lg-fly';
     el.style.cssText = 'position:fixed;left:0;top:0;z-index:3500;pointer-events:none;will-change:transform,width,height;transform-origin:50% 50%';
     document.body.appendChild(el);
@@ -8654,7 +8665,7 @@ function catInkSync(animate) {
       back.style.cssText = `position:fixed;left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;background:${accent};z-index:3500;pointer-events:none;opacity:0;transform:scale(.3);transition:opacity .3s ease,transform .34s cubic-bezier(.22,1,.36,1)`;
       document.body.appendChild(back);
       requestAnimationFrame(() => requestAnimationFrame(() => { back.style.opacity = '1'; back.style.transform = 'scale(1)'; }));
-      setTimeout(() => { if (mine === seq) q.style.clipPath = ''; back.remove(); }, 380);
+      setTimeout(() => { if (mine === seq) q.style.webkitClipPath = q.style.clipPath = ''; back.remove(); }, 380);
     }
     function finish() {
       if (done) return; done = true; busy = null; window.mdDotBusy = false;
@@ -9968,6 +9979,7 @@ function leagueHubPick(team) {
 // tarjetas, filtros ni carrito. Ganchos fuera de este bloque: renderAll()
 // llama a mdSync(), vtRender() a mdHeroSync() y updateCartBadge() a mdBagSync().
 const MATCHDAY_V = 1;
+if (!MATCHDAY_V) document.documentElement.classList.remove('md-on', 'md-loading', 'md-home');
 if (MATCHDAY_V) {
   // Mientras llega products.json: esqueletos con el alto final (sin saltos al cargar)
   document.documentElement.classList.add('md-on', 'md-loading');
@@ -10065,6 +10077,13 @@ function mdSegTo(seg, i) {
 }
 
 // ── Aviso promo de una línea ──────────────────────────────────────────────────
+// Contador pequeño de la barra (d HH:MM:SS), se actualiza con el de la promo
+function mdCdTick() {
+  const left = Math.max(0, new Date(PROMO.endsAt).getTime() - Date.now()), s = Math.floor(left / 1000);
+  const pad = n => String(n).padStart(2, '0');
+  const t = `${Math.floor(s / 86400)}d ${pad(Math.floor(s / 3600) % 24)}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
+  document.querySelectorAll('.md-cd').forEach(el => { el.textContent = t; });
+}
 function mdPromoText() {
   const bar = document.getElementById('promo-bar');
   if (!bar) return;
@@ -10078,8 +10097,9 @@ function mdPromoText() {
   const pct = promoLabel().replace('-', '−').replace('%', ' %');
   const name = PROMO.name || '';
   el.innerHTML = mdEs()
-    ? `<span class="l">${escHtml(name)} · ${pct} en toda la tienda · hasta el ${d} de ${mo}</span><span class="s">${escHtml(name.split(' ').pop())} · ${pct} en todo · hasta el ${d} ${mo.slice(0, 3)}</span>`
-    : `<span class="l">${escHtml(name)} · ${pct} off everything · until ${d} ${mo}</span><span class="s">${pct} off all · until ${d} ${mo.slice(0, 3)}</span>`;
+    ? `<span class="l">${escHtml(name)} · ${pct} en toda la tienda <i class="md-cd"></i></span><span class="s">${escHtml(name.split(' ').pop())} · ${pct} en todo <i class="md-cd"></i></span>`
+    : `<span class="l">${escHtml(name)} · ${pct} off everything <i class="md-cd"></i></span><span class="s">${pct} off all <i class="md-cd"></i></span>`;
+  mdCdTick();
 }
 
 // ── Hero: reutiliza el Vestuario (fotos recortadas, giro, nombre y dorsal) ────
@@ -10561,7 +10581,7 @@ function mdTierSteps(s) {
   const truck = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v10H2zM14 9h4l3 3v4h-7M6.5 19a2 2 0 100-4 2 2 0 000 4zM17.5 19a2 2 0 100-4 2 2 0 000 4z"/></svg>';
   const label = s.label + (lang === 'es' ? ' · ' + SHIPPING_FREE_AT + ' = envío gratis' : ' · ' + SHIPPING_FREE_AT + ' = free shipping');
   return `<div class="md-steps" role="img" aria-label="${escHtml(label)}">${steps.map((x, i) => `
-    <div class="st${x.ship ? ' ship' : ''}" style="--h:${Math.round(22 + (x.pct / max) * 18)}px;--a:${(.35 + .65 * (i + 1) / steps.length).toFixed(2)}">${x.ship ? `<div class="tr">${truck}</div>` : ''}<div class="bar"><em>−${Math.round(x.pct * 100)} %</em></div><div class="qty">${shirt}<b>${x.q}</b></div></div>`).join('')}</div>`;
+    <div class="st${x.ship ? ' ship' : ''}" style="--h:${Math.round(22 + (x.pct / max) * 18)}px;--a:${(.35 + .65 * (i + 1) / steps.length).toFixed(2)}"><div class="bar"><em>−${Math.round(x.pct * 100)} %</em></div><div class="qty">${shirt}<b>${x.q}</b>${x.ship ? `<span class="tr">${truck}</span>` : ''}</div></div>`).join('')}</div>`;
 }
 function QDISC_TIERS_FOR_WHY() { return (QTY_DISCOUNT.tiers || []).slice(0, 3); }
 function mdRenderWhy() {
