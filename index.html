@@ -10116,7 +10116,7 @@ function mdInitHero() {
     filterToTeam(TEAM_THEMES[it.teamKey] ? TEAM_THEMES[it.teamKey][3] : 'all', it.teamKey);
   };
   // El hero de Matchday empieza en una de las camisetas con espalda elegida al azar en cada visita (18/12)
-  const starters = mdHeroIdx().filter(i => VESTUARIO_DATA[i].back && VESTUARIO_DATA[i].teamKey !== 'España');
+  const starters = mdHeroIdx().filter(i => VESTUARIO_DATA[i].back);
   if (starters.length) vtGoTo(starters[Math.floor(Math.random() * starters.length)]);
   mdShirtInit();
 }
