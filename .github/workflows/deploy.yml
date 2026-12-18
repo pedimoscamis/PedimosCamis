@@ -40,6 +40,7 @@ jobs:
           cp data/products.json _site/data/
           mkdir -p _site/img
           cp -r img/hero _site/img/
+          cp -r img/cols _site/img/
           node scripts/build-share-pages.js _site
           cp CNAME _site/
           touch _site/.nojekyll

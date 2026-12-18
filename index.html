@@ -4712,13 +4712,6 @@
     .md-tile.big { cursor: pointer; }
     .md-tile .md-hit { position: absolute; inset: 0; z-index: 1; border: 0; padding: 0; background: none; border-radius: inherit; cursor: pointer; }
     .md-tile .md-big-copy { position: relative; z-index: 1; pointer-events: none; }
-    .md-tile .ic { position: absolute; right: -18px; bottom: -22px; width: 140px; height: 140px; color: var(--tint); opacity: .55; pointer-events: none;
-      transition: transform .5s var(--g-spring, ease), opacity .3s; }
-    .md-tile .ic svg { width: 100%; height: 100%; stroke-width: 1; }
-    @media (hover: hover) { .md-tile:hover .ic { transform: rotate(-6deg) scale(1.05); opacity: .8; } }
-    @media (max-width: 760px) {
-      .md-tile .ic { width: 78px; height: 78px; right: -10px; bottom: -12px; }
-    }
 
     /* 9 · Máquina del tiempo: filtro por liga y vitrina decorada */
     .md-tm-f { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -10053,11 +10046,11 @@ function mdRenderCols() {
     return it ? `img/hero/${it.productId}.webp?v=${HERO_IMG_V}` : '';
   };
   const nNew = count('nuevatemporada'), nRetro = count('retro'), nNba = count('nba'), nKids = count('kids');
-  // Baldosas de icono (CAT_ICONS): mujer, chándals, chaquetas, selecciones
-  const icoTile = (cat, tint, es, en, mEs, mEn) => `
+  // Baldosas con foto recortada de un artículo de la categoría (img/cols/{id}.webp, en el repo)
+  const icoTile = (cat, tint, es, en, mEs, mEn, img, st) => `
       <button type="button" class="md-tile" data-cat="${cat}" style="--tint:${tint}">
         <div class="t">${mdT(es, en)}</div><div class="m">${mdN(count(cat))} ${mdT(mEs, mEn)}</div>
-        <span class="ic" aria-hidden="true">${CAT_ICONS[cat] || ''}</span>
+        <img class="s cut" src="img/cols/${img}.webp?v=${HERO_IMG_V}" alt="" style="${st}">
       </button>`;
   box.innerHTML = `
     <h2 class="md-h2">${mdT('¿Qué pedimos?', 'What are we ordering?')} <span>${mdT('Elige por colección.', 'Pick a collection.')}</span></h2>
@@ -10086,10 +10079,10 @@ function mdRenderCols() {
         <div class="t">${mdT('Niño', 'Kids')}</div><div class="m">${mdN(nKids)} ${mdT('para los peques', 'for the little ones')}</div>
         <img class="s" src="${heroImg('Bayern Munich')}" alt="" style="right:-6px;bottom:-20px;height:62%">
       </button>
-      ${icoTile('women', '#ff5c8a', 'Mujer', 'Women', 'con su corte', 'women\'s fit')}
-      ${icoTile('chandals', '#30d158', 'Chándals', 'Tracksuits', 'conjuntos', 'sets')}
-      ${icoTile('chaquetas', '#bf5af2', 'Chaquetas', 'Jackets', 'para el frío', 'for the cold')}
-      ${icoTile('selecciones', '#ffd60a', 'Selecciones', 'National teams', 'de todo el mundo', 'from everywhere')}
+      ${icoTile('women', '#ff5c8a', 'Mujer', 'Women', 'con su corte', 'women\'s fit', '257707338', 'right:-8px;bottom:-26px;height:80%')}
+      ${icoTile('chandals', '#30d158', 'Chándals', 'Tracksuits', 'conjuntos', 'sets', '259623721', 'right:-16px;bottom:-30px;height:78%;transform:rotate(-4deg)')}
+      ${icoTile('chaquetas', '#bf5af2', 'Chaquetas', 'Jackets', 'para el frío', 'for the cold', '262578380', 'right:-16px;bottom:-30px;height:78%;transform:rotate(4deg)')}
+      ${icoTile('selecciones', '#ffd60a', 'Selecciones', 'National teams', 'de todo el mundo', 'from everywhere', '231558693', 'right:-14px;bottom:-34px;height:82%;transform:rotate(5deg)')}
     </div>`;
   box.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => setCategory(b.dataset.cat));
 }
