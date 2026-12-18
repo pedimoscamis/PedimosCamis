@@ -4765,21 +4765,9 @@
       html.md-on.nav-v2 #cat-bar .cat-btn:has(.cat-icon-logo) { padding-left: 7px; }
       html.md-on.nav-v2 #cat-bar .cat-ink { top: 9px; }
       html.md-on.nav-v2 #filter-bar { grid-row: 3; }
-      html.md-on.nav-v2 #sticky-wrapper { border-bottom: 1px solid rgba(255,255,255,.06); }
       html.md-on.nav-v2.md-search-open #cat-bar { opacity: 0; pointer-events: none; }
       html.md-on.nav-v2 #cat-bar { transition: opacity .15s ease; }
     }
-
-    /* Cambio de equipo: fundido suave de la página (View Transitions) */
-    html.md-on::view-transition-old(root) { animation: md-vt-out .26s cubic-bezier(.4,0,1,1) both; }
-    html.md-on::view-transition-new(root) { animation: md-vt-in .42s cubic-bezier(.16,1,.3,1) both; }
-    @keyframes md-vt-out { to { opacity: 0; } }
-    /* La cabecera no se mueve durante el fundido */
-    html.md-on #sticky-wrapper { view-transition-name: md-head; }
-    html.md-on::view-transition-group(md-head) { animation: none; }
-    html.md-on::view-transition-old(md-head) { display: none; }
-    html.md-on::view-transition-new(md-head) { animation: none; }
-    @keyframes md-vt-in { from { opacity: 0; transform: translateY(10px); } }
 
     /* Brillo al hacer scroll en «¿Qué pedimos?» (táctil): cada baldosa se enciende con su color al pasar por el centro */
     @supports (animation-timeline: view()) {
@@ -4797,6 +4785,37 @@
       }
     }
     @media (prefers-reduced-motion: reduce) { .md-tile, .md-tile > img { animation: none !important; } }
+
+    /* Cambio de equipo dentro de la categoría: rejilla y banner entran en cascada */
+    @keyframes md-card-in { from { opacity: 0; transform: translateY(14px); } }
+    html.md-on #grid.md-regrid > * { animation: md-card-in .5s var(--md-eo) both; animation-delay: 420ms; }
+    html.md-on #grid.md-regrid > :nth-child(1)  { animation-delay: 0ms; }
+    html.md-on #grid.md-regrid > :nth-child(2)  { animation-delay: 40ms; }
+    html.md-on #grid.md-regrid > :nth-child(3)  { animation-delay: 80ms; }
+    html.md-on #grid.md-regrid > :nth-child(4)  { animation-delay: 120ms; }
+    html.md-on #grid.md-regrid > :nth-child(5)  { animation-delay: 160ms; }
+    html.md-on #grid.md-regrid > :nth-child(6)  { animation-delay: 200ms; }
+    html.md-on #grid.md-regrid > :nth-child(7)  { animation-delay: 240ms; }
+    html.md-on #grid.md-regrid > :nth-child(8)  { animation-delay: 280ms; }
+    html.md-on #grid.md-regrid > :nth-child(9)  { animation-delay: 320ms; }
+    html.md-on #grid.md-regrid > :nth-child(10) { animation-delay: 360ms; }
+    html.md-on #grid.md-regrid > :nth-child(11) { animation-delay: 390ms; }
+    html.md-on #team-banner.md-regrid, html.md-on #league-hub.md-regrid { animation: md-card-in .5s var(--md-eo) both; }
+    @media (prefers-reduced-motion: reduce) { html.md-on .md-regrid, html.md-on .md-regrid > * { animation: none !important; } }
+
+    /* Fondo de equipo/liga sin cortes: las barras de arriba dejan de ser bandas oscuras con borde.
+       El cristal oscuro va en un ::before que se desvanece por abajo, y las líneas de separación desaparecen. */
+    html.md-on #sticky-wrapper { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 0; }
+    html.md-on #sticky-wrapper::before {
+      content: ''; position: absolute; left: 0; right: 0; top: 0; bottom: -28px; z-index: -1; pointer-events: none;
+      background: rgba(8,8,8,.74);
+      -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%);
+      -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 28px), transparent);
+              mask-image: linear-gradient(180deg, #000 calc(100% - 28px), transparent);
+    }
+    html.md-on #filter-bar { background: transparent; border-bottom: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    html.md-on.nav-v2 #cat-bar { border-bottom: 0; }
+    html.md-on #header { border-bottom: 0; }
     /* ═══ /MATCHDAY ═══ */
   </style>
 </head>
@@ -5350,7 +5369,7 @@
 </section>
 
 <!-- ─── Grid ───────────────────────────────────────────────────────────── -->
-<div id="page-backdrop" aria-hidden="true"><div class="pb-layer"></div><div class="pb-layer"></div></div>
+<div id="page-backdrop" aria-hidden="true"></div>
 <main id="main">
   <section id="league-hub" aria-label="Liga"></section>
   <div id="team-banner">
@@ -9601,7 +9620,6 @@ function applyTeamTheme() {
 }
 
 function filterToTeam(cat, teamName) {
-  if (window.mdSmooth?.(() => filterToTeam(cat, teamName))) return; // MATCHDAY: cambio de equipo con fundido
   try { localStorage.setItem(FAV_TEAM_KEY, teamName); } catch (e) {}
   markFavTeamChip(teamName);
   activeCat    = cat;
@@ -9617,6 +9635,7 @@ function filterToTeam(cat, teamName) {
   // deja el banner del equipo visible justo bajo la barra fija (scrollIntoView
   // sobre #main lo dejaba tapado por ella en escritorio).
   window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.mdRegrid?.(); // MATCHDAY
 }
 
 // ─── Fondo de página por equipo / liga ─────────────────────────────────────
@@ -9634,16 +9653,20 @@ function syncBackdrop() {
   const key = a ? `${kind}|${a}|${b}` : '';
   if (key === _bdKey) return;
   _bdKey = key;
-  const layers = wrap.querySelectorAll('.pb-layer');
-  layers[_bdLayer].classList.remove('on');
+  // Cada fondo es una capa NUEVA: la anterior se desvanece con sus colores intactos y se borra.
+  // (Con dos capas reutilizadas, un cambio rápido repintaba con otros colores una capa a medio apagar.)
+  wrap.querySelectorAll('.pb-layer.on').forEach(old => {
+    old.classList.remove('on');
+    setTimeout(() => old.remove(), 900);
+  });
   if (!a) return;
-  _bdLayer = 1 - _bdLayer;
-  const L = layers[_bdLayer];
+  const L = document.createElement('div');
+  L.className = 'pb-layer' + (kind === 'league' ? ' league' : '');
   L.style.setProperty('--bd-a', a);
   L.style.setProperty('--bd-b', b || a);
-  L.classList.toggle('league', kind === 'league');
+  wrap.appendChild(L);
   void L.offsetWidth; // que el fundido arranque desde 0
-  L.classList.add('on');
+  requestAnimationFrame(() => L.classList.add('on'));
 }
 
 // ─── Portada de liga ─────────────────────────────────────────────────────
@@ -9771,7 +9794,6 @@ function renderLeagueHub() {
 }
 
 function leagueHubPick(team) {
-  if (window.mdSmooth?.(() => leagueHubPick(team))) return; // MATCHDAY: cambio de equipo con fundido
   const was = [...activeFilters.teams];
   activeFilters.teams.clear();
   if (team && !(was.length === 1 && was[0] === team)) {
@@ -9784,6 +9806,7 @@ function leagueHubPick(team) {
   }
   buildFilterBar();
   renderAll();
+  window.mdRegrid?.(); // MATCHDAY
   // Si la tarjeta quedó por encima de la pantalla, volver a ella
   const hub = document.getElementById('league-hub');
   const sticky = document.getElementById('sticky-wrapper');
@@ -10414,17 +10437,15 @@ function mdPulse(el) {
   if (!el) return;
   el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse');
 }
-// Cambio de equipo suave en cualquier selector (escudos de portada, equipos de liga…):
-// la página funde de un equipo a otro con View Transitions; sin soporte, cambio directo.
-let mdSmoothing = false;
-function mdSmooth(fn) {
-  if (mdSmoothing || !MATCHDAY_V || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-  mdSmoothing = true;
-  try {
-    const vtx = document.startViewTransition(() => { try { fn(); } finally { mdSmoothing = false; } });
-    vtx.finished.catch(() => {});
-  } catch (e) { mdSmoothing = false; return false; }
-  return true;
+// Cambio de equipo dentro de una categoría: la rejilla y el banner entran en cascada (se llama tras renderAll)
+function mdRegrid() {
+  if (!MATCHDAY_V || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  ['grid', 'team-banner', 'league-hub'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove('md-regrid'); void el.offsetWidth; el.classList.add('md-regrid');
+    setTimeout(() => el.classList.remove('md-regrid'), 1100);
+  });
 }
 let mdBagQty = null, mdFlyPending = false;
 // La camiseta vuela de la ficha a la bolsa de abajo; la cifra sube cuando llega
@@ -13792,7 +13813,7 @@ function updateLangUI() {
   document.getElementById('lang-toggle').textContent = lang === 'es' ? 'EN' : 'ES';
   const mobLang = document.getElementById('mob-lang-toggle');
   if (mobLang) mobLang.textContent = lang === 'es' ? 'EN' : 'ES';
-  document.getElementById('search').placeholder = t().search_placeholder;
+  document.getElementById('search').placeholder = (typeof MATCHDAY_V !== 'undefined' && MATCHDAY_V) ? '' : t().search_placeholder; // Matchday: sin texto al abrir la lupa
   const lmBtn = document.getElementById('load-more-btn');
   if (lmBtn) lmBtn.textContent = lang === 'es' ? 'Cargar más' : 'Load more';
   document.getElementById('cart-title').textContent = t().cart;
