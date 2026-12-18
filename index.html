@@ -10085,7 +10085,7 @@ function mdPromoText() {
 // ── Hero: reutiliza el Vestuario (fotos recortadas, giro, nombre y dorsal) ────
 // Camisetas del hero (Alfonso 18/12): sin Bayern, con España. Por productId porque España tiene dos.
 // Deslizar, flechas y auto-avance solo pasan por estas.
-const MD_HERO_IDS = ['231561209', '249539957', '251838618', '257707363', '235297734', '249544864'];
+const MD_HERO_IDS = ['231561209', '249539957', '251838618', '257707363', '235297734', '249544896'];
 const mdHeroIdx = () => MD_HERO_IDS.map(id => VESTUARIO_DATA.findIndex(it => it.productId === id)).filter(i => i >= 0);
 function mdInitHero() {
   const fields = document.getElementById('md-fields');
@@ -10116,7 +10116,7 @@ function mdInitHero() {
     filterToTeam(TEAM_THEMES[it.teamKey] ? TEAM_THEMES[it.teamKey][3] : 'all', it.teamKey);
   };
   // El hero de Matchday empieza en una de las camisetas con espalda elegida al azar en cada visita (18/12)
-  const starters = mdHeroIdx().filter(i => VESTUARIO_DATA[i].back && VESTUARIO_DATA[i].teamKey !== 'España');
+  const starters = mdHeroIdx().filter(i => VESTUARIO_DATA[i].back);
   if (starters.length) vtGoTo(starters[Math.floor(Math.random() * starters.length)]);
   mdShirtInit();
 }
