@@ -30,7 +30,7 @@ for (const p of products) {
   if (p.id == null) continue;
   const id = String(p.id);
   const title = esc(`${traducirNombre(p.nameEn || p.nameEs)} — PedimosCamis?`);
-  const desc = esc('Camisetas de fútbol y NBA. Calidad premium, precios imbatibles. Personalízala con nombre y dorsal.');
+  const desc = esc('¿Pedimos camis? Camis de calidad, precio justo. Personalízala con tu nombre y dorsal.');
   const target = `../?p=${encodeURIComponent(id)}`;
   const url = `https://pedimoscamis.com/p/${encodeURIComponent(id)}.html`;
   const img = p.img ? `<meta property="og:image" content="${esc(p.img)}">\n<meta name="twitter:image" content="${esc(p.img)}">\n` : '';
