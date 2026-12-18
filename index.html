@@ -380,16 +380,16 @@
       display: none;
       margin: 10px 0 16px;
       padding: 13px 14px 12px;
-      border-radius: 12px;
+      border-radius: 18px;
       background:
-        radial-gradient(120% 140% at 0% 0%, rgba(56,189,148,.20), transparent 55%),
-        linear-gradient(135deg, rgba(56,189,148,.10), rgba(56,142,189,.08));
-      border: 1px solid rgba(56,189,148,.38);
-      color: #c9f5e6; font-size: 13px; line-height: 1.45;
+        radial-gradient(120% 140% at 0% 0%, rgba(232,23,60,.16), transparent 58%),
+        rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.10);
+      color: #f2f2f2; font-size: 13px; line-height: 1.45;
     }
-    .tier-box strong { color: #6ff0c1; font-weight: 800; }
+    .tier-box strong { color: #ff5c78; font-weight: 800; }
     .tier-head { font-weight: 600; }
-    .tier-sub { margin-top: 3px; font-size: 12px; color: #9fdcc6; }
+    .tier-sub { margin-top: 3px; font-size: 12px; color: rgba(255,255,255,.62); }
     .tier-track { position: relative; margin: 14px 14px 4px; height: 58px; }
     .tier-rail {
       position: absolute; left: 0; right: 0; top: 10px; height: 6px;
@@ -397,7 +397,7 @@
     }
     .tier-fill {
       height: 100%; border-radius: 99px;
-      background: linear-gradient(90deg, #38bd94, #4fd6c2, #ffd166);
+      background: linear-gradient(90deg, #b5102d, #e8173c, #ff7a8f, #e8173c, #b5102d);
       background-size: 200% 100%;
       animation: tierShine 2.4s linear infinite;
       transition: width .5s cubic-bezier(.2,.9,.3,1.2);
@@ -412,28 +412,28 @@
       width: 26px; height: 26px; border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
       font-size: 12px; font-weight: 800; color: #9aa;
-      background: #1b1f1e; border: 2px solid rgba(255,255,255,.18);
+      background: #161616; border: 2px solid rgba(255,255,255,.18);
       transition: background .3s, border-color .3s, transform .3s;
     }
-    .tier-label { font-size: 11px; font-weight: 800; color: #b9c6c2; letter-spacing: .3px; }
+    .tier-label { font-size: 11px; font-weight: 800; color: rgba(255,255,255,.6); letter-spacing: .3px; }
     .tier-qty { font-size: 10px; color: var(--muted); }
-    .tier-node.done .tier-dot { background: #38bd94; border-color: #6ff0c1; color: #06251b; }
-    .tier-node.done .tier-label { color: #6ff0c1; }
-    .tier-node.next .tier-dot { border-color: #6ff0c1; color: #6ff0c1; animation: tierPulse 1.6s ease-in-out infinite; }
-    .tier-node.ship .tier-dot { width: 30px; height: 30px; margin-top: -2px; border-color: rgba(255,209,102,.55); color: #ffd166; }
-    .tier-node.ship .tier-label { color: #ffd166; }
-    .tier-node.ship.done .tier-dot { background: #ffd166; border-color: #ffe39e; color: #3a2a00; }
+    .tier-node.done .tier-dot { background: #f2f2f2; border-color: #fff; color: #080808; }
+    .tier-node.done .tier-label { color: #fff; }
+    .tier-node.next .tier-dot { border-color: #ff5c78; color: #ff5c78; animation: tierPulse 1.6s ease-in-out infinite; }
+    .tier-node.ship .tier-dot { width: 30px; height: 30px; margin-top: -2px; border-color: rgba(232,23,60,.7); color: #ff5c78; }
+    .tier-node.ship .tier-label { color: #ff5c78; }
+    .tier-node.ship.done .tier-dot { background: #e8173c; border-color: #ff8396; color: #fff; }
     .tier-node.ship.next .tier-dot { animation: tierPulseGold 1.6s ease-in-out infinite; }
-    @keyframes tierPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(111,240,193,.45); } 50% { box-shadow: 0 0 0 7px rgba(111,240,193,0); } }
-    @keyframes tierPulseGold { 0%,100% { box-shadow: 0 0 0 0 rgba(255,209,102,.5); } 50% { box-shadow: 0 0 0 8px rgba(255,209,102,0); } }
+    @keyframes tierPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(255,92,120,.45); } 50% { box-shadow: 0 0 0 7px rgba(255,92,120,0); } }
+    @keyframes tierPulseGold { 0%,100% { box-shadow: 0 0 0 0 rgba(232,23,60,.55); } 50% { box-shadow: 0 0 0 8px rgba(232,23,60,0); } }
     .tier-cta {
       display: block; width: 100%; margin-top: 8px; padding: 9px 12px;
-      border-radius: 8px; border: 1px dashed rgba(111,240,193,.6);
-      background: rgba(56,189,148,.12); color: #6ff0c1;
+      border-radius: 999px; border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.07); color: #fff;
       font: 700 13px 'Barlow', sans-serif; letter-spacing: .3px; cursor: pointer;
       transition: background .2s;
     }
-    .tier-cta:hover { background: rgba(56,189,148,.22); }
+    .tier-cta:hover { background: rgba(255,255,255,.13); }
     .tier-box.compact { margin: 0 0 12px; padding: 10px 12px 9px; font-size: 12px; }
     .tier-box.compact .tier-track { height: 50px; margin-top: 10px; }
     .tier-box.compact .tier-qty { display: none; }
