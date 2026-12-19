@@ -78,7 +78,7 @@ async function main() {
   if (!Array.isArray(products) || products.length < 1000) {
     throw new Error('products.json ilegible o sospechosamente pequeño — abortando sin tocar nada');
   }
-  const existingIds = new Set(products.map(p => String(p.id)));
+  const existingIds = new Set(products.flatMap(p => [String(p.id), ...(p.kidsVariant ? [String(p.kidsVariant.id)] : [])])); // los kids fusionados (kidsVariant) cuentan como ya existentes
   const takenNames = new Set(products.map(p => p.nameEn));
   const state = readJson(STATE_FILE, {});
   const retry = state.retry || {};
