@@ -8662,17 +8662,21 @@ function catInkSync(animate) {
     if (B <= 0 || R <= L || (B - T) > fs * S * .3) return null;   // no es un punto: no hacemos nada
     return { S, bx, by, L, R, T, B };
   }
-  function fly(btn, bar) {
-    const logo = document.getElementById('logo'), span = logo && logo.querySelector('span');
-    if (!span) return;
+  function ensureQ(span) {   // separa la «?» del logo para poder ocultar solo su punto
     let q = span.querySelector('.lg-q'), probe = span.querySelector('b.lg-pr');
     if (!q) {
       const tn = span.lastChild;
-      if (!tn || tn.nodeType !== 3 || tn.data.slice(-1) !== '?') return;
+      if (!tn || tn.nodeType !== 3 || tn.data.slice(-1) !== '?') return [];
       const qt = tn.splitText(tn.length - 1);
       q = document.createElement('i'); q.className = 'lg-q'; span.insertBefore(q, qt); q.appendChild(qt);
       probe = document.createElement('b'); probe.className = 'lg-pr'; probe.style.cssText = 'display:inline-block;width:0;height:0;font-weight:inherit'; span.insertBefore(probe, q);
     }
+    return [q, probe];
+  }
+  function fly(btn, bar) {
+    const logo = document.getElementById('logo'), span = logo && logo.querySelector('span');
+    if (!span) return;
+    const [q, probe] = ensureQ(span); if (!q) return;
     const m = mcache || (mcache = measure(logo)); if (!m) return;
     const accent = getComputedStyle(span).color, mine = ++seq;
     const dotRect = () => {
@@ -8732,9 +8736,73 @@ function catInkSync(animate) {
     }
     requestAnimationFrame(frame);
   }
+  // Vuelta: al pulsar el logo dentro de una categoría, la píldora activa «escupe» el punto y vuelve a la «?».
+  // El punto del logo (que había reaparecido) se desvanece al salir el otro, así nunca hay dos ni se queda sin él.
+  function flyBack(tr) {
+    const logo = document.getElementById('logo'), span = logo && logo.querySelector('span');
+    if (!span) return;
+    const [q, probe] = ensureQ(span); if (!q) return;
+    const m = mcache || (mcache = measure(logo)); if (!m) return;
+    const accent = getComputedStyle(span).color, mine = ++seq;
+    const dotRect = () => {
+      const a = q.getBoundingClientRect(), p = probe.getBoundingClientRect();
+      return { x: a.left + (m.L - m.bx) / m.S, y: p.bottom + (m.T - m.by) / m.S, w: (m.R - m.L + 1) / m.S, h: (m.B - m.T + 1) / m.S };
+    };
+    const r0 = dotRect(), q0 = q.getBoundingClientRect();
+    const ghost = document.createElement('div');   // el punto del logo se va
+    ghost.style.cssText = `position:fixed;left:${r0.x}px;top:${r0.y}px;width:${r0.w}px;height:${r0.h}px;background:${accent};z-index:3500;pointer-events:none;transition:opacity .18s ease,transform .2s ease`;
+    document.body.appendChild(ghost);
+    q.style.webkitClipPath = q.style.clipPath = `inset(0 0 ${Math.max(0, q0.bottom - (r0.y - .6))}px 0)`;
+    requestAnimationFrame(() => { ghost.style.opacity = '0'; ghost.style.transform = 'scale(.3)'; });
+    setTimeout(() => ghost.remove(), 240);
+    const el = document.createElement('div');
+    el.style.cssText = 'position:fixed;left:0;top:0;z-index:3500;pointer-events:none;will-change:transform,width,height;transform-origin:50% 50%';
+    document.body.appendChild(el);
+    const ac = (accent.match(/\d+(\.\d+)?/g) || [232, 23, 60]).slice(0, 3).map(Number), wh = [242, 242, 242];
+    const ex0 = tr.left + tr.width / 2, ey0 = tr.top + tr.height / 2;
+    const D = clamp(620 + Math.hypot(ex0 - (r0.x + r0.w / 2), ey0 - (r0.y + r0.h / 2)) * .22, 680, 1050);
+    const t0 = performance.now();
+    let lx = null, ly = null, lt = t0, vs = 0, ang = 0, done = false;
+    function finish() {
+      if (done) return; done = true; busy = null;
+      el.remove(); if (mine === seq) q.style.webkitClipPath = q.style.clipPath = '';
+    }
+    busy = finish;
+    function frame(now) {
+      if (done) return;
+      const p = clamp((now - t0) / D, 0, 1), e = ease(p);
+      const s = dotRect(), ex = s.x + s.w / 2, ey = s.y + s.h / 2;
+      const dx = ex - ex0, dy = ey - ey0, len = Math.hypot(dx, dy) || 1;
+      let nx = -dy / len, ny = dx / len; if (ny > .2 || (Math.abs(ny) <= .2 && nx < 0)) { nx = -nx; ny = -ny; }
+      const arc = Math.sin(Math.PI * e) * Math.min(24, len * .1);
+      const cx = ex0 + dx * e + nx * arc, cy = ey0 + dy * e + ny * arc;
+      if (lx !== null && now > lt) {
+        const sp = Math.hypot(cx - lx, cy - ly) / (now - lt); vs = vs * .55 + sp * .45;
+        if (Math.hypot(cx - lx, cy - ly) > .15) ang = Math.atan2(cy - ly, cx - lx);
+      }
+      lx = cx; ly = cy; lt = now;
+      const grow = 1 - smooth(0, .4, p);   // al principio tiene el tamaño de la píldora
+      const k = 1 + Math.min(vs * 1.25, 2.1) * (1 - grow) * (1 - smooth(.85, 1, p));
+      const w0 = Math.max(s.w, 5), h0 = Math.max(s.h, 5);
+      const w = w0 + (tr.width - w0) * grow, h = h0 + (tr.height - h0) * grow;
+      const col = wh.map((c, i) => Math.round(c + (ac[i] - c) * smooth(0, .5, p)));
+      el.style.width = w + 'px'; el.style.height = h + 'px'; el.style.borderRadius = (Math.min(w, h) / 2) + 'px';
+      el.style.background = `rgb(${col[0]},${col[1]},${col[2]})`;
+      el.style.transform = `translate(${cx - w / 2}px,${cy - h / 2}px) rotate(${ang * (1 - grow)}rad) scale(${k},${1 / Math.sqrt(k)})`;
+      if (p < 1) requestAnimationFrame(frame); else finish();
+    }
+    requestAnimationFrame(frame);
+  }
   document.addEventListener('click', ev => {
     if (busy) { busy(); return; }
     if (typeof MATCHDAY_V === 'undefined' || !MATCHDAY_V) return;
+    if (ev.target.closest && ev.target.closest('#logo')) {
+      const bar = document.getElementById('cat-bar'), act = bar && bar.querySelector('.cat-btn.active');
+      if (!act || !isNavV2() || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const r = act.getBoundingClientRect();
+      if (r.width && r.right > 0 && r.left < innerWidth) try { flyBack(r); } catch (e) {}
+      return;
+    }
     const btn = ev.target.closest && ev.target.closest('#cat-bar .cat-btn');
     if (!btn || btn.classList.contains('cat-group')) return;
     const bar = document.getElementById('cat-bar');
