@@ -10574,6 +10574,7 @@ function mdRenderTime() {
         <input class="md-yr" id="md-yr" type="range" min="0" max="${Math.max(0, legs.length - 1)}" step="1" value="${md.yi}" aria-label="${mdT('Año', 'Year')}"${legs.length < 2 ? ' disabled' : ''}>
         <div class="md-ticks" id="md-ticks"></div>
         <button type="button" class="md-link" id="md-tm-link"></button>
+        <div class="md-tm-f"><button type="button" class="fchip" id="md-tm-dice"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" style="margin-right:6px;vertical-align:-3px"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.1" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.1" fill="currentColor"/><circle cx="12" cy="12" r="1.1" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.1" fill="currentColor"/></svg>${mdT('Al azar', 'Surprise me')}</button></div>
       </div>
       <div class="md-tmbox" id="md-tmbox">
         <span class="md-tm-c tl"></span><span class="md-tm-c tr"></span><span class="md-tm-c bl"></span><span class="md-tm-c br"></span>
@@ -10584,6 +10585,11 @@ function mdRenderTime() {
   const yr = document.getElementById('md-yr');
   yr.oninput = () => { md.yi = +yr.value; mdTimeSync(); };
   document.getElementById('md-tm-shirt').onclick = () => { const l = mdTmList()[md.yi]; if (l) openModal(l.p); };
+  document.getElementById('md-tm-dice').onclick = () => {   // camiseta de fútbol de hombre (fan o player) al azar: sin conjuntos, retro, niño, mujer ni NBA
+    const NO = /short|pant|jacket|hood|windbreaker|vest|sweat|polo|coat|track|women|kid|boy|girl|t-shirt|\btee\b|bermuda/i;
+    const ok = allProducts.filter(p => p.img && p.type === 'normal' && /jersey/i.test(p.nameEn || '') && !NO.test(p.nameEn || '') && !(p.cats || []).some(c => ['kids', 'women', 'nba', 'retro', 'shorts', 'chandals', 'chaquetas', 'chaquetascapucha', 'sudaderas'].includes(c)));
+    if (ok.length) openModal(ok[Math.floor(Math.random() * ok.length)]);
+  };
   document.getElementById('md-tm-link').onclick = () => { const l = mdTmList()[md.yi]; if (l) mdGo('retro', { teams: [l.team] }); };
   box.querySelectorAll('[data-tf]').forEach(b => b.onclick = () => {
     if (b.dataset.tf === md.tf) return;
