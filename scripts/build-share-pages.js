@@ -26,9 +26,15 @@ fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(outDir, { recursive: true });
 
 let n = 0;
+// Cada artículo con versión niño fusionada también tiene página para el id del álbum niño
+const items = [];
 for (const p of products) {
-  if (p.id == null) continue;
-  const id = String(p.id);
+  items.push([p, p.id]);
+  if (p.kidsVariant && p.kidsVariant.id != null) items.push([p, p.kidsVariant.id]);
+}
+for (const [p, pid] of items) {
+  if (pid == null) continue;
+  const id = String(pid);
   const title = esc(`${traducirNombre(p.nameEn || p.nameEs)} — PedimosCamis?`);
   const desc = esc('¿Pedimos camis? Camis de calidad, precio justo. Personalízala con tu nombre y dorsal.');
   const target = `../?p=${encodeURIComponent(id)}`;

@@ -438,6 +438,12 @@
     .tier-box.compact { margin: 0 0 12px; padding: 10px 12px 9px; font-size: 12px; }
     .tier-box.compact .tier-track { height: 50px; margin-top: 10px; }
     .tier-box.compact .tier-qty { display: none; }
+    /* Conjuntos con versión adulto y niño: selector arriba de las tallas */
+    .kid-seg { display: flex; gap: 6px; margin: 0 0 12px; }
+    .kid-seg button { flex: 1; height: 38px; border: 0; border-radius: 999px; cursor: pointer; font: 600 14px var(--ui-font, 'Barlow', sans-serif);
+      background: rgba(255,255,255,.07); color: #ddd; transition: background-color .2s ease, color .2s ease, transform .15s ease; -webkit-tap-highlight-color: transparent; }
+    .kid-seg button:active { transform: scale(.97); }
+    .kid-seg button[aria-checked="true"] { background: #f2f2f2; color: #080808; }
     .badge-pack { background: linear-gradient(135deg, #38bd94, #2a9d8f); }
 
     /* ─── Precio tachado (modo 33%) ─────────────────────────── */
@@ -5459,6 +5465,7 @@
             <span class="bs-edit">Cambiar</span>
           </button>
           <div class="buy-step-body"><div class="buy-step-inner">
+            <div id="kid-seg" class="kid-seg" role="radiogroup" style="display:none"><button type="button" role="radio" data-k="0"></button><button type="button" role="radio" data-k="1"></button></div>
             <div class="bs-hint-row">
               <span class="bs-hint" id="bs-hint-size">¿Qué talla quieres?</span>
               <button type="button" class="size-info-btn" onclick="openSizesGuide()" aria-label="Guía de tallas" title="Guía de tallas">
@@ -8051,7 +8058,9 @@ function matchesSeason(name, value) {
 
 function matchesTalla(p) {
   const f = activeFilters.talla;
-  return f.size === 0 || f.has(isKidsSized(p) ? 'nino' : 'adulto');
+  if (f.size === 0) return true;
+  if (p.kidsVariant) return true;   // artículo con las dos versiones: vale para Adulto y Niño
+  return f.has(isKidsSized(p) ? 'nino' : 'adulto');
 }
 
 function matchesFilter(p) {
@@ -8221,7 +8230,7 @@ function computeFilterFacets(catProducts, isSearchMode) {
   }
 
   // Talla (adulto / niño) — solo si la categoría mezcla ambas
-  if (catProducts.some(isKidsSized) && !catProducts.every(isKidsSized)) facets.push({
+  if (catProducts.some(p => isKidsSized(p) || p.kidsVariant) && !catProducts.every(isKidsSized)) facets.push({
     key: 'talla', label: isEs ? 'Talla' : 'Size', allLabel: isEs ? 'Todas las tallas' : 'All sizes',
     options: [{ value: 'adulto', label: isEs ? 'Adulto' : 'Adult' }, { value: 'nino', label: isEs ? 'Niño' : 'Kids' }],
   });
@@ -11300,7 +11309,7 @@ const CAPUCHA_COST_USD     = 45;     // $ coste proveedor
 const isCapucha = p => (p.cats || []).includes('chaquetascapucha') && !isChaqueta(p);
 const isTrackSet = p => (p.cats || []).some(c => TRACKSET_CATS.includes(c));
 // Talla niño/adulto (filtro "Talla" de todas las categorías que mezclan ambas)
-const isKidsSized = p => (p.cats || []).includes('kids') || /\b(kids?|baby)\b/i.test(p.nameEn || '');
+const isKidsSized = p => !p.kidsVariant && ((p.cats || []).includes('kids') || /\b(kids?|baby)\b/i.test(p.nameEn || ''));
 // Liga de un producto. Los conjuntos no llevan la liga en cats (no deben salir
 // en LaLiga, Premier…): el agente la guarda en yupooCategory.
 const inLeague = (p, liga) => (p.cats || []).includes(liga) || (isTrackSet(p) && p.yupooCategory === liga);
@@ -11850,8 +11859,10 @@ function openModal(p) {
   document.getElementById('opt-mundial-patch').checked = false;
   document.getElementById('mundial-patch-inputs').classList.remove('visible');
 
-  // Sizes
-  buildSizeGrid(p.sizes || []);
+  // Sizes (artículos con versión niño: arranca en Niño si vienes de la categoría Niños o del filtro de talla)
+  kidMode = !!p.kidsVariant && (activeCat === 'kids' || (activeFilters.talla.size === 1 && activeFilters.talla.has('nino')));
+  buildSizeGrid(kidMode ? p.kidsVariant.sizes : (p.sizes || []));
+  kidSegInit(p);
 
   updateModalPrice();
 
@@ -11923,6 +11934,29 @@ function lockModalHeight() {
   modal.style.gridTemplateColumns = `minmax(0, 1fr) ${contentW}px`;
 }
 
+// Conjuntos con versión adulto y niño en el mismo artículo (p.kidsVariant): selector Adulto / Niño
+let kidMode = false;
+const kidWord = on => lang === 'es' ? (on ? 'Niño' : 'Adulto') : (on ? 'Kids' : 'Adult');
+const shareIdOf = p => (kidMode && p.kidsVariant) ? p.kidsVariant.id : p.id;
+function kidSegInit(p) {
+  const seg = document.getElementById('kid-seg');
+  seg.style.display = p.kidsVariant ? '' : 'none';
+  if (!p.kidsVariant) return;
+  seg.querySelectorAll('button').forEach(b => { b.textContent = kidWord(b.dataset.k === '1'); b.onclick = () => setKidMode(b.dataset.k === '1'); });
+  kidSegSync();
+}
+function kidSegSync() {
+  document.querySelectorAll('#kid-seg button').forEach(b => b.setAttribute('aria-checked', String((b.dataset.k === '1') === kidMode)));
+}
+function setKidMode(on) {
+  const p = currentProduct;
+  if (!p || !p.kidsVariant || kidMode === on) return;
+  kidMode = on; selectedSize = null;
+  buildSizeGrid(on ? p.kidsVariant.sizes : (p.sizes || []));
+  kidSegSync();
+  buyFlow.done.delete('size'); buyFlow.open = 'size'; buyFlowRender(false);
+  updateModalPrice(); setProductUrl(p);
+}
 function buildSizeGrid(sizes) {
   const grid = document.getElementById('size-grid');
   grid.innerHTML = '';
@@ -11931,7 +11965,7 @@ function buildSizeGrid(sizes) {
     btn.className = 'size-btn';
     btn.textContent = sz;
     btn.onclick = () => {
-      selectedSize = sz;
+      selectedSize = (currentProduct && currentProduct.kidsVariant) ? kidWord(kidMode) + ' ' + sz : sz;
       grid.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
       btn.classList.add('selected');
       updateModalPrice();
@@ -12462,14 +12496,14 @@ function catalogProduct(p) {
 function setProductUrl(p) {
   const url = new URL(location.href);
   const shareable = catalogProduct(p);
-  if (shareable) url.searchParams.set('p', shareable.id);
+  if (shareable) url.searchParams.set('p', shareIdOf(shareable));
   else url.searchParams.delete('p');
   if (url.href !== location.href) history.replaceState(history.state, '', url);
   document.getElementById('modal-share-btn').style.display = shareable ? '' : 'none';
 }
 
 function productShareUrl(p) {
-  return new URL('p/' + encodeURIComponent(p.id), location.origin + location.pathname.replace(/[^/]*$/, '')).href;
+  return new URL('p/' + encodeURIComponent(shareIdOf(p)), location.origin + location.pathname.replace(/[^/]*$/, '')).href;
 }
 
 async function shareCurrentProduct() {
@@ -12497,12 +12531,18 @@ function openProductFromUrl() {
   if (!id) return;
   let p = allProducts.find(x => String(x.id) === id);
   let variantIdx = -1;
+  let kidOpen = false;
+  if (!p) {   // conjunto: id del álbum niño fusionado en el artículo adulto
+    p = allProducts.find(x => x.kidsVariant && String(x.kidsVariant.id) === id);
+    kidOpen = !!p;
+  }
   if (!p) {   // álbum NBA fusionado en un artículo con variantes: abrir ese artículo con el jugador elegido
     p = allProducts.find(x => (x.variants || []).some(v => v.id === id));
     if (p) variantIdx = p.variants.findIndex(v => v.id === id);
   }
   if (p) {
     openModal(p);
+    if (kidOpen) setKidMode(true);
     if (variantIdx >= 0) document.getElementById('variant-select').value = String(variantIdx);
   } else setProductUrl(null);
 }
@@ -12974,7 +13014,8 @@ function addToCart() {
     name:         currentProduct.nameEn,
     cats:         currentProduct.cats,
     img:          currentProduct.img,
-    yupooUrl:     currentProduct.yupooUrl,
+    yupooUrl:     (kidMode && currentProduct.kidsVariant) ? currentProduct.kidsVariant.yupooUrl : currentProduct.yupooUrl,
+    kid:          (kidMode && currentProduct.kidsVariant) ? true : undefined,
     size:         selectedSize,
     priceUsd:     usd,
     qty:          1,
