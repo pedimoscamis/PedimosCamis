@@ -4794,8 +4794,7 @@
       html.md-on.nav-v2 #promo-bar { grid-row: 1; }
       html.md-on.nav-v2 #header { grid-row: 2; grid-column: 1; }
       html.md-on.nav-v2 #cat-bar { grid-row: 2; grid-column: 1; position: relative; z-index: 11; align-self: center; margin: 0 178px 0 196px;
-        padding: 9px 0; gap: 5px; border-bottom: 0;
-        -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 18px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 18px), transparent); }
+        padding: 9px 0; gap: 5px; border-bottom: 0; }
       html.md-on.nav-v2 #cat-bar .cat-btn { padding: 0 11px; }
       html.md-on.nav-v2 #cat-bar .cat-btn:has(.cat-icon-logo) { padding-left: 7px; }
       html.md-on.nav-v2 #cat-bar .cat-ink { top: 9px; }
@@ -4803,6 +4802,15 @@
       html.md-on.nav-v2.md-search-open #cat-bar { opacity: 0; pointer-events: none; }
       html.md-on.nav-v2 #cat-bar { transition: opacity .15s ease; }
     }
+
+    /* Bordes con fundido cuando las píldoras no caben: avisa de que hay más deslizando (clases fade-l / fade-r por JS) */
+    html.md-on.nav-v2 #cat-bar.fade-l, html.md-on.nav-v2 #cat-bar.fade-r {
+      --fl: 0px; --fr: 0px;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl), #000 calc(100% - var(--fr)), transparent 100%);
+              mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl), #000 calc(100% - var(--fr)), transparent 100%);
+    }
+    html.md-on.nav-v2 #cat-bar.fade-l { --fl: 36px; }
+    html.md-on.nav-v2 #cat-bar.fade-r { --fr: 36px; }
 
     /* Brillo al hacer scroll en «¿Qué pedimos?» (táctil): cada baldosa se enciende con su color al pasar por el centro */
     @supports (animation-timeline: view()) {
@@ -6992,6 +7000,20 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCatDrop
 window.addEventListener('scroll', () => { if (catDropdownBtn) closeCatDropdown(); }, { passive: true });
 window.addEventListener('resize', closeCatDropdown);
 document.getElementById('cat-bar').addEventListener('scroll', closeCatDropdown, { passive: true });
+// Fundido en los bordes de las píldoras solo cuando hay más por ese lado
+(function () {
+  const bar = document.getElementById('cat-bar');
+  const sync = () => {
+    const max = bar.scrollWidth - bar.clientWidth;
+    bar.classList.toggle('fade-l', max > 2 && bar.scrollLeft > 2);
+    bar.classList.toggle('fade-r', max > 2 && bar.scrollLeft < max - 2);
+  };
+  bar.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
+  if (window.ResizeObserver) new ResizeObserver(sync).observe(bar);
+  if (window.MutationObserver) new MutationObserver(sync).observe(bar, { childList: true });
+  sync();
+})();
 
 // Inyecta el icono de categoría en los títulos de las filas destacadas de la
 // home y en los badges "26/27"/"2026" (sustituye a los emojis que llevaban
